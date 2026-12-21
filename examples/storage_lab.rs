@@ -49,9 +49,30 @@ fn main()->io::Result<()> {
     let t=Instant::now();
     store.audit()?;
     let audit_us=t.elapsed().as_micros() as u64;
-    println!("{}",json!({"experiment":"EXP-013","vertices":n,"edges":m,"vertex":id,
+    let base_rss=rss();
+    drop(store);
+    // Repeat the exact same workload with enough room for the inbound working set.
+    let mut larger=Store::open(path,receipt,1024)?;
+    let mut large_ns=vec![];
+    let mut large_bytes=vec![];
+    for _ in 0..6 {
+        let before=larger.stats();
+        let start=Instant::now();
+        let mut out=vec![];
+        let mut inc=vec![];
+        larger.visit(id,Direction::Out,|e|{out.push(e.id);true})?;
+        larger.visit(id,Direction::In,|e|{inc.push(e.id);true})?;
+        large_ns.push(start.elapsed().as_nanos() as u64);
+        large_bytes.push(larger.stats().bytes-before.bytes);
+        assert_eq!(out,expected_out);
+        assert_eq!(inc,expected_in);
+    }
+    assert!(large_bytes[1..].iter().all(|&n|n==0));
+    let large=json!({"cache_pages":1024,"pair_ns":large_ns,"pair_page_bytes":large_bytes,
+        "resident_pages":larger.cached_pages(),"process_peak_rss_kib":rss()});
+    println!("{}",json!({"larger":large,"experiment":"EXP-013","vertices":n,"edges":m,"vertex":id,
         "mlid":hex(&receipt.mlid),"root":hex(&receipt.root),"file_bytes":fs::metadata(path)?.len(),
-        "write_us":write_us,"open_us":open_us,"audit_us":audit_us,"peak_rss_kib":rss(),
+        "write_us":write_us,"open_us":open_us,"audit_us":audit_us,"peak_rss_kib":base_rss,
         "page_bytes":PAGE,"cache_pages":64,"pair_ns":times,"pair_page_bytes":bytes,
         "page_hits":stats.hits,"page_misses":stats.misses,"degree":d,
         "out_sum":expected_out.iter().sum::<u64>(),"in_sum":expected_in.iter().sum::<u64>()}));
