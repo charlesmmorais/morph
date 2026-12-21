@@ -8,7 +8,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> Estado: Structure (0.2.0 em desenvolvimento). Não recomendado para produção. Não há alegação de superioridade de desempenho ou originalidade científica comprovada.
+> Estado: Identity (0.3.0 em desenvolvimento). Não recomendado para produção. Não há alegação de superioridade de desempenho ou originalidade científica comprovada.
 
 ## Por que MORPH?
 
@@ -64,6 +64,8 @@ O protótipo inicial implementa um contêiner binário limitado para conjuntos r
 
 A biblioteca Structure acrescenta esquemas tipados, valores nulos, segmentos por grupos de campos e projeção por seek. Consulte a [especificação Structure](spec/STRUCTURE.pt-BR.md). A CLI ainda utiliza Genesis.
 
+A biblioteca Identity implementa MLID e MPID com SHA-256, interface de perfis e raiz Merkle experimental. [Especificação Identity](spec/IDENTITY.pt-BR.md). MSID e provas Merkle permanecem planejados.
+
 ## Início rápido
 
 Requer Rust estável.
@@ -92,7 +94,7 @@ Todos os documentos acima possuem versões em inglês e português.
 |---|---|---|
 | 0.1 | Genesis | Código experimental |
 | 0.2 | Structure | Código experimental |
-| 0.3 | Identity | Planejado |
+| 0.3 | Identity | Código experimental |
 | 0.4 | Density | Planejado |
 | 0.5 | Memory | Planejado |
 | 0.6 | Horizon | Planejado |
