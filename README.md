@@ -50,6 +50,16 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 
 A group containing all fields favors full-record access; singleton groups enable column projection; hybrid groups combine frequently co-accessed fields. The Structure library already permits these three organizations for tables. Automatic selection remains planned.
 
+## The principle of morphological identity
+
+![Morphological identity](assets/identity.svg)
+
+Imagine the same data stored by rows, columns or hybrid groups. Physical bytes change, but logical content remains. MLID identifies content, MPID identifies bytes and MSID will identify history. Lossless transformations preserve MLID; byte changes normally change MPID.
+
+![Merkle tree](assets/merkle.svg)
+
+The experimental Merkle root prepares partial verification and segment sharing; it is not yet part of MLID.
+
 ## Identity and evolution
 
 The vision distinguishes logical identity (MLID), physical identity (MPID) and historical snapshot identity. Lossless transformation should preserve MLID even when MPID changes. Canonical serialization is profile-specific; graph equality, document ordering and numeric semantics must not be silently assumed.
@@ -78,6 +88,13 @@ cargo run -- transpose example.morph column.morph
 ```
 
 ## Documentation
+
+- [Scientific and technological vision](docs/VISION.md)
+- [Development policy](docs/DEVELOPMENT.md)
+- [Logical profile contract](spec/PROFILES.md)
+- [Structure](spec/STRUCTURE.md)
+- [Identity](spec/IDENTITY.md)
+
 
 - [Vision and architecture](docs/ARCHITECTURE.md)
 - [Binary specification](spec/FORMAT.md)
