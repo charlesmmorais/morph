@@ -65,3 +65,12 @@ jobs:
         with:
           name: graph-analytics-${{ matrix.os }}
           path: graph-analytics.csv
+      - name: EXP-011 Graph Query
+        shell: bash
+        run: |
+          set -eo pipefail
+          python tools/query_lab.py | tee graph-query.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graph-query-${{ matrix.os }}
+          path: graph-query.json
