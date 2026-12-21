@@ -153,3 +153,9 @@ Primitivas Delta, Bit Packing e Dictionary; integração ao contêiner e EXP-003
 ![Benchmark Lab](assets/benchmark-lab.pt-BR.svg)
 
 [Simulador Bit Packing (abrir HTML localmente)](examples/bit-packing.html) · [Auditoria documental](docs/DOCUMENTATION-AUDIT.pt-BR.md)
+
+## EXP-003
+
+![Codec Lab](assets/codec-lab.pt-BR.svg)
+
+[Metodologia, fórmulas e previsões](docs/EXP-003.pt-BR.md)
