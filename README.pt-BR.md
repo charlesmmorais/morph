@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.5.4 · Memory Compaction** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50791075296)
+> **v0.6.0 · Horizon** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50793558659)
 
 ## Por que MORPH?
 
@@ -35,6 +35,18 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Dez valores em 100.000 linhas
+
+[Horizon v0.6.0](spec/HORIZON.pt-BR.md) lê colunas e intervalos de linhas de tabelas imutáveis MORPH011. Um filtro I64 pode eliminar grupos inteiros. Os leitores local e HTTPS verificam o diretório e cada página solicitada.
+
+![Horizon](assets/horizon.pt-BR.svg)
+
+[EXP-005](docs/EXP-005.pt-BR.md) leu **42.964 de 75.224.964 bytes**, incluindo metadados. IDs ordenados e um campo binário grande fora da consulta favorecem esse cenário. A medição registra bytes devolvidos por um arquivo local. A latência precisa de um ensaio separado.
+
+```sh
+cargo run --release --example horizon_lab -- exp005.morph
+```
 
 ## Arquivamento de um histórico
 
@@ -190,7 +202,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.3 | Identity | Código experimental |
 | 0.4 | Density | Código experimental |
 | 0.5 | Memory | Mesclagens, ramos e tabelas bitemporais experimentais, proposta de grafos |
-| 0.6 | Horizon | Planejado |
+| 0.6 | Horizon | Leituras experimentais por intervalo |
 | 0.7 | Evolution | Planejado |
 | 0.8 | Dimensions | Planejado |
 | 0.9 | Bridge | Planejado |

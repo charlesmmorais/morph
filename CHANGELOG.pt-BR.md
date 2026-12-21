@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.6.0 — Horizon · Experimental
+
+- [Horizon v0.6.0](spec/HORIZON.pt-BR.md) lê colunas e intervalos de linhas de tabelas imutáveis MORPH011. Um filtro I64 pode eliminar grupos inteiros. Os leitores local e HTTPS verificam o diretório e cada página solicitada.
+- Inclui lotes limitados, gravação incremental, ETags fixados, vetor Python independente e [EXP-005](docs/EXP-005.pt-BR.md). [CI](https://github.com/charlesmmorais/morph/actions/runs/50793558659)
+
 ## 0.5.4 — Memory Compaction · Experimental
 
 - [Memory Compaction v0.5.4](spec/COMPACTION.pt-BR.md) cria um arquivo MORPH010 separado, somente para leitura. Escolha entre preservar o histórico completo ou manter os últimos N snapshots por ramo. Apenas o modo integral permite restaurar a origem.

@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> **v0.5.4 · Memory Compaction** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50791075296)
+> **v0.6.0 · Horizon** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50793558659)
 
 ## Why MORPH?
 
@@ -35,6 +35,18 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Geospatial | Maps and geometries | Spatial regions |
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
+
+## Ten amounts from 100,000 rows
+
+[Horizon v0.6.0](spec/HORIZON.md) reads selected columns and row ranges from immutable MORPH011 tables. An I64 filter can skip entire groups. Local and HTTPS readers verify the directory and each requested page.
+
+![Horizon](assets/horizon.svg)
+
+[EXP-005](docs/EXP-005.md) read **42,964 of 75,224,964 bytes** including metadata. Ordered IDs and a large unrequested binary field favor this workload. The result measures bytes returned by a local file, not elapsed time.
+
+```sh
+cargo run --release --example horizon_lab -- exp005.morph
+```
 
 ## Archiving a history
 
@@ -187,7 +199,7 @@ cargo run -- transpose example.morph column.morph
 | 0.3 | Identity | Experimental code |
 | 0.4 | Density | Experimental code |
 | 0.5 | Memory | Experimental merges, branches and bitemporal tables, graph draft |
-| 0.6 | Horizon | Planned |
+| 0.6 | Horizon | Experimental range reads |
 | 0.7 | Evolution | Planned |
 | 0.8 | Dimensions | Planned |
 | 0.9 | Bridge | Planned |

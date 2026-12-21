@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 — Horizon · Experimental
+
+- [Horizon v0.6.0](spec/HORIZON.md) reads selected columns and row ranges from immutable MORPH011 tables. An I64 filter can skip entire groups. Local and HTTPS readers verify the directory and each requested page.
+- Added bounded batches, a streaming writer, pinned ETags, independent Python bytes and [EXP-005](docs/EXP-005.md). [CI](https://github.com/charlesmmorais/morph/actions/runs/50793558659)
+
 ## 0.5.4 — Memory Compaction · Experimental
 
 - [Memory Compaction v0.5.4](spec/COMPACTION.md) writes a separate read-only MORPH010 archive. Choose exact history restoration or the last N snapshots per branch. Only full archives can restore the source.

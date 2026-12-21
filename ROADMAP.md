@@ -11,7 +11,7 @@
 - [Memory Branches v0.5.2](spec/BRANCHES.md) adds named branches in MORPH009. A fork shares an existing snapshot’s table segments. MORPH008 histories remain linear.
 - [Memory Merge v0.5.3](spec/MERGE.md) reconciles one keyed table across two branches. Independent changes combine automatically. Conflicting rows or fields require explicit choices. Use v0.5.3 or later to read merged files.
 - [Memory Compaction v0.5.4](spec/COMPACTION.md) writes a separate read-only MORPH010 archive. Choose exact history restoration or the last N snapshots per branch. Only full archives can restore the source.
-- M05 Horizon: range reads and consistency checks.
+- M05 [Horizon v0.6.0](spec/HORIZON.md) reads selected columns and row ranges from immutable MORPH011 tables. An I64 filter can skip entire groups. Local and HTTPS readers verify the directory and each requested page. [EXP-005](docs/EXP-005.md) covers local byte counts. Measure cloud latency and memory next.
 - M06 Evolution: workload traces, cost model, adaptation and comparative benchmarks.
 - M07 Dimensions: evaluate nested and multidimensional profiles. Target graph reader, writer, CSR/CSC and independent conformance tests.
 - M08 Bridge: Arrow interoperability and independent reader.

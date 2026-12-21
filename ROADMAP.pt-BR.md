@@ -11,7 +11,7 @@
 - [Memory Branches v0.5.2](spec/BRANCHES.pt-BR.md) introduz ramos nomeados no MORPH009. Cada ramo começa compartilhando os segmentos de tabela de um snapshot existente. Históricos MORPH008 continuam lineares.
 - [Memory Merge v0.5.3](spec/MERGE.pt-BR.md) reconcilia uma tabela com chave entre dois ramos. Alterações independentes são combinadas automaticamente. Conflitos de registro ou campo exigem decisões explícitas. Use a v0.5.3 ou posterior para ler arquivos mesclados.
 - [Memory Compaction v0.5.4](spec/COMPACTION.pt-BR.md) cria um arquivo MORPH010 separado, somente para leitura. Escolha entre preservar o histórico completo ou manter os últimos N snapshots por ramo. Apenas o modo integral permite restaurar a origem.
-- M05 Horizon: leituras por intervalos e verificações de consistência.
+- M05 [Horizon v0.6.0](spec/HORIZON.pt-BR.md) lê colunas e intervalos de linhas de tabelas imutáveis MORPH011. Um filtro I64 pode eliminar grupos inteiros. Os leitores local e HTTPS verificam o diretório e cada página solicitada. [EXP-005](docs/EXP-005.pt-BR.md) mede bytes locais. Faltam medições de latência em nuvem e consumo de memória.
 - M06 Evolution: registros de cargas, modelo de custo, adaptação e benchmarks comparativos.
 - M07 Dimensions: avaliar perfis aninhados e multidimensionais. Prever leitor e gravador de grafos, CSR/CSC e testes independentes de conformidade.
 - M08 Bridge: interoperabilidade Arrow e leitor independente.

@@ -62,6 +62,12 @@ Genesis, Structure, Identity and Density have experimental table implementations
 
 [Memory Compaction v0.5.4](../spec/COMPACTION.md) writes a separate read-only MORPH010 archive. Choose exact history restoration or the last N snapshots per branch. Only full archives can restore the source. An MPID match is confirmed byte for byte. Different layouts remain separate even when their MLIDs match.
 
+## Horizon · v0.6.0
+
+[Horizon v0.6.0](../spec/HORIZON.md) reads selected columns and row ranges from immutable MORPH011 tables. An I64 filter can skip entire groups. Local and HTTPS readers verify the directory and each requested page. [EXP-005](EXP-005.md) measures bytes with a separate open per query. The index ID must arrive through a trusted channel. HTTPS requests pin one object revision by strong ETag.
+
+![Horizon](../assets/horizon.svg)
+
 ## MORPH Graph · Memory v0.5
 
 [MORPH Graph](../spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.

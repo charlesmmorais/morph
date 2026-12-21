@@ -38,7 +38,7 @@ Tratar todos os bytes do arquivo como potencialmente hostis. Validar limites ant
 
 ## Escopo e estado
 
-De Genesis a Density, há armazenamento experimental de tabelas, compressão, projeção e identidade. Acesso remoto e adaptação continuam planejados. [Identity](../spec/IDENTITY.pt-BR.md) · [Vision](VISION.pt-BR.md)
+De Genesis a Density, há armazenamento experimental de tabelas, compressão, projeção e identidade. Horizon acrescenta leituras remotas por intervalo. A adaptação continua planejada. [Identity](../spec/IDENTITY.pt-BR.md) · [Vision](VISION.pt-BR.md)
 
 ## Memory Temporal · v0.5.1
 
@@ -55,6 +55,12 @@ De Genesis a Density, há armazenamento experimental de tabelas, compressão, pr
 ## Memory Compaction · v0.5.4
 
 [Memory Compaction v0.5.4](../spec/COMPACTION.pt-BR.md) cria um arquivo MORPH010 separado, somente para leitura. Escolha entre preservar o histórico completo ou manter os últimos N snapshots por ramo. Apenas o modo integral permite restaurar a origem. Uma coincidência de MPID é confirmada byte a byte. Layouts diferentes continuam separados mesmo quando seus MLIDs coincidem.
+
+## Horizon · v0.6.0
+
+[Horizon v0.6.0](../spec/HORIZON.pt-BR.md) lê colunas e intervalos de linhas de tabelas imutáveis MORPH011. Um filtro I64 pode eliminar grupos inteiros. Os leitores local e HTTPS verificam o diretório e cada página solicitada. [EXP-005](EXP-005.pt-BR.md) mede os bytes com uma abertura por consulta. O ID do índice deve chegar por um canal confiável. As requisições HTTPS fixam a versão do objeto por ETag forte.
+
+![Horizon](../assets/horizon.pt-BR.svg)
 
 ## MORPH Graph · Memory v0.5
 

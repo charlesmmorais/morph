@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="446" viewBox="0 0 960 446" role="img"><title>Horizon   /   Leitura de duas páginas entre 400</title><rect width="960" height="446" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">Horizon   /   Leitura de duas páginas entre 400</text>
+<text x="36" y="87" fill="#9fd3f2" font-size="20" text-anchor="start">Retorne amount quando id estiver entre 42010 e 42019</text>
+<text x="344" y="130" fill="#f4f8ff" font-size="19" text-anchor="middle">id</text>
+<rect x="266" y="147" width="156" height="48" rx="6" fill="#21354f"/><text x="344" y="178" fill="#809ab5" font-size="17" text-anchor="middle">—</text>
+<rect x="266" y="205" width="156" height="48" rx="6" fill="#235676"/><text x="344" y="236" fill="#ffffff" font-size="17" text-anchor="middle">1 · filtro</text>
+<rect x="266" y="263" width="156" height="48" rx="6" fill="#21354f"/><text x="344" y="294" fill="#809ab5" font-size="17" text-anchor="middle">—</text>
+<text x="510" y="130" fill="#f4f8ff" font-size="19" text-anchor="middle">amount</text>
+<rect x="432" y="147" width="156" height="48" rx="6" fill="#21354f"/><text x="510" y="178" fill="#809ab5" font-size="17" text-anchor="middle">—</text>
+<rect x="432" y="205" width="156" height="48" rx="6" fill="#106e64"/><text x="510" y="236" fill="#ffffff" font-size="17" text-anchor="middle">2 · saída</text>
+<rect x="432" y="263" width="156" height="48" rx="6" fill="#21354f"/><text x="510" y="294" fill="#809ab5" font-size="17" text-anchor="middle">—</text>
+<text x="676" y="130" fill="#f4f8ff" font-size="19" text-anchor="middle">score</text>
+<rect x="598" y="147" width="156" height="48" rx="6" fill="#21354f"/><text x="676" y="178" fill="#809ab5" font-size="17" text-anchor="middle">—</text>
+<rect x="598" y="205" width="156" height="48" rx="6" fill="#21354f"/><text x="676" y="236" fill="#809ab5" font-size="17" text-anchor="middle">—</text>
+<rect x="598" y="263" width="156" height="48" rx="6" fill="#21354f"/><text x="676" y="294" fill="#809ab5" font-size="17" text-anchor="middle">—</text>
+<text x="842" y="130" fill="#f4f8ff" font-size="19" text-anchor="middle">payload</text>
+<rect x="764" y="147" width="156" height="48" rx="6" fill="#21354f"/><text x="842" y="178" fill="#809ab5" font-size="17" text-anchor="middle">—</text>
+<rect x="764" y="205" width="156" height="48" rx="6" fill="#21354f"/><text x="842" y="236" fill="#809ab5" font-size="17" text-anchor="middle">—</text>
+<rect x="764" y="263" width="156" height="48" rx="6" fill="#21354f"/><text x="842" y="294" fill="#809ab5" font-size="17" text-anchor="middle">—</text>
+<text x="36" y="178" fill="#b8d2e5" font-size="19" text-anchor="start">41000 – 41999</text>
+<text x="36" y="236" fill="#72ddce" font-size="19" text-anchor="start">42000 – 42999</text>
+<text x="36" y="294" fill="#b8d2e5" font-size="19" text-anchor="start">43000 – 43999</text>
+<text x="36" y="356" fill="#f4f8ff" font-size="18" text-anchor="start">Recorte de 3 dos 100 grupos. O índice descarta 99 grupos.</text>
+<text x="36" y="404" fill="#72ddce" font-size="19" text-anchor="start">24.964 B de metadados  +  9.000 B de id  +  9.000 B de amount  =  42.964 B</text>
+</g></svg>

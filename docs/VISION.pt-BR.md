@@ -62,6 +62,12 @@ Genesis, Structure, Identity e Density possuem código experimental para tabelas
 
 [Memory Compaction v0.5.4](../spec/COMPACTION.pt-BR.md) cria um arquivo MORPH010 separado, somente para leitura. Escolha entre preservar o histórico completo ou manter os últimos N snapshots por ramo. Apenas o modo integral permite restaurar a origem. Uma coincidência de MPID é confirmada byte a byte. Layouts diferentes continuam separados mesmo quando seus MLIDs coincidem.
 
+## Horizon · v0.6.0
+
+[Horizon v0.6.0](../spec/HORIZON.pt-BR.md) lê colunas e intervalos de linhas de tabelas imutáveis MORPH011. Um filtro I64 pode eliminar grupos inteiros. Os leitores local e HTTPS verificam o diretório e cada página solicitada. [EXP-005](EXP-005.pt-BR.md) mede os bytes com uma abertura por consulta. O ID do índice deve chegar por um canal confiável. As requisições HTTPS fixam a versão do objeto por ETag forte.
+
+![Horizon](../assets/horizon.pt-BR.svg)
+
 ## MORPH Graph · Memory v0.5
 
 [MORPH Graph](../spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.

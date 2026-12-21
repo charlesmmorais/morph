@@ -38,7 +38,7 @@ Treat all file bytes as hostile. Validate bounds before allocation, reject overf
 
 ## Scope and status
 
-Genesis through Density provide experimental table storage, compression, projection and identity. Remote access and adaptation remain planned. [Identity](../spec/IDENTITY.md) · [Vision](VISION.md)
+Genesis through Density provide experimental table storage, compression, projection and identity. Horizon adds remote range reads. Adaptation remains planned. [Identity](../spec/IDENTITY.md) · [Vision](VISION.md)
 
 ## Memory Temporal · v0.5.1
 
@@ -55,6 +55,12 @@ Genesis through Density provide experimental table storage, compression, project
 ## Memory Compaction · v0.5.4
 
 [Memory Compaction v0.5.4](../spec/COMPACTION.md) writes a separate read-only MORPH010 archive. Choose exact history restoration or the last N snapshots per branch. Only full archives can restore the source. An MPID match is confirmed byte for byte. Different layouts remain separate even when their MLIDs match.
+
+## Horizon · v0.6.0
+
+[Horizon v0.6.0](../spec/HORIZON.md) reads selected columns and row ranges from immutable MORPH011 tables. An I64 filter can skip entire groups. Local and HTTPS readers verify the directory and each requested page. [EXP-005](EXP-005.md) measures bytes with a separate open per query. The index ID must arrive through a trusted channel. HTTPS requests pin one object revision by strong ETag.
+
+![Horizon](../assets/horizon.svg)
 
 ## MORPH Graph · Memory v0.5
 

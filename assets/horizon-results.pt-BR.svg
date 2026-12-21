@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="452" viewBox="0 0 960 452" role="img"><title>EXP-005   /   Bytes lidos por consulta</title><rect width="960" height="452" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">EXP-005   /   Bytes lidos por consulta</text>
+<text x="36" y="86" fill="#b8d2e5" font-size="18" text-anchor="start">100.000 linhas   ·   4 colunas   ·   Inclui a abertura do arquivo</text>
+<text x="36" y="137" fill="#a2c0dd" font-size="18" text-anchor="start">Consulta</text>
+<text x="485" y="137" fill="#a2c0dd" font-size="18" text-anchor="end">Metadados</text>
+<text x="690" y="137" fill="#a2c0dd" font-size="18" text-anchor="end">Páginas (B)</text>
+<text x="911" y="137" fill="#a2c0dd" font-size="18" text-anchor="end">Total (B)</text>
+<text x="36" y="178" fill="#f4f8ff" font-size="19" text-anchor="start">Leitura completa</text>
+<text x="485" y="178" fill="#f4f8ff" font-size="19" text-anchor="end">24.964</text>
+<text x="690" y="178" fill="#f4f8ff" font-size="19" text-anchor="end">75.200.000</text>
+<text x="911" y="178" fill="#8df2d7" font-size="19" text-anchor="end">75.224.964</text>
+<text x="36" y="224" fill="#f4f8ff" font-size="19" text-anchor="start">Apenas amount</text>
+<text x="485" y="224" fill="#f4f8ff" font-size="19" text-anchor="end">24.964</text>
+<text x="690" y="224" fill="#f4f8ff" font-size="19" text-anchor="end">900.000</text>
+<text x="911" y="224" fill="#8df2d7" font-size="19" text-anchor="end">924.964</text>
+<rect x="23" y="240" width="910" height="42" rx="6" fill="#10564f"/><text x="36" y="270" fill="#f4f8ff" font-size="19" text-anchor="start">Filtro por id</text>
+<text x="485" y="270" fill="#f4f8ff" font-size="19" text-anchor="end">24.964</text>
+<text x="690" y="270" fill="#f4f8ff" font-size="19" text-anchor="end">18.000</text>
+<text x="911" y="270" fill="#8df2d7" font-size="19" text-anchor="end">42.964</text>
+<text x="36" y="316" fill="#f4f8ff" font-size="19" text-anchor="start">Faixa de linhas</text>
+<text x="485" y="316" fill="#f4f8ff" font-size="19" text-anchor="end">24.964</text>
+<text x="690" y="316" fill="#f4f8ff" font-size="19" text-anchor="end">9.000</text>
+<text x="911" y="316" fill="#8df2d7" font-size="19" text-anchor="end">33.964</text>
+<text x="36" y="362" fill="#f4f8ff" font-size="19" text-anchor="start">Sem candidatos</text>
+<text x="485" y="362" fill="#f4f8ff" font-size="19" text-anchor="end">24.964</text>
+<text x="690" y="362" fill="#f4f8ff" font-size="19" text-anchor="end">0</text>
+<text x="911" y="362" fill="#8df2d7" font-size="19" text-anchor="end">24.964</text>
+<text x="36" y="416" fill="#72ddce" font-size="19" text-anchor="start">Dez linhas filtradas   ·   99,94% menos bytes que a leitura completa</text>
+</g></svg>
