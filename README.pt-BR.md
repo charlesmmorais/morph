@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.5.1 · Memory Temporal** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50727817930)
+> **v0.5.2 · Memory Branches** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50780574625)
 
 ## Por que MORPH?
 
@@ -35,6 +35,18 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Cenários independentes
+
+[Memory Branches v0.5.2](spec/BRANCHES.pt-BR.md) introduz ramos nomeados no MORPH009. Cada ramo começa compartilhando os segmentos de tabela de um snapshot existente. Históricos MORPH008 continuam lineares.
+
+![Memory Branches](assets/branches.pt-BR.svg)
+
+Execute o [exemplo](examples/branches.rs) com um nome de arquivo novo.
+
+```sh
+cargo run --example branches -- cases.morph
+```
 
 ## O que sabíamos sobre o dia 12?
 
@@ -153,7 +165,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.2 | Structure | Código experimental |
 | 0.3 | Identity | Código experimental |
 | 0.4 | Density | Código experimental |
-| 0.5 | Memory | Tabelas bitemporais experimentais, proposta de grafos |
+| 0.5 | Memory | Ramos e tabelas bitemporais experimentais, proposta de grafos |
 | 0.6 | Horizon | Planejado |
 | 0.7 | Evolution | Planejado |
 | 0.8 | Dimensions | Planejado |

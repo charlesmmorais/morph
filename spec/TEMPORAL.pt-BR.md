@@ -58,3 +58,7 @@ Inserções têm apenas after, exclusões apenas before e atualizações ambos. 
 DIFF exige esquemas idênticos, inclusive a ordem, quando os dois objetos existem. Um objeto ausente de um lado equivale a uma tabela vazia. A ausência nos dois lados retorna NotFound. Portanto, comparar uma tabela vazia com um objeto ausente produz zero alterações de registros. Consulte os descritores dos snapshots para distinguir criação e exclusão do objeto.
 
 Cada consulta decodifica integralmente as tabelas selecionadas. Indexar $n$ linhas de largura fixa custa $O(n\log n)$ em tempo e $O(n)$ em espaço auxiliar, além dos dados decodificados e da saída. O protótipo ainda não possui índice temporal persistente, busca de transação por data de calendário ou percursos em grafos. Aplicam-se os limites de Memory.
+
+## MORPH009
+
+[Memory Branches v0.5.2](BRANCHES.pt-BR.md) introduz ramos nomeados no MORPH009. Cada ramo começa compartilhando os segmentos de tabela de um snapshot existente. Históricos MORPH008 continuam lineares. Use branch_as_of para localizar o snapshot de um ramo em determinada geração global antes de selecionar os registros.

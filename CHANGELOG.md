@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2 — Memory Branches · Experimental
+
+- [Memory Branches v0.5.2](spec/BRANCHES.md) adds named branches in MORPH009. A fork shares an existing snapshot’s table segments. MORPH008 histories remain linear.
+- Branch-local writes, historical lookup, recovery tests and an independent binary fixture. [CI](https://github.com/charlesmmorais/morph/actions/runs/50780574625)
+
 ## 0.5.1 — Memory Temporal · Experimental
 
 - [Memory Temporal v0.5.1](spec/TEMPORAL.md) selects the facts valid at a given time as recorded in an exact generation. The Rust API compares complete rows by I64 key. MORPH008 bytes are unchanged.

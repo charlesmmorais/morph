@@ -58,3 +58,7 @@ Insertions have only after, deletions only before, updates both. Unchanged rows 
 DIFF requires identical schemas, including order, when both objects exist. A missing object on one side acts as an empty table. Absence on both sides returns NotFound. An existing empty table and an absent object therefore yield zero row changes. Inspect snapshot descriptors to distinguish object lifecycle events.
 
 Each query decodes the full selected tables. Indexing $n$ fixed-width rows takes $O(n\log n)$ time and $O(n)$ auxiliary space, plus decoded data and output. The prototype has no persistent temporal index, wall-clock transaction lookup or graph traversal. The existing Memory limits apply.
+
+## MORPH009
+
+[Memory Branches v0.5.2](BRANCHES.md) adds named branches in MORPH009. A fork shares an existing snapshot’s table segments. MORPH008 histories remain linear. Use branch_as_of to resolve a branch at a global generation before selecting records.

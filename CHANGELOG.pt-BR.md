@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.5.2 — Memory Branches · Experimental
+
+- [Memory Branches v0.5.2](spec/BRANCHES.pt-BR.md) introduz ramos nomeados no MORPH009. Cada ramo começa compartilhando os segmentos de tabela de um snapshot existente. Históricos MORPH008 continuam lineares.
+- Gravações por ramo, consultas históricas, testes de recuperação e vetor binário independente. [CI](https://github.com/charlesmmorais/morph/actions/runs/50780574625)
+
 ## 0.5.1 — Memory Temporal · Experimental
 
 - [Memory Temporal v0.5.1](spec/TEMPORAL.pt-BR.md) seleciona os fatos válidos em um instante conforme registrados em uma geração exata. A API Rust compara registros completos por chave I64. Os bytes do MORPH008 permanecem compatíveis.

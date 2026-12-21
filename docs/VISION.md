@@ -50,6 +50,10 @@ Genesis, Structure, Identity and Density have experimental table implementations
 
 [Memory Temporal v0.5.1](../spec/TEMPORAL.md) selects the facts valid at a given time as recorded in an exact generation. The Rust API compares complete rows by I64 key. MORPH008 bytes are unchanged. Commit order supplies transaction time. Application columns supply half-open validity intervals. Calendar commit timestamps and temporal indexes remain open.
 
+## Memory Branches · v0.5.2
+
+[Memory Branches v0.5.2](../spec/BRANCHES.md) adds named branches in MORPH009. A fork shares an existing snapshot’s table segments. MORPH008 histories remain linear. Logical ancestry selects the inherited objects. The physical chain verifies global append order.
+
 ## MORPH Graph · Memory v0.5
 
 [MORPH Graph](../spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.
