@@ -1,0 +1,13 @@
+# Changelog
+
+**English** | [Português (Brasil)](CHANGELOG.pt-BR.md)
+
+## Unreleased — Genesis (0.1.0 development)
+
+- Initial experimental binary profile for rectangular signed 64-bit integer datasets.
+- Row-major and column-major encoding and deterministic conversion.
+- Experimental CLI and malformed-input tests.
+- Cross-platform CI configuration; execution results are not asserted here.
+- English and Brazilian Portuguese documentation.
+
+No stable release or benchmark result is claimed.
