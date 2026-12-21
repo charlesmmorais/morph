@@ -15,3 +15,14 @@ cargo build --release
 MLID esperado: `0eddcd3afd8e62cdeed968c9a306d8e4c588b0a5ecfb16e675e7a8cfc5ef9487`.
 
 A aprovação da v0.3.0 não comprova a aprovação dos novos testes v0.3.1. Benchmarks, fuzzing, CLI tipada e importação/exportação permanecem pendentes. Nenhuma superioridade de desempenho demonstrada. Próximo experimento: medir leitura integral e projeção em layouts fixos com dados determinísticos, tamanhos dentro dos limites Structure, repetições e registro de hardware.
+
+## EXP-001
+
+![Conformance](../assets/conformance.pt-BR.svg)
+
+| ID | Nome |
+|---|---|
+| 1 | Olá |
+| 2 | NULL |
+
+Tamanhos conferidos diretamente no vetor hexadecimal versionado: 90 / 98 bytes. [CI 76](https://github.com/charlesmmorais/morph/actions/runs/50721479194).
