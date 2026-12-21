@@ -121,3 +121,83 @@ fn page_boundaries_corruption_and_eviction()->io::Result<()> {
     assert!(Store::open(&f.0,r,1).is_err());
     Ok(())
 }
+
+#[test]
+fn disk_matches_memory_and_parallel_segments()->io::Result<()> {
+    let f=Temp::new("disk");
+    let g=graph();
+    let receipt=create(&f.0,g.vertices(),6,g.edges().to_vec(),2)?;
+    let reader=Reader::build(g,Layout::Csr);
+    for workers in [1,2,4] {
+        let mut s=query::DiskSession::open(&f.0,receipt,workers)?;
+        for q in [
+            "MATCH (a) RETURN ID(a),a.e,a.a,a.b,a.c,a.d",
+            "MATCH (a)-[r]->(b) RETURN ID(a),LABEL(r),ID(r),ID(b) LIMIT 5",
+            "MATCH (a)-[r]->(b) WHERE ID(b)=9 AND r.c < 0 RETURN PATH(),EDGES()",
+            "MATCH (a)<-[]-(b)-[]->(c) WHERE ID(c)=20 RETURN PATH(),EDGES()",
+            "MATCH (a)-[*1..3]->(b) WHERE ID(b)=9 AND LENGTH()>=2 RETURN ID(a),ID(b),PATH(),EDGES()",
+            "MATCH (a)-[*1..3]->(b) WHERE ID(a)=1 RETURN LENGTH(),COUNT(*)",
+            "MATCH (a)-[r]->(b), (a)-[s]->(c) RETURN ID(a),ID(b),ID(c),EDGES()",
+            "MATCH (a)-[r]->(b) RETURN ID(b), SUM(r.c),AVG(r.c),MIN(r.c),MAX(r.c),COUNT(*)",
+            "MATCH (a)-[r]->(b) WHERE ID(a)=19 RETURN COUNT(*),SUM(r.c)",
+            "MATCH (a:missing) RETURN ID(a)",
+            "MATCH (a)-[r]->(b) WHERE a.no IS NULL AND b.a IS NULL RETURN EDGES()",
+        ] {
+            let expected=reader.query(q)?;
+            let r=s.query(q)?;
+            assert_eq!(r.workers,workers.min(if q.contains("-[") {3} else {4}));
+            let o=r.output;
+            assert_eq!((o.columns,o.rows,o.matched,o.truncated),
+                (expected.columns,expected.rows,expected.matched,expected.truncated),"{q}");
+        }
+        assert!(s.query("MATCH (a) RETURN PAGERANK(a)").is_err());
+        assert!(s.query("MATCH (a) RETURN LOUVAIN(a)").is_err());
+    }
+    Ok(())
+}
+
+#[test]
+fn disk_index_identity_and_types()->io::Result<()> {
+    let f=Temp::new("sidecar");
+    let g=graph();
+    let r=create(&f.0,g.vertices(),6,g.edges().to_vec(),1)?;
+    let mut s=query::DiskSession::open(&f.0,r,1)?;
+    for (key,literal) in [("c","-2"),("b","true"),("e","'São Paulo'")] {
+        let idx=Temp::new(&format!("ix-{key}"));
+        let hash=s.build_index(key,&idx.0)?;
+        let mut t=query::DiskSession::open(&f.0,r,2)?;
+        t.attach_index(&idx.0,hash)?;
+        let q=format!("MATCH (v) WHERE v.{key}={literal} RETURN ID(v)");
+        let out=t.query(&q)?.output;
+        assert_eq!(out.rows,s.query(&q)?.output.rows);
+        assert!(out.plan.contains("index "));
+        assert_eq!(out.matched,4);
+        assert!(t.attach_index(&idx.0,[0;32]).is_err());
+        let other=Temp::new(&format!("other-{key}"));
+        let r2=create(&other.0,g.vertices(),0,[],1)?;
+        assert!(query::DiskSession::open(&other.0,r2,1)?.attach_index(&idx.0,hash).is_err());
+        fs::write(&idx.0,b"truncated")?;
+        assert!(t.attach_index(&idx.0,hash).is_err());
+    }
+    Ok(())
+}
+
+#[test]
+fn disk_direction_workers_and_corruption()->io::Result<()> {
+    let f=Temp::new("direction");
+    let g=graph();
+    let r=create(&f.0,g.vertices(),6,g.edges().to_vec(),1)?;
+    assert!(query::DiskSession::open(&f.0,r,0).is_err());
+    assert!(query::DiskSession::open(&f.0,r,9).is_err());
+    let mut s=query::DiskSession::open(&f.0,r,3)?;
+    let out=s.query("MATCH (a)-[]->(b) WHERE ID(b)=1 RETURN ID(a)")?;
+    assert!(out.output.plan.contains("backward ID"));
+    assert_eq!(out.output.inspected,1);
+    assert_eq!(out.output.rows.len(),1);
+    drop(s);
+    let mut data=fs::read(&f.0)?;
+    data[10]^=1;
+    fs::write(&f.0,data)?;
+    assert!(query::DiskSession::open(&f.0,r,1).is_err());
+    Ok(())
+}

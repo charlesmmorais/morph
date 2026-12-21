@@ -1,4 +1,6 @@
-//! Bounded, read-only pattern matching on MORPH012.
+//! Bounded, read-only pattern matching on MORPH012 and MORPH013.
+mod disk;
+pub use disk::{DiskSession,DiskReport};
 mod parse;
 mod performance;
 pub use performance::Session;
@@ -82,15 +84,19 @@ impl Binding<'_> {
             Expr::PageRank(_)=>self.scores.rank[&id].into(),
             Expr::Louvain(_)=>self.scores.groups[&id].into(),
             Expr::Property(_,name)=>{
-                let Ok(i)=a.properties.binary_search_by(|(key,_)| key.cmp(name)) else {return Value::Null};
-                match &a.properties[i].1 {
-                    Property::Null=>Value::Null, Property::Integer(n)=>(*n).into(),
-                    Property::Text(s)=>s.clone().into(), Property::Bool(b)=>(*b).into(),
-                    Property::Reference(n)=>json!({"ref":n}),
-                }
+                property(a,name)
             }
             _=>unreachable!()
         }
+    }
+}
+
+fn property(a:&super::Attributes,name:&String)->Value {
+    let Ok(i)=a.properties.binary_search_by(|(key,_)| key.cmp(name)) else {return Value::Null};
+    match &a.properties[i].1 {
+        Property::Null=>Value::Null, Property::Integer(n)=>(*n).into(),
+        Property::Text(s)=>s.clone().into(), Property::Bool(b)=>(*b).into(),
+        Property::Reference(n)=>json!({"ref":n}),
     }
 }
 
@@ -153,7 +159,7 @@ impl State {
 
 #[derive(Default)]
 struct Results {
-    raw:Vec<(Vec<usize>,Vec<Value>)>,
+    raw:Vec<(Vec<u64>,Vec<Value>)>,
     groups:BTreeMap<String,(Vec<Value>,Vec<State>)>,
     inspected:usize,
     matched:usize,
@@ -162,9 +168,13 @@ struct Results {
 
 impl Results {
     fn record(&mut self,q:&Query,b:Binding<'_>) -> Result<()> {
+        let values=q.columns.iter().map(|c| b.eval(&c.expr)).collect();
+        self.push(q,values,||b.path.iter().map(|&i|i as u64).collect())
+    }
+
+    fn push(&mut self,q:&Query,values:Vec<Value>,key:impl FnOnce()->Vec<u64>) -> Result<()> {
         self.matched+=1;
         if self.matched>100000 {return Err(error("match budget exceeded"));}
-        let values: Vec<_>=q.columns.iter().map(|c| b.eval(&c.expr)).collect();
         if q.columns.iter().any(|c| c.op.is_some()) {
             let key:Vec<_>=q.columns.iter().zip(&values).filter_map(|(c,v)| c.op.is_none().then_some(v)).collect();
             let k=serde_json::to_string(&key)?;
@@ -181,7 +191,7 @@ impl Results {
             }
         } else {
             self.bytes+=serde_json::to_vec(&values)?.len();
-            self.raw.push((b.path.to_vec(),values));
+            self.raw.push((key(),values));
         }
         if self.bytes>16<<20 {return Err(error("result budget exceeded"));}
         Ok(())

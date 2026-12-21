@@ -179,6 +179,8 @@ pub struct Stats {pub hits:u64,pub misses:u64,pub bytes:u64}
 
 pub struct Store {
     file:File,body:u64,n:u32,m:u32,vt:u64,segments:Vec<Segment>,mlid:Id,
+    // Optional bounded history of evicted page numbers for query sessions.
+    ghost:Vec<u64>,ceiling:usize,
     hashes:Vec<u8>,capacity:usize,cache:VecDeque<(u64,Vec<u8>)>,stats:Stats,
 }
 
@@ -223,7 +225,7 @@ impl Store {
             return Err(bad());
         }
         let mut out=Self{file,body,n,m,vt,segments,mlid,hashes:r.0.to_vec(),
-            capacity,cache:VecDeque::new(),stats:Stats::default()};
+            capacity,ghost:Vec::new(),ceiling:capacity,cache:VecDeque::new(),stats:Stats::default()};
         if out.read(0,8)?.as_slice()!=MAGIC {return Err(bad());}
         Ok(out)
     }
@@ -231,6 +233,17 @@ impl Store {
     pub fn counts(&self)->(u32,u32) {(self.n,self.m)}
     pub fn stats(&self)->Stats {self.stats}
     pub fn cached_pages(&self)->usize {self.cache.len()}
+
+    pub(super) fn adaptive(&mut self,ceiling:usize) {
+        self.ceiling=ceiling;
+        self.ghost=vec![u64::MAX;2*ceiling];
+    }
+    pub(super) fn capacity(&self)->usize {self.capacity}
+    pub(super) fn segments(&self)->usize {self.segments.len()}
+    pub(super) fn vertex_id(&mut self,rank:u32)->io::Result<u64> {
+        if rank>=self.n {return Err(bad());}
+        self.u64_at(self.vt+16*rank as u64)
+    }
 
     fn page(&mut self,i:u64)->io::Result<&[u8]> {
         if let Some(j)=self.cache.iter().position(|x|x.0==i) {
@@ -249,7 +262,19 @@ impl Store {
             if Sha256::digest(&buf)[..]!=self.hashes[j..j+32] {return Err(bad());}
             self.stats.misses+=1;
             self.stats.bytes+=len as u64;
-            if self.cache.len()==self.capacity {self.cache.pop_back();}
+            if !self.ghost.is_empty() {
+                let slot=i as usize%self.ghost.len();
+                if self.ghost[slot]==i {
+                    self.capacity=(self.capacity*2).min(self.ceiling);
+                    self.ghost[slot]=u64::MAX;
+                }
+            }
+            if self.cache.len()==self.capacity {
+                if let Some((old,_))=self.cache.pop_back() {
+                    let n=self.ghost.len();
+                    if n>0 {self.ghost[old as usize%n]=old;}
+                }
+            }
             self.cache.push_front((i,buf));
         }
         Ok(&self.cache[0].1)
@@ -334,24 +359,49 @@ impl Store {
 
     /// Stream incident edges by ID. Return false from the callback to stop.
     pub fn visit(&mut self,id:u64,direction:Direction,mut f:impl FnMut(Edge)->bool)->io::Result<u64> {
+        self.visit_part(id,direction,(0,1),|_,e|Ok(f(e)))
+    }
+
+    fn row(&mut self,s:Segment,rank:u32,d:usize)->io::Result<Option<(u64,u32,u32)>> {
+        if rank<s.lo[d] || rank>s.hi[d] {return Ok(None);}
+        let at=s.index(self.n,d);
+        let row=at+4*rank as u64;
+        let a=self.u32_at(row)?;
+        let b=self.u32_at(row+4)?;
+        if a>b || b>s.k {return Err(bad());}
+        Ok(Some((at+4*(self.n as u64+1),a,b)))
+    }
+
+    // Estimate row pages, slot pages and one record lookup per candidate.
+    pub(super) fn page_cost(&mut self,id:u64,incoming:bool)->io::Result<u64> {
+        let Some(rank)=self.rank(id)? else {return Ok(1)};
+        let mut cost=1;
+        for i in 0..self.segments.len() {
+            if let Some((base,a,b))=self.row(self.segments[i],rank,incoming as usize)? {
+                cost+=1;
+                if b>a {
+                    let page=|j:u32|(base+4*j as u64)/PAGE as u64;
+                    cost+=page(b-1)-page(a)+1+(b-a) as u64;
+                }
+            }
+        }
+        Ok(cost)
+    }
+
+    pub(super) fn visit_part(&mut self,id:u64,direction:Direction,part:(usize,usize),
+        mut f:impl FnMut(&mut Self,Edge)->io::Result<bool>)->io::Result<u64> {
         let Some(rank)=self.rank(id)? else {return Ok(0)};
         let d=usize::from(direction==Direction::In);
         let mut count=0;
-        for i in 0..self.segments.len() {
+        for i in (part.0..self.segments.len()).step_by(part.1) {
             let s=self.segments[i];
-            if rank<s.lo[d] || rank>s.hi[d] {continue;}
-            let at=s.index(self.n,d);
-            let row=at+4*rank as u64;
-            let a=self.u32_at(row)?;
-            let b=self.u32_at(row+4)?;
-            if a>b || b>s.k {return Err(bad());}
-            let base=at+4*(self.n as u64+1);
+            let Some((base,a,b))=self.row(s,rank,d)? else {continue};
             for j in a..b {
                 let slot=self.u32_at(base+4*j as u64)?;
                 let e=self.decode(s,slot)?;
                 if (if d==0 {e.src} else {e.dst})!=id {return Err(bad());}
                 count+=1;
-                if !f(e) {return Ok(count);}
+                if !f(self,e)? {return Ok(count);}
             }
         }
         Ok(count)
