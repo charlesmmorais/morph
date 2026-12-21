@@ -30,3 +30,9 @@
 - English and Brazilian Portuguese documentation.
 
 No stable release or benchmark result is claimed.
+
+## Density Semantic — v0.4.1 experimental
+
+![Semantic architecture](assets/semantic.svg)
+
+Field segments, Raw/RLE/Zstd, selective projection and MLID preservation. [Specification and mathematical model](spec/SEMANTIC.md). CI pending; Delta, dictionary, bit packing and hybrid groups planned.
