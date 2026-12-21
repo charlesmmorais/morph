@@ -171,3 +171,9 @@ MORPH005: Packing e Delta + Packing para I64 sem nulos; leitor MORPH004 compatí
 MORPH006 grupos contíguos comprimidos; MORPH007 Dictionary UTF8. [Especificação, exemplo e matemática](spec/HYBRID.pt-BR.md). CI pendente. Próximo: v0.4.5 Density Validation; v0.5 Memory; v0.6 Horizon; v0.7 Evolution; v0.8 Dimensions; v0.9 Bridge; v1.0 Morph.
 
 ![Hybrid](assets/hybrid.pt-BR.svg)
+
+## v0.4.5 — Density Validation
+
+[Critérios, testes e evidências](docs/DENSITY-VALIDATION.pt-BR.md). CI pendente; Memory condicionado à validação.
+
+![Density Validation](assets/density-validation.pt-BR.svg)
