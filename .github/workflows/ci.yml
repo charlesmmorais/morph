@@ -35,3 +35,12 @@ jobs:
         with:
           name: evolution-${{ matrix.os }}
           path: evolution.csv
+      - run: python tools/dimensions.py --check
+      - shell: bash
+        run: |
+          set -eo pipefail
+          cargo run --release --example graph_lab | tee dimensions.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dimensions-${{ matrix.os }}
+          path: dimensions.csv
