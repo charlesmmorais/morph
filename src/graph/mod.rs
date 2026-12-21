@@ -2,6 +2,8 @@
 use crate::identity::{self, Id, LogicalProfile};
 use std::{collections::BTreeSet, io};
 
+mod intelligence;
+pub use intelligence::{Analytics, Communities, Degree, Path, Workload};
 mod history;
 pub use history::{GraphStore, Update, read_at};
 

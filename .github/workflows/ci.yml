@@ -44,3 +44,15 @@ jobs:
         with:
           name: dimensions-${{ matrix.os }}
           path: dimensions.csv
+      - name: EXP-009 two million edges
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -eo pipefail
+          cargo build --release --example graph_intelligence_lab
+          /usr/bin/time -f 'peak_kib=%M' target/release/examples/graph_intelligence_lab | tee graph-intelligence.csv
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: graph-intelligence
+          path: graph-intelligence.csv
