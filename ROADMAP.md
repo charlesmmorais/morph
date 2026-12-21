@@ -30,3 +30,7 @@ Field segments, Raw/RLE/Zstd, selective projection and MLID preservation. [Speci
 ## v0.4.2 — Density Intelligence
 
 Delta, Bit Packing and Dictionary primitives; container integration and EXP-003 pending. [Mathematical models and protocol](spec/CODECS.md). v0.4.1 CI 109 passed; new tests unconfirmed.
+
+## v0.4.3 — Density Integration
+
+MORPH005: Packing and Delta + Packing for I64 without nulls; compatible MORPH004 reader. [Specification and mathematical models](spec/INTEGRATION.md). CI, Dictionary and hybrid groups pending.
