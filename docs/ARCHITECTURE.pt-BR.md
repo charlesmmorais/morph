@@ -4,6 +4,12 @@
 
 O MORPH separa valores lógicos, representação física e estado histórico. É um formato de arquivo com biblioteca de referência, não um SGBD. Um escritor pode transformar representações físicas; leitores nunca modificam arquivos silenciosamente.
 
+## Um formato universal para diferentes dados
+
+**Um formato. Muitas morfologias.**
+
+O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries temporais, grafos, tensores, vetores, geometrias, matrizes esparsas e objetos binários em uma infraestrutura extensível comum. Cada perfil define seu modelo lógico, regras de equivalência, serialização canônica e layouts físicos permitidos. Identidade, integridade, manifestos e acesso seletivo constituem serviços compartilhados. A implementação atual suporta somente o perfil tabular; os demais são objetivos de pesquisa e desenvolvimento.
+
 ## Invariantes
 
 1. A decodificação sem perdas reproduz o conjunto lógico tipado e ordenado.
