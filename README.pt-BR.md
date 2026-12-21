@@ -46,12 +46,14 @@ cargo run -- transpose example.morph column.morph
 
 ## Documentação
 
-- [Visão e arquitetura](docs/ARCHITECTURE.md)
-- [Especificação binária](spec/FORMAT.md)
-- [Pesquisa e avaliação](docs/RESEARCH.md)
-- [Roadmap](ROADMAP.md)
+- [Visão e arquitetura](docs/ARCHITECTURE.pt-BR.md)
+- [Especificação binária](spec/FORMAT.pt-BR.md)
+- [Pesquisa e avaliação](docs/RESEARCH.pt-BR.md)
+- [Roadmap](ROADMAP.pt-BR.md)
 
-Os documentos técnicos acima estão inicialmente em inglês.
+- [Histórico de alterações](CHANGELOG.pt-BR.md)
+
+Todos os documentos acima possuem versões em inglês e português.
 
 ## Contribuições
 
