@@ -8,7 +8,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> Status: Identity (0.3.0 development). Not production-ready. No performance superiority or scientific novelty is claimed.
+> Status: Validation (0.3.1 development). Not production-ready. No performance superiority or scientific novelty is claimed.
 
 ## Why MORPH?
 
@@ -89,6 +89,8 @@ cargo run -- transpose example.morph column.morph
 
 ## Documentation
 
+- [Validation and evidence](docs/VALIDATION.md)
+
 - [Scientific and technological vision](docs/VISION.md)
 - [Development policy](docs/DEVELOPMENT.md)
 - [Logical profile contract](spec/PROFILES.md)
@@ -117,7 +119,7 @@ cargo run -- transpose example.morph column.morph
 | 0.9 | Bridge | Planned |
 | 1.0 | Morph | Future stable specification |
 
-[Logical profile contract](spec/PROFILES.md). Build and benchmarks are not yet confirmed; only the table profile has experimental code. Universal diagrams represent the target architecture.
+[Logical profile contract](spec/PROFILES.md). v0.3.0 CI passed on three operating systems; new v0.3.1 tests and benchmarks are not yet confirmed; only the table profile has experimental code. Universal diagrams represent the target architecture.
 
 ## Contributing
 
