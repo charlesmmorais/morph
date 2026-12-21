@@ -2,7 +2,12 @@
 
 **English** | [Português (Brasil)](CHANGELOG.pt-BR.md)
 
-## Unreleased — Genesis (0.1.0 development)
+## Unreleased — Structure (0.2.0 development)
+
+- Typed schemas, nullable values, grouped layouts and seek-based projection in the library.
+- MORPH002 draft specification and tests; CI results not verified.
+
+## Genesis (0.1.0 development)
 
 - Initial experimental binary profile for rectangular signed 64-bit integer datasets.
 - Row-major and column-major encoding and deterministic conversion.
