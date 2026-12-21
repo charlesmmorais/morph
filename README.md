@@ -2,7 +2,7 @@
 
 **English** | [Português (Brasil)](README.pt-BR.md)
 
-**Morphological Data Format — Data evolves. So should its format.**
+**Morphological Data Format — One format. Many morphologies.**
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
@@ -12,20 +12,11 @@ MORPH is an experimental, self-describing binary data format designed to separat
 
 Data access patterns change. A dataset may be ingested sequentially, queried analytically, then retrieved record by record. MORPH investigates whether a portable file can accommodate these changing requirements while retaining a verifiable logical identity.
 
-## Comparison
+## A universal format for diverse data
 
-| Capability | CSV | JSON | Parquet | Arrow IPC | MORPH target |
-|---|---|---|---|---|---|
-| Self-describing typed schema | No | Partial | Yes | Yes | Yes |
-| Column projection | Scan | Scan | Yes | Yes | Yes |
-| Row-oriented physical layout | Yes | Common | No | No | Yes |
-| Multiple physical layouts per dataset | No | No | Limited | Limited | Yes |
-| Workload-driven layout evolution | External | External | External | External | Planned |
-| Layout-independent logical identity | External | External | External | External | Planned |
-| Structural snapshots | External | External | External | External | Planned |
-| Remote selective reads | Limited | Limited | Yes | Possible | Planned |
+**One format. Many morphologies.**
 
-Comparison concerns native format capabilities, not surrounding database or lakehouse systems. MORPH targets are not benchmark results.
+MORPH aims to represent tables, hierarchical documents, time series, graphs, tensors, vectors, geometries, sparse matrices and binary objects within a shared extensible infrastructure. Each profile defines its logical model, equivalence rules, canonical serialization and permitted physical layouts. Identity, integrity, manifests and selective access are shared services. The current implementation supports only the tabular profile; other profiles are research and development targets.
 
 ## Architecture
 
