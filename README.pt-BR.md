@@ -50,6 +50,16 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 
 Um grupo com todos os campos favorece acesso a registros completos; grupos unitários permitem projeção colunar; grupos híbridos reúnem campos frequentemente consultados juntos. A biblioteca Structure já permite definir essas três organizações para tabelas. A seleção automática permanece planejada.
 
+## O princípio da identidade morfológica
+
+![Identidade morfológica](assets/identity.pt-BR.svg)
+
+Imagine os mesmos dados armazenados por linhas, colunas ou grupos híbridos. Os bytes físicos mudam, mas o conteúdo lógico permanece. MLID identifica conteúdo, MPID identifica bytes e MSID identificará o histórico. Transformações sem perdas preservam MLID; alterações nos bytes normalmente mudam MPID.
+
+![Árvore de Merkle](assets/merkle.pt-BR.svg)
+
+A raiz Merkle experimental prepara a verificação parcial e o compartilhamento de segmentos; ainda não integra MLID.
+
 ## Identidade e evolução
 
 A visão distingue identidade lógica (MLID), identidade física (MPID) e identidade histórica de snapshots. Uma transformação sem perdas deve preservar MLID mesmo quando MPID muda. A serialização canônica será específica de cada perfil; igualdade de grafos, ordem de documentos e semântica numérica não serão presumidas.
@@ -78,6 +88,13 @@ cargo run -- transpose example.morph column.morph
 ```
 
 ## Documentação
+
+- [Visão científica e tecnológica](docs/VISION.pt-BR.md)
+- [Política de desenvolvimento](docs/DEVELOPMENT.pt-BR.md)
+- [Contrato de perfis](spec/PROFILES.pt-BR.md)
+- [Structure](spec/STRUCTURE.pt-BR.md)
+- [Identity](spec/IDENTITY.pt-BR.md)
+
 
 - [Visão e arquitetura](docs/ARCHITECTURE.pt-BR.md)
 - [Especificação binária](spec/FORMAT.pt-BR.md)
