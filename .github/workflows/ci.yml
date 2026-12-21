@@ -90,16 +90,30 @@ jobs:
           sizes="100000"
           if [[ "$RUNNER_OS" == Linux ]]; then sizes="10000000 100000000"; fi
           python tools/storage_check.py
-          cargo build --release --example storage_lab
+          cargo build --release --example storage_lab --example execution_lab
           for m in $sizes; do
             (
               if [[ "$RUNNER_OS" == Linux ]]; then ulimit -v 262144; fi
               target/release/examples/storage_lab "lab-$m.morph" "$m"
             ) | tee "storage-$m.json"
             python tools/storage_mmap.py "lab-$m.morph" "storage-$m.json" --check-lab | tee "storage-mmap-$m.json"
+            (
+              if [[ "$RUNNER_OS" == Linux ]]; then ulimit -v 262144; fi
+              target/release/examples/execution_lab "lab-$m.morph" "storage-$m.json"
+            ) | tee "execution-$m.json"
             rm "lab-$m.morph"
           done
       - uses: actions/upload-artifact@v4
         with:
           name: graph-storage-${{ matrix.os }}
           path: storage-*.json
+
+      - name: EXP-014 Graph Execution
+        shell: bash
+        run: |
+          set -eo pipefail
+          target/release/examples/execution_lab firms.morph | tee execution-companies.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graph-execution-${{ matrix.os }}
+          path: execution-*.json

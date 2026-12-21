@@ -36,6 +36,11 @@ with tempfile.TemporaryDirectory() as tmp:
         check(json.loads(run("audit", file, receipt)) == {"verified": True, "vertices": 3, "edges": 3})
         check(json.loads(run("vertex", file, receipt, 1))["attrs"]["properties"]["name"] == "Ana")
         check(json.loads(run("edge", file, receipt, 10))["dst"] == 2)
+        index = base / f"name-{i}.idx"
+        digest = run("index", file, receipt, "name", index).decode().strip()
+        statement = "MATCH (a)-[r]->(b) WHERE a.name='Ana' RETURN ID(r)"
+        answer = json.loads(run("query", file, receipt, statement, 3, index, digest))
+        check(answer["rows"] == [[10], [11]] and answer["workers"] == 3)
         for command, expected in [("in", [10, 11, 12]), ("out", [12])]:
             ids = [json.loads(line)["id"] for line in run(command, file, receipt, 2).splitlines()]
             check(ids == expected)
