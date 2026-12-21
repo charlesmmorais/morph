@@ -56,3 +56,12 @@ jobs:
         with:
           name: graph-intelligence
           path: graph-intelligence.csv
+      - name: EXP-010 planted communities
+        shell: bash
+        run: |
+          set -eo pipefail
+          cargo run --release --example graph_analytics_lab | tee graph-analytics.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graph-analytics-${{ matrix.os }}
+          path: graph-analytics.csv
