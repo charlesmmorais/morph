@@ -20,3 +20,9 @@ Universality is cross-cutting: define profile contracts from M02; progressively 
 ## Outstanding work before Density
 
 Confirm Genesis/Structure/Identity CI and tests; add independent vectors, fuzzing, typed CLI, CSV/JSON import/export and initial benchmarks. Code publication does not close a milestone. [Consolidated vision](docs/VISION.md).
+
+## Density Semantic — v0.4.1 experimental
+
+![Semantic architecture](assets/semantic.svg)
+
+Field segments, Raw/RLE/Zstd, selective projection and MLID preservation. [Specification and mathematical model](spec/SEMANTIC.md). CI pending; Delta, dictionary, bit packing and hybrid groups planned.
