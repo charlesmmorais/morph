@@ -36,3 +36,7 @@ Não há alegação de release estável ou resultado de benchmark.
 ![Arquitetura semântica](assets/semantic.pt-BR.svg)
 
 Segmentos por campo, Raw/RLE/Zstd, projeção seletiva e preservação de MLID. [Especificação e modelo matemático](spec/SEMANTIC.pt-BR.md). CI pendente; Delta, dicionário, bit packing e grupos híbridos planejados.
+
+## v0.4.2 — Density Intelligence
+
+Primitivas Delta, Bit Packing e Dictionary; integração ao contêiner e EXP-003 pendentes. [Modelos matemáticos e protocolo](spec/CODECS.pt-BR.md). CI 109 da v0.4.1 aprovada; novos testes não confirmados.
