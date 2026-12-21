@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.8.1 — Graph Intelligence · Experimental
+
+- [Graph Intelligence v0.8.1](spec/GRAPH-INTELLIGENCE.pt-BR.md) inclui BFS, DFS, caminhos com o mínimo de saltos, detecção de ciclos dirigidos, componentes fracos, centralidade de grau e estimativas de comunidades por propagação de rótulos.
+- [EXP-009](docs/EXP-009.pt-BR.md) testou **2.000.000 de arestas e 32.768 vértices** em memória. A sessão pode manter CSR e CSC juntos. As consultas observadas orientam a seleção de um único layout para um arquivo MORPH012 compatível. [CI](https://github.com/charlesmmorais/morph/actions/runs/50837531340)
+
 ## 0.8.0 — Dimensions · Experimental
 
 - [Dimensions v0.8.0](spec/DIMENSIONS.pt-BR.md) armazena multigrafos dirigidos com propriedades no MORPH012. Lista de arestas, CSR e CSC compartilham a mesma identidade lógica. CSR indexa saídas e CSC indexa entradas.

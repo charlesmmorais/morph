@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.8.0 · Dimensions** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.1 · Graph Intelligence** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Por que MORPH?
 
@@ -35,6 +35,21 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Graph Intelligence · v0.8.1
+
+[Graph Intelligence v0.8.1](spec/GRAPH-INTELLIGENCE.pt-BR.md) inclui BFS, DFS, caminhos com o mínimo de saltos, detecção de ciclos dirigidos, componentes fracos, centralidade de grau e estimativas de comunidades por propagação de rótulos.
+
+![Graph Intelligence](assets/graph-intelligence.pt-BR.svg)
+
+[EXP-009](docs/EXP-009.pt-BR.md) testou **2.000.000 de arestas e 32.768 vértices** em memória. A sessão pode manter CSR e CSC juntos. As consultas observadas orientam a seleção de um único layout para um arquivo MORPH012 compatível.
+
+![CSR + CSC](assets/graph-indexes.pt-BR.svg)
+
+```sh
+cargo test --test graph_intelligence
+cargo run --release --example graph_intelligence_lab
+```
 
 ## Dimensions · v0.8.0
 
@@ -250,6 +265,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.6.1 | Horizon Intelligence | Leituras experimentais por intervalo |
 | 0.7.0 | Evolution | Seleção experimental de layout |
 | 0.8.0 | Dimensions | Grafos nativos experimentais |
+| 0.8.1 | Graph Intelligence | Análise experimental de grafos |
 | 0.9 | Bridge | Planejado |
 | 1.0 | Morph | Especificação estável futura |
 

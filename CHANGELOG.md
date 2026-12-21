@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1 — Graph Intelligence · Experimental
+
+- [Graph Intelligence v0.8.1](spec/GRAPH-INTELLIGENCE.md) adds BFS, DFS, minimum-hop paths, directed cycle detection, weak components, degree centrality and community estimates by label propagation.
+- [EXP-009](docs/EXP-009.md) tested **2,000,000 edges and 32,768 vertices** in memory. The session can hold CSR and CSC together. It uses observed lookups to select a single layout for a compatible MORPH012 file. [CI](https://github.com/charlesmmorais/morph/actions/runs/50837531340)
+
 ## 0.8.0 — Dimensions · Experimental
 
 - [Dimensions v0.8.0](spec/DIMENSIONS.md) stores directed property multigraphs in MORPH012. Edge lists, CSR and CSC share one logical identity. CSR indexes outgoing edges and CSC indexes incoming edges.

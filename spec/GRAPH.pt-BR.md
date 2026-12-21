@@ -103,3 +103,7 @@ O grafo vazio tem oito bytes zero em C. O segundo exemplo contém os vértices 1
 ## 6. Aplicações a avaliar
 
 GraphRAG pode conectar evidências a embeddings. Grafos de conhecimento e redes sociais podem preservar relações paralelas rotuladas. A análise de dependências pode percorrer arestas de entrada. Gêmeos digitais podem conectar componentes a documentos. Grafos temporais podem comparar snapshots. O histórico de snapshots registra a ordem de publicação. Aplicações que necessitam do instante do evento devem armazená-lo explicitamente.
+
+## Graph Intelligence · v0.8.1
+
+[Graph Intelligence v0.8.1](GRAPH-INTELLIGENCE.pt-BR.md) inclui BFS, DFS, caminhos com o mínimo de saltos, detecção de ciclos dirigidos, componentes fracos, centralidade de grau e estimativas de comunidades por propagação de rótulos. [EXP-009](../docs/EXP-009.pt-BR.md) testou **2.000.000 de arestas e 32.768 vértices** em memória. A sessão pode manter CSR e CSC juntos. As consultas observadas orientam a seleção de um único layout para um arquivo MORPH012 compatível.

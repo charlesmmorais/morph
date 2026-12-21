@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> **v0.8.0 · Dimensions** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.1 · Graph Intelligence** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Why MORPH?
 
@@ -35,6 +35,21 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Geospatial | Maps and geometries | Spatial regions |
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
+
+## Graph Intelligence · v0.8.1
+
+[Graph Intelligence v0.8.1](spec/GRAPH-INTELLIGENCE.md) adds BFS, DFS, minimum-hop paths, directed cycle detection, weak components, degree centrality and community estimates by label propagation.
+
+![Graph Intelligence](assets/graph-intelligence.svg)
+
+[EXP-009](docs/EXP-009.md) tested **2,000,000 edges and 32,768 vertices** in memory. The session can hold CSR and CSC together. It uses observed lookups to select a single layout for a compatible MORPH012 file.
+
+![CSR + CSC](assets/graph-indexes.svg)
+
+```sh
+cargo test --test graph_intelligence
+cargo run --release --example graph_intelligence_lab
+```
 
 ## Dimensions · v0.8.0
 
@@ -247,6 +262,7 @@ cargo run -- transpose example.morph column.morph
 | 0.6.1 | Horizon Intelligence | Experimental range reads |
 | 0.7.0 | Evolution | Experimental layout selection |
 | 0.8.0 | Dimensions | Experimental native graphs |
+| 0.8.1 | Graph Intelligence | Experimental graph analytics |
 | 0.9 | Bridge | Planned |
 | 1.0 | Morph | Future stable specification |
 

@@ -103,3 +103,7 @@ The empty graph has eight zero bytes in C. The second example has vertices 1, 2 
 ## 6. Applications to evaluate
 
 GraphRAG can connect evidence to embeddings. Knowledge graphs and social networks can preserve labeled parallel relationships. Dependency analysis can traverse incoming edges. Digital twins can link components to documents. Temporal graphs can compare snapshots. Snapshot history records publication order. Applications needing event time must store it explicitly.
+
+## Graph Intelligence · v0.8.1
+
+[Graph Intelligence v0.8.1](GRAPH-INTELLIGENCE.md) adds BFS, DFS, minimum-hop paths, directed cycle detection, weak components, degree centrality and community estimates by label propagation. [EXP-009](../docs/EXP-009.md) tested **2,000,000 edges and 32,768 vertices** in memory. The session can hold CSR and CSC together. It uses observed lookups to select a single layout for a compatible MORPH012 file.

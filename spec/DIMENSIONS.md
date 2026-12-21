@@ -84,4 +84,8 @@ $$
 
 Standalone references are positive IDs with no implied resolution. GraphStore checks the complete proposed ID set, including unchanged graphs, before committing. Cycles are valid because references store IDs. Use a visited set when following them. A stale head, reused deleted ID or dangling target must fail. Read by exact MSID with `read_at`. Strict reopen checks every snapshot. After interruption use `History::recover` on a copy, verify the expected prefix and head, then validate recovered graphs before adoption.
 
-The proposed mixed table, document, graph and embedding manifest remains future work. This version provides one-hop iterators. It does not include a query language, graph branches, automatic layout adaptation, tensor storage or a database server.
+The v0.8.0 reader offers one-hop iterators. Mixed manifests, graph branches, tensor storage and a query language remain outside this profile.
+
+## Graph Intelligence · v0.8.1
+
+[Graph Intelligence v0.8.1](GRAPH-INTELLIGENCE.md) adds BFS, DFS, minimum-hop paths, directed cycle detection, weak components, degree centrality and community estimates by label propagation. [EXP-009](../docs/EXP-009.md) tested **2,000,000 edges and 32,768 vertices** in memory. The session can hold CSR and CSC together. It uses observed lookups to select a single layout for a compatible MORPH012 file.

@@ -91,3 +91,11 @@ O grafo armazena um ID de objeto estável. O snapshot determina qual revisão de
 ![Evolution](../assets/evolution.pt-BR.svg)
 
 [EXP-007](EXP-007.pt-BR.md) mediu **66,5% menos bytes lidos** para pares frequentes e **83,1% menos** para campos isolados. Para um par raro, manter o original custou menos. O ensaio mede leituras da aplicação em memória.
+
+## Graph Intelligence · v0.8.1
+
+[Graph Intelligence v0.8.1](../spec/GRAPH-INTELLIGENCE.pt-BR.md) inclui BFS, DFS, caminhos com o mínimo de saltos, detecção de ciclos dirigidos, componentes fracos, centralidade de grau e estimativas de comunidades por propagação de rótulos. A direção mais consultada dá uma pista sobre leituras futuras. A aplicação decide se codifica e publica o layout recomendado.
+
+![Graph Intelligence](../assets/graph-intelligence.pt-BR.svg)
+
+[EXP-009](EXP-009.pt-BR.md) testou **2.000.000 de arestas e 32.768 vértices** em memória. A sessão pode manter CSR e CSC juntos. As consultas observadas orientam a seleção de um único layout para um arquivo MORPH012 compatível.

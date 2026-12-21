@@ -97,3 +97,11 @@ The graph stores a stable object ID. The snapshot determines which revision of t
 ![Evolution](../assets/evolution.svg)
 
 [EXP-007](EXP-007.md) measured **66.5% fewer bytes read** for repeated pairs and **83.1% fewer** for isolated fields. For a rare pair, keeping the original cost less. The experiment measures application reads in memory.
+
+## Graph Intelligence · v0.8.1
+
+[Graph Intelligence v0.8.1](../spec/GRAPH-INTELLIGENCE.md) adds BFS, DFS, minimum-hop paths, directed cycle detection, weak components, degree centrality and community estimates by label propagation. A directed path answers reachability. A weak component groups connected vertices regardless of direction. Communities are hypotheses sensitive to labels and edge multiplicity.
+
+![Graph Intelligence](../assets/graph-intelligence.svg)
+
+[EXP-009](EXP-009.md) tested **2,000,000 edges and 32,768 vertices** in memory. The session can hold CSR and CSC together. It uses observed lookups to select a single layout for a compatible MORPH012 file.

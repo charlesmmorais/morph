@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img"><title>Duas direções em memória  /  Um índice no arquivo</title><rect width="960" height="390" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">Duas direções em memória  /  Um índice no arquivo</text>
+<text x="36" y="87" fill="#b0c1d8" font-size="18" text-anchor="start">EXP-009   ·   Índices de 32.768 vértices e 2.000.000 de arestas</text>
+<text x="36" y="141" fill="#f4f8ff" font-size="18" text-anchor="start">Lista de arestas</text>
+<text x="258" y="141" fill="#f4f8ff" font-size="18" text-anchor="start">0 B</text>
+<text x="36" y="193" fill="#f4f8ff" font-size="18" text-anchor="start">CSR</text>
+<rect x="245" y="171" width="220" height="28" rx="10" fill="#60e4ca"/><text x="483" y="193" fill="#f4f8ff" font-size="18" text-anchor="start">8.131.076 B</text>
+<text x="36" y="245" fill="#f4f8ff" font-size="18" text-anchor="start">CSR + CSC</text>
+<rect x="245" y="223" width="220" height="28" rx="10" fill="#60e4ca"/><rect x="470" y="223" width="220" height="28" rx="10" fill="#7dbaff"/><text x="708" y="245" fill="#f4f8ff" font-size="18" text-anchor="start">16.262.152 B</text>
+<text x="36" y="297" fill="#f4f8ff" font-size="18" text-anchor="start">CSC gravado</text>
+<rect x="245" y="275" width="220" height="28" rx="10" fill="#7dbaff"/><text x="483" y="297" fill="#f4f8ff" font-size="18" text-anchor="start">8.131.076 B</text>
+<text x="36" y="351" fill="#f3bc6f" font-size="17" text-anchor="start">Após zerar a janela, 64 consultas de entrada e 0 de saída selecionam CSC com margem 8.</text>
+</g></svg>
