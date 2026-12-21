@@ -168,3 +168,9 @@ MORPH005: Packing and Delta + Packing for I64 without nulls; compatible MORPH004
 MORPH006 compressed contiguous groups; MORPH007 UTF8 Dictionary. [Specification, example and mathematics](spec/HYBRID.md). CI pending. Next: v0.4.5 Density Validation; v0.5 Memory; v0.6 Horizon; v0.7 Evolution; v0.8 Dimensions; v0.9 Bridge; v1.0 Morph.
 
 ![Hybrid](assets/hybrid.svg)
+
+## v0.4.5 — Density Validation
+
+[Criteria, tests and evidence](docs/DENSITY-VALIDATION.md). CI pending; Memory gated on validation.
+
+![Density Validation](assets/density-validation.svg)
