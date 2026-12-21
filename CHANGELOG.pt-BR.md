@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 0.3.2 — Benchmark Lab (desenvolvimento)
+
+- Benchmark determinístico, CSV bruto, CI multiplataforma e documentação bilíngue. CI 76 da v0.3.1 aprovada; novos resultados pendentes.
+
 [English](CHANGELOG.md) | **Português (Brasil)**
 
 ## Não lançado — Identity (0.3.0 em desenvolvimento)
