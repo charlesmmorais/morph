@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> **v0.8.3 · Graph Query** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.4 · Graph Performance** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Why MORPH?
 
@@ -35,6 +35,22 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Geospatial | Maps and geometries | Spatial regions |
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
+
+## Graph Performance · v0.8.4
+
+Find companies with a common investor, reuse vertex indexes and choose up to 16 workers. The planner compares endpoint costs before traversal.
+
+```cypher
+MATCH (a:Empresa)-[r:PARTICIPA]->(b), (a)-[s:PARTICIPA]->(c)
+WHERE a.nome = 'Aurora'
+RETURN b.nome, c.nome, EDGES()
+```
+
+![EXP-012](assets/performance-lab.svg)
+
+On a synthetic graph with **10 million edges in memory**, the single-worker median fell from 614.68 ms to 1.18 ms for a filter selecting 0.1% of vertices. Index construction took 3.25 ms separately. File limits remain unchanged.
+
+[Graph Performance v0.8.4](spec/GRAPH-PERFORMANCE.md) · [EXP-012](docs/EXP-012.md) · [JSON](results/EXP-012/linux.json)
 
 ## Graph Query · v0.8.3
 
@@ -294,6 +310,7 @@ cargo run -- transpose example.morph column.morph
 | 0.8.1 | Graph Intelligence | Experimental graph analytics |
 | 0.8.2 | Graph Analytics | Weighted paths and communities |
 | 0.8.3 | Graph Query | Read-only graph patterns |
+| 0.8.4 | Graph Performance | Indexes, parallel queries and connected patterns |
 | 0.9 | Bridge | Planned |
 | 1.0 | Morph | Future stable specification |
 

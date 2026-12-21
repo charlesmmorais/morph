@@ -95,3 +95,9 @@ O leitor v0.8.0 oferece iteradores de um salto. Manifestos mistos, ramos para gr
 O leitor v0.8.3 acrescenta travessia declarativa sobre arquivos MORPH012 existentes. Índices temporários existem apenas durante a execução.
 
 [Graph Query v0.8.3](../spec/GRAPH-QUERY.pt-BR.md) · [EXP-011](../docs/EXP-011.pt-BR.md)
+
+## Graph Performance · v0.8.4
+
+O construtor separado para uso em memória valida até dez milhões de arestas. A serialização canônica mantém o limite de 64 MiB.
+
+[Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](../docs/EXP-012.pt-BR.md)

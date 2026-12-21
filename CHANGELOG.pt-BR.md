@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.8.4 — Graph Performance · Experimental
+
+- [Graph Performance v0.8.4](spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](docs/EXP-012.pt-BR.md) · Encontre empresas com um investidor comum, reutilize índices de vértices e escolha até 16 executores. O planejador compara os custos de começar por cada extremo.
+- Inclui `Graph::in_memory`, `query::Session`, `--index` e `--workers`. Consultas agrupadas contabilizam chaves serializadas únicas e descartam os valores de entrada após agregá-los.
+
 ## 0.8.3 — Graph Query · Experimental
 
 - [Graph Query v0.8.3](spec/GRAPH-QUERY.pt-BR.md) · [EXP-011](docs/EXP-011.pt-BR.md) · Consulte arquivos de grafos nativos com `MATCH`, `WHERE` e `RETURN`. Explore trilhas de até oito saltos, agrupe linhas e obtenha PageRank ou comunidades de Louvain pela linha de comando.

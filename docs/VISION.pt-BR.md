@@ -119,3 +119,9 @@ O grafo armazena um ID de objeto estável. O snapshot determina qual revisão de
 O usuário pode repetir a mesma pergunta sobre participações após mudar o layout. Os IDs de arestas permitem conferir a resposta entre representações.
 
 [Graph Query v0.8.3](../spec/GRAPH-QUERY.pt-BR.md) · [EXP-011](../docs/EXP-011.pt-BR.md)
+
+## Graph Performance · v0.8.4
+
+A busca por um investidor comum percorre duas arestas de saída do mesmo vértice. Os IDs das arestas tornam cada resultado rastreável.
+
+[Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](../docs/EXP-012.pt-BR.md)

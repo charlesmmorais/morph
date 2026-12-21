@@ -18,6 +18,7 @@
 - [Graph Intelligence v0.8.1](spec/GRAPH-INTELLIGENCE.md) adds BFS, DFS, minimum-hop paths, directed cycle detection, weak components, degree centrality and community estimates by label propagation. [EXP-009](docs/EXP-009.md) tested **2,000,000 edges and 32,768 vertices** in memory. The session can hold CSR and CSC together. It uses observed lookups to select a single layout for a compatible MORPH012 file.
 - [Graph Analytics v0.8.2](spec/GRAPH-ANALYTICS.md) adds PageRank, weighted paths with Dijkstra, Brandes betweenness, strong components, circular edges, Louvain communities and structural signals. The read-only view preserves MORPH012. [EXP-010](docs/EXP-010.md) compares Louvain and label propagation on 60 fictional companies. Both recovered all six groups with one external link per company. As links increased, modularity and agreement with known groups diverged. Next, vary group sizes and resolution.
 - [Graph Query v0.8.3](spec/GRAPH-QUERY.md) · [EXP-011](docs/EXP-011.md) · Query native graph files with `MATCH`, `WHERE` and `RETURN`. Explore trails up to eight steps, group rows and request PageRank or Louvain communities from the command line.
+- [Graph Performance v0.8.4](spec/GRAPH-PERFORMANCE.md) · [EXP-012](docs/EXP-012.md) · Find companies with a common investor, reuse vertex indexes and choose up to 16 workers. The planner compares endpoint costs before traversal.
 - M08 Bridge: Arrow interoperability and independent reader.
 - v1.0: stable specification only after conformance, fuzzing, recovery and interoperability gates.
 

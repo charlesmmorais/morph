@@ -113,3 +113,9 @@ The graph stores a stable object ID. The snapshot determines which revision of t
 `Reader::query` resolves aliases, selects a starting endpoint, prepares missing adjacency indexes and traverses trails. It restores pattern order before filtering, grouping and limiting rows.
 
 [Graph Query v0.8.3](../spec/GRAPH-QUERY.md) · [EXP-011](../docs/EXP-011.md)
+
+## Graph Performance · v0.8.4
+
+A session owns typed vertex postings for an immutable reader. The planner compares traversal directions. Workers share query budgets and merge matches into a single accumulator.
+
+[Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.md) · [EXP-012](../docs/EXP-012.md)

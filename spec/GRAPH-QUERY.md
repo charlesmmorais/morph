@@ -88,3 +88,9 @@ $$
 `inspected` counts adjacency entries before edge filtering. It excludes index construction, vertex scans, analytics and sorting. `matched` counts trails after filtering and before grouping. `columns` names the positional values in `rows`. `plan` describes traversal. `truncated` marks rows removed by the final limit.
 
 Queries allow 16,384 UTF-8 bytes, 32 predicates and 32 columns. Execution fails above 5,000,000 inspections, 100,000 matches, 10,000 groups or 16 MiB of accounted serialized data (rows or group keys plus first values). Total RAM may exceed this budget. `LIMIT` accepts 0 through 10,000 and defaults to 10,000. It applies after sorting and cannot prevent a budget error.
+
+## Graph Performance · v0.8.4
+
+The single-pattern restriction above describes v0.8.3. From v0.8.4 a comma can introduce a fixed path rooted at a previously named vertex. Grouped queries now charge unique serialized keys against the byte budget.
+
+[Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.md) · [EXP-012](../docs/EXP-012.md)

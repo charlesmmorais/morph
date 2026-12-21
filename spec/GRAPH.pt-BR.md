@@ -117,3 +117,9 @@ GraphRAG pode conectar evidências a embeddings. Grafos de conhecimento e redes 
 Arestas paralelas preservam a multiplicidade. O tratamento de nulos na consulta preserva a representação das propriedades e a identidade do grafo.
 
 [Graph Query v0.8.3](../spec/GRAPH-QUERY.pt-BR.md) · [EXP-011](../docs/EXP-011.pt-BR.md)
+
+## Graph Performance · v0.8.4
+
+Índices de sessão associam valores de propriedades a posições de vértices. Índices e número de executores ficam fora da identidade lógica.
+
+[Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](../docs/EXP-012.pt-BR.md)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.4 — Graph Performance · Experimental
+
+- [Graph Performance v0.8.4](spec/GRAPH-PERFORMANCE.md) · [EXP-012](docs/EXP-012.md) · Find companies with a common investor, reuse vertex indexes and choose up to 16 workers. The planner compares endpoint costs before traversal.
+- Added `Graph::in_memory`, `query::Session`, `--index` and `--workers`. Grouped queries account for unique serialized keys without retaining aggregate inputs.
+
 ## 0.8.3 — Graph Query · Experimental
 
 - [Graph Query v0.8.3](spec/GRAPH-QUERY.md) · [EXP-011](docs/EXP-011.md) · Query native graph files with `MATCH`, `WHERE` and `RETURN`. Explore trails up to eight steps, group rows and request PageRank or Louvain communities from the command line.

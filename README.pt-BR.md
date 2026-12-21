@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.8.3 · Graph Query** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.4 · Graph Performance** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Por que MORPH?
 
@@ -35,6 +35,22 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Graph Performance · v0.8.4
+
+Encontre empresas com um investidor comum, reutilize índices de vértices e escolha até 16 executores. O planejador compara os custos de começar por cada extremo.
+
+```cypher
+MATCH (a:Empresa)-[r:PARTICIPA]->(b), (a)-[s:PARTICIPA]->(c)
+WHERE a.nome = 'Aurora'
+RETURN b.nome, c.nome, EDGES()
+```
+
+![EXP-012](assets/performance-lab.pt-BR.svg)
+
+Em um grafo sintético com **10 milhões de arestas em memória**, a mediana com um executor caiu de 614,68 ms para 1,18 ms em um filtro que selecionou 0,1% dos vértices. A construção do índice levou 3,25 ms à parte. Os limites de arquivo continuam iguais.
+
+[Graph Performance v0.8.4](spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](docs/EXP-012.pt-BR.md) · [JSON](results/EXP-012/linux.json)
 
 ## Graph Query · v0.8.3
 
@@ -297,6 +313,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.8.1 | Graph Intelligence | Análise experimental de grafos |
 | 0.8.2 | Graph Analytics | Caminhos ponderados e comunidades |
 | 0.8.3 | Graph Query | Consulta de padrões em grafos |
+| 0.8.4 | Graph Performance | Índices, consultas paralelas e padrões conectados |
 | 0.9 | Bridge | Planejado |
 | 1.0 | Morph | Especificação estável futura |
 

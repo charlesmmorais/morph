@@ -117,3 +117,9 @@ GraphRAG can connect evidence to embeddings. Knowledge graphs and social network
 Parallel edges preserve multiplicity. Query-time null handling leaves the stored property representation and graph identity intact.
 
 [Graph Query v0.8.3](../spec/GRAPH-QUERY.md) · [EXP-011](../docs/EXP-011.md)
+
+## Graph Performance · v0.8.4
+
+Session indexes map property values to vertex positions. Neither indexes nor worker settings enter the logical identity.
+
+[Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.md) · [EXP-012](../docs/EXP-012.md)

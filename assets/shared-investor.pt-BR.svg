@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="366" viewBox="0 0 960 366" role="img"><title>Graph Performance   /   Um investidor, dois pares ordenados</title><rect width="960" height="366" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">Graph Performance   /   Um investidor, dois pares ordenados</text>
+<text x="36" y="87" fill="#7dbaff" font-size="20" text-anchor="start">MATCH (a)-[r:PARTICIPA]-&gt;(b), (a)-[s:PARTICIPA]-&gt;(c)</text>
+<path d="M222 194L402 140" stroke="#60e4ca" stroke-width="3"/><path d="M415 140l-18 -9v18Z" fill="#60e4ca"/><text x="302" y="138" fill="#60e4ca" font-size="19" text-anchor="middle">10</text>
+<rect x="418" y="113" width="156" height="54" rx="9" fill="#23496b"/><text x="496" y="147" fill="#f4f8ff" font-size="20" text-anchor="middle">Boreal</text>
+<path d="M222 194L402 248" stroke="#60e4ca" stroke-width="3"/><path d="M415 248l-18 -9v18Z" fill="#60e4ca"/><text x="302" y="259" fill="#60e4ca" font-size="19" text-anchor="middle">11</text>
+<rect x="418" y="221" width="156" height="54" rx="9" fill="#23496b"/><text x="496" y="255" fill="#f4f8ff" font-size="20" text-anchor="middle">Cais</text>
+<rect x="45" y="167" width="180" height="54" rx="9" fill="#23496b"/><text x="135" y="201" fill="#f4f8ff" font-size="21" text-anchor="middle">Aurora</text>
+<text x="645" y="137" fill="#b0c1d8" font-size="19" text-anchor="start">EDGES()</text>
+<text x="645" y="187" fill="#f3bc6f" font-size="24" text-anchor="start">[ 10, 11 ]</text>
+<text x="645" y="234" fill="#f3bc6f" font-size="24" text-anchor="start">[ 11, 10 ]</text>
+<text x="36" y="327" fill="#60e4ca" font-size="19" text-anchor="start">Os nomes r e s exigem arestas distintas. A troca de posições gera uma segunda linha.</text>
+</g></svg>

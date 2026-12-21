@@ -113,3 +113,9 @@ O grafo armazena um ID de objeto estável. O snapshot determina qual revisão de
 `Reader::query` resolve nomes, escolhe um extremo inicial, prepara índices de adjacência ausentes e percorre trilhas. Restaura a ordem do padrão antes de filtrar, agrupar e limitar linhas.
 
 [Graph Query v0.8.3](../spec/GRAPH-QUERY.pt-BR.md) · [EXP-011](../docs/EXP-011.pt-BR.md)
+
+## Graph Performance · v0.8.4
+
+A sessão mantém listas tipadas de posições de vértices para um leitor imutável. O planejador compara sentidos de travessia. Os executores compartilham limites e registram as correspondências em um acumulador comum.
+
+[Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](../docs/EXP-012.pt-BR.md)

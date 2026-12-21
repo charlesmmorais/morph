@@ -88,3 +88,9 @@ $$
 `inspected` conta entradas de adjacência antes do filtro de arestas. Exclui construção de índices, varredura de vértices, métricas e ordenação. `matched` conta trilhas após o filtro e antes do agrupamento. `columns` nomeia os valores posicionais de `rows`. `plan` descreve a travessia. `truncated` indica linhas removidas pelo limite final.
 
 A consulta admite 16.384 bytes UTF-8, 32 predicados e 32 colunas. A execução falha acima de 5.000.000 de inspeções, 100.000 correspondências, 10.000 grupos ou 16 MiB de dados serializados contabilizados (linhas ou chaves de grupo e primeiros valores). O consumo total de RAM pode exceder esse orçamento. `LIMIT` aceita de 0 a 10.000 e assume 10.000 por padrão. Aplica-se após a ordenação e não evita erros de orçamento.
+
+## Graph Performance · v0.8.4
+
+A restrição a um padrão acima descreve a v0.8.3. Desde a v0.8.4, uma vírgula pode iniciar um caminho fixo em um vértice já nomeado. Consultas agrupadas agora contabilizam chaves únicas serializadas no limite de bytes.
+
+[Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](../docs/EXP-012.pt-BR.md)

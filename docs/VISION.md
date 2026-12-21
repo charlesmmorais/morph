@@ -119,3 +119,9 @@ The graph stores a stable object ID. The snapshot determines which revision of t
 A user can ask the same ownership question after a change of layout. The returned edge IDs make the result auditable across representations.
 
 [Graph Query v0.8.3](../spec/GRAPH-QUERY.md) · [EXP-011](../docs/EXP-011.md)
+
+## Graph Performance · v0.8.4
+
+A shared investor can be discovered by following two outgoing edges from the same vertex. The edge IDs keep each match traceable.
+
+[Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.md) · [EXP-012](../docs/EXP-012.md)

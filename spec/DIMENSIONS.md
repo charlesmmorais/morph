@@ -95,3 +95,9 @@ The v0.8.0 reader offers one-hop iterators. Mixed manifests, graph branches, and
 The v0.8.3 reader adds declarative traversal over existing MORPH012 files. Temporary indexes exist only during execution.
 
 [Graph Query v0.8.3](../spec/GRAPH-QUERY.md) · [EXP-011](../docs/EXP-011.md)
+
+## Graph Performance · v0.8.4
+
+The separate in-memory constructor validates up to ten million edges. Canonical serialization still enforces the 64 MiB cap.
+
+[Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.md) · [EXP-012](../docs/EXP-012.md)
