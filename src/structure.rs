@@ -58,7 +58,11 @@ pub fn write(mut w:impl Write,t:&Table,groups:&[Vec<usize>])->io::Result<()>{
  for p in payloads{w.write_all(&p)?;}Ok(())
 }
 /// Project fields in schema order; skipped groups are not read or validated.
-pub fn project(mut r:impl Read+Seek,ids:&[u32])->io::Result<Table>{
+pub fn project(r:impl Read+Seek,ids:&[u32])->io::Result<Table>{
+ Ok(project_with_layout(r,ids)?.0)
+}
+pub(crate) fn project_with_layout(mut r:impl Read+Seek,ids:&[u32])->io::Result<(Table,Vec<Vec<usize>>)>{
+
  if &take::<8>(&mut r)?!=MAGIC{return Err(bad())}
  let rows=num(&mut r)?;let n=num(&mut r)?;if n==0||n>256{return Err(bad())}
  let mut fields=Vec::new();
@@ -75,7 +79,7 @@ pub fn project(mut r:impl Read+Seek,ids:&[u32])->io::Result<Table>{
  let mut p=vec![0;size];r.read_exact(&mut p)?;let mut c=io::Cursor::new(p);
  for row in &mut out.rows{for &i in g{let v=decode(&mut c,&fields[i])?;if let Some(j)=selected.iter().position(|x|*x==i){row[j]=v;}}}
  if c.position()!=size as u64{return Err(bad())}}
- Ok(out)
+ Ok((out,groups))
 }
 #[cfg(test)]
 mod tests{

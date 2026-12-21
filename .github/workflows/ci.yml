@@ -27,3 +27,11 @@ jobs:
         with:
           name: codec-benchmark-${{ matrix.os }}
           path: codec-benchmark.csv
+      - shell: bash
+        run: |
+          set -eo pipefail
+          cargo run --release --example evolution_lab | tee evolution.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evolution-${{ matrix.os }}
+          path: evolution.csv
