@@ -6,7 +6,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> Estado: Genesis (0.1.0 em desenvolvimento). Não recomendado para produção. Não há alegação de superioridade de desempenho ou originalidade científica comprovada.
+> Estado: Structure (0.2.0 em desenvolvimento). Não recomendado para produção. Não há alegação de superioridade de desempenho ou originalidade científica comprovada.
 
 ## Por que MORPH?
 
@@ -32,6 +32,8 @@ A comparação considera as capacidades nativas dos formatos, não dos sistemas 
 Conjunto de dados lógico → identidade canônica → layout físico → segmentos codificados independentemente → manifesto.
 
 O protótipo inicial implementa um contêiner binário limitado para conjuntos retangulares de inteiros de 64 bits com sinal, layouts por linhas e colunas e conversão determinística entre layouts. Não é um banco de dados, motor SQL ou gerenciador de transações.
+
+A biblioteca Structure acrescenta esquemas tipados, valores nulos, segmentos por grupos de campos e projeção por seek. Consulte a [especificação Structure](spec/STRUCTURE.pt-BR.md). A CLI ainda utiliza Genesis.
 
 ## Início rápido
 
