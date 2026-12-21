@@ -8,7 +8,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> Status: Structure (0.2.0 development). Not production-ready. No performance superiority or scientific novelty is claimed.
+> Status: Identity (0.3.0 development). Not production-ready. No performance superiority or scientific novelty is claimed.
 
 ## Why MORPH?
 
@@ -64,6 +64,8 @@ The initial prototype implements a bounded binary container for rectangular sign
 
 The Structure library adds typed schemas, nullable values, grouped-field segments and seek-based projection. See [Structure specification](spec/STRUCTURE.md). The CLI still uses Genesis.
 
+The Identity library implements SHA-256 MLID and MPID, a profile interface and an experimental Merkle root. [Identity specification](spec/IDENTITY.md). MSID and Merkle proofs remain planned.
+
 ## Quick start
 
 Requires stable Rust.
@@ -89,7 +91,7 @@ cargo run -- transpose example.morph column.morph
 |---|---|---|
 | 0.1 | Genesis | Experimental code |
 | 0.2 | Structure | Experimental code |
-| 0.3 | Identity | Planned |
+| 0.3 | Identity | Experimental code |
 | 0.4 | Density | Planned |
 | 0.5 | Memory | Planned |
 | 0.6 | Horizon | Planned |
