@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.8.5 — Graph Storage · Experimental
+
+- [Graph Storage v0.8.5](spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](docs/EXP-013.pt-BR.md) · MORPH013 armazena segmentos de grafo com índices de saída e entrada. Leia um vértice, uma aresta ou uma vizinhança diretamente do disco. O leitor Rust verifica páginas sob demanda. Um leitor independente em Python usa `mmap`.
+- Inclui comandos de conversão, consulta e auditoria no `morph-storage`. Arquivos e leitores MORPH012 mantêm a compatibilidade.
+
 ## 0.8.4 — Graph Performance · Experimental
 
 - [Graph Performance v0.8.4](spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](docs/EXP-012.pt-BR.md) · Encontre empresas com um investidor comum, reutilize índices de vértices e escolha até 16 executores. O planejador compara os custos de começar por cada extremo.

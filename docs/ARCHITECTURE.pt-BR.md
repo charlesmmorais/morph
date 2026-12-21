@@ -119,3 +119,9 @@ O grafo armazena um ID de objeto estável. O snapshot determina qual revisão de
 A sessão mantém listas tipadas de posições de vértices para um leitor imutável. O planejador compara sentidos de travessia. Os executores compartilham limites e registram as correspondências em um acumulador comum.
 
 [Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](../docs/EXP-012.pt-BR.md)
+
+## Graph Storage · v0.8.5
+
+O gravador processa arestas ordenadas, calcula a identidade dos registros, grava ambos os índices de adjacência e gera a raiz do diretório de páginas. Rust verifica as páginas antes do cache. Python mapeia o arquivo somente para leitura e verifica as páginas de forma independente.
+
+[Graph Storage v0.8.5](../spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](../docs/EXP-013.pt-BR.md)

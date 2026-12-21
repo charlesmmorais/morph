@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="468" viewBox="0 0 960 468" role="img"><title>MORPH013   /   Leitura de uma vizinhança</title><rect width="960" height="468" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">MORPH013   /   Leitura de uma vizinhança</text>
+<text x="36" y="84" fill="#b0c1d8" font-size="19" text-anchor="start">O diretório autentica as páginas e restringe a busca pela posição do vértice.</text>
+<rect x="36" y="123" width="160" height="60" rx="9" fill="#193954"/><text x="116.0" y="161" fill="#7dbaff" font-size="22" text-anchor="middle">Vértices</text>
+<rect x="205" y="123" width="160" height="60" rx="9" fill="#193954"/><text x="285.0" y="161" fill="#b0c1d8" font-size="22" text-anchor="middle">S₁</text>
+<rect x="374" y="123" width="206" height="60" rx="9" fill="#10504d"/><text x="477.0" y="161" fill="#60e4ca" font-size="22" text-anchor="middle">S₂</text>
+<rect x="589" y="123" width="146" height="60" rx="9" fill="#193954"/><text x="662.0" y="161" fill="#b0c1d8" font-size="22" text-anchor="middle">…  Sₖ</text>
+<rect x="744" y="123" width="176" height="60" rx="9" fill="#193954"/><text x="832.0" y="161" fill="#f3bc6f" font-size="22" text-anchor="middle">Diretório</text>
+<path d="M374 187L36 267M580 187L920 267" fill="none" stroke="#60e4ca" stroke-width="2" stroke-dasharray="6 6"/><text x="477" y="239" fill="#60e4ca" font-size="19" text-anchor="middle">Segmento 2</text>
+<rect x="36" y="272" width="243" height="92" rx="9" fill="#20354e"/><text x="157.5" y="308" fill="#60e4ca" font-size="21" text-anchor="middle">Arestas</text>
+<text x="157.5" y="341" fill="#b0c1d8" font-size="17" text-anchor="middle">IDs e propriedades</text>
+<rect x="288" y="272" width="213" height="92" rx="9" fill="#20354e"/><text x="394.5" y="308" fill="#60e4ca" font-size="21" text-anchor="middle">Posições</text>
+<text x="394.5" y="341" fill="#b0c1d8" font-size="17" text-anchor="middle">Limites do registro</text>
+<rect x="510" y="272" width="202" height="92" rx="9" fill="#20354e"/><text x="611.0" y="308" fill="#60e4ca" font-size="21" text-anchor="middle">CSR</text>
+<text x="611.0" y="341" fill="#b0c1d8" font-size="17" text-anchor="middle">Saídas</text>
+<rect x="721" y="272" width="199" height="92" rx="9" fill="#20354e"/><text x="820.5" y="308" fill="#60e4ca" font-size="21" text-anchor="middle">CSC</text>
+<text x="820.5" y="341" fill="#b0c1d8" font-size="17" text-anchor="middle">Entradas</text>
+<text x="36" y="423" fill="#7dbaff" font-size="19" text-anchor="start">Leia uma linha, siga as posições e decodifique apenas as arestas selecionadas.</text>
+</g></svg>

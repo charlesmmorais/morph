@@ -123,3 +123,9 @@ Parallel edges preserve multiplicity. Query-time null handling leaves the stored
 Session indexes map property values to vertex positions. Neither indexes nor worker settings enter the logical identity.
 
 [Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.md) · [EXP-012](../docs/EXP-012.md)
+
+## Graph Storage · v0.8.5
+
+MORPH013 streams the canonical bytes of profile 2, version 1. Segment boundaries affect the directory root and preserve the MLID.
+
+[Graph Storage v0.8.5](../spec/GRAPH-STORAGE.md) · [EXP-013](../docs/EXP-013.md)

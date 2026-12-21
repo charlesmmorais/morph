@@ -125,3 +125,9 @@ A user can ask the same ownership question after a change of layout. The returne
 A shared investor can be discovered by following two outgoing edges from the same vertex. The edge IDs keep each match traceable.
 
 [Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.md) · [EXP-012](../docs/EXP-012.md)
+
+## Graph Storage · v0.8.5
+
+A graph may exceed the address space assigned to a process. Segmenting the edge catalog allows a bounded reader to inspect a neighborhood while preserving the logical identity across partitions.
+
+[Graph Storage v0.8.5](../spec/GRAPH-STORAGE.md) · [EXP-013](../docs/EXP-013.md)

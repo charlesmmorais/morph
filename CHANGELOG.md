@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.5 — Graph Storage · Experimental
+
+- [Graph Storage v0.8.5](spec/GRAPH-STORAGE.md) · [EXP-013](docs/EXP-013.md) · MORPH013 stores graph segments with both outgoing and incoming indexes. Read a vertex, an edge or a neighborhood directly from disk. The Rust reader verifies pages on demand. A separate Python reader uses `mmap`.
+- Added `morph-storage` conversion, lookup and audit commands. Existing MORPH012 readers and files remain compatible.
+
 ## 0.8.4 — Graph Performance · Experimental
 
 - [Graph Performance v0.8.4](spec/GRAPH-PERFORMANCE.md) · [EXP-012](docs/EXP-012.md) · Find companies with a common investor, reuse vertex indexes and choose up to 16 workers. The planner compares endpoint costs before traversal.

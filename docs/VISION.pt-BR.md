@@ -125,3 +125,9 @@ O usuário pode repetir a mesma pergunta sobre participações após mudar o lay
 A busca por um investidor comum percorre duas arestas de saída do mesmo vértice. Os IDs das arestas tornam cada resultado rastreável.
 
 [Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](../docs/EXP-012.pt-BR.md)
+
+## Graph Storage · v0.8.5
+
+Um grafo pode exceder o espaço de endereçamento atribuído a um processo. A segmentação do catálogo de arestas permite consultar uma vizinhança com memória limitada e preservar a identidade lógica entre partições.
+
+[Graph Storage v0.8.5](../spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](../docs/EXP-013.pt-BR.md)

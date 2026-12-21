@@ -123,3 +123,9 @@ Arestas paralelas preservam a multiplicidade. O tratamento de nulos na consulta 
 Índices de sessão associam valores de propriedades a posições de vértices. Índices e número de executores ficam fora da identidade lógica.
 
 [Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](../docs/EXP-012.pt-BR.md)
+
+## Graph Storage · v0.8.5
+
+MORPH013 processa em fluxo os bytes canônicos do perfil 2, versão 1. As fronteiras dos segmentos afetam a raiz do diretório e preservam o MLID.
+
+[Graph Storage v0.8.5](../spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](../docs/EXP-013.pt-BR.md)

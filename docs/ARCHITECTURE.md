@@ -119,3 +119,9 @@ The graph stores a stable object ID. The snapshot determines which revision of t
 A session owns typed vertex postings for an immutable reader. The planner compares traversal directions. Workers share query budgets and merge matches into a single accumulator.
 
 [Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.md) · [EXP-012](../docs/EXP-012.md)
+
+## Graph Storage · v0.8.5
+
+The writer streams ordered edges, hashes the logical record sequence, emits both adjacency indexes and commits the page directory. The Rust reader checks pages before caching them. Python maps the file read-only and checks pages independently.
+
+[Graph Storage v0.8.5](../spec/GRAPH-STORAGE.md) · [EXP-013](../docs/EXP-013.md)

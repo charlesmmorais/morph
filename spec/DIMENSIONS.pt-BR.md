@@ -101,3 +101,9 @@ O leitor v0.8.3 acrescenta travessia declarativa sobre arquivos MORPH012 existen
 O construtor separado para uso em memória valida até dez milhões de arestas. A serialização canônica mantém o limite de 64 MiB.
 
 [Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](../docs/EXP-012.pt-BR.md)
+
+## Graph Storage · v0.8.5
+
+MORPH012 mantém seus limites. `morph-storage convert` abre um arquivo existente com MLID confiável e gera outro arquivo MORPH013 com comprovante separado.
+
+[Graph Storage v0.8.5](../spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](../docs/EXP-013.pt-BR.md)

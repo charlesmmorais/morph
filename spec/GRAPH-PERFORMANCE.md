@@ -62,3 +62,9 @@ The default is one worker. Up to 16 scoped threads split contiguous ranges of st
 The default inspection budget is five million. `session.inspection_budget(10_000_000)?` opts into the maximum. The 100,000-match and 10,000-group limits remain global. The 16 MiB accounting now covers serialized raw rows or unique group keys, excluding aggregate state. Memory use can exceed this amount.
 
 `Graph::in_memory` validates up to one million vertices and ten million edges with a reusable record buffer. The [MORPH012](DIMENSIONS.md) file limits remain in force, including the 64 MiB canonical payload. Oversized graphs cannot be encoded or assigned a canonical MLID by this profile. Query indexes never enter the file.
+
+## Graph Storage · v0.8.5
+
+Large ordered streams can use `storage::create` for persistence. The segmented reader exposes point and adjacency lookups. Query sessions remain bound to `Reader`.
+
+[Graph Storage v0.8.5](../spec/GRAPH-STORAGE.md) · [EXP-013](../docs/EXP-013.md)

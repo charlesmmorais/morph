@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="461" viewBox="0 0 960 461" role="img"><title>100 milhões de arestas   /   Quanto o cache ajuda?</title><rect width="960" height="461" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">100 milhões de arestas   /   Quanto o cache ajuda?</text>
+<text x="36" y="86" fill="#b0c1d8" font-size="19" text-anchor="start">Tempo para buscar 1.000 entradas e 1.000 saídas de um vértice</text>
+<rect x="36" y="113" width="30" height="18" rx="9" fill="#7dbaff"/><text x="76" y="129" fill="#f4f8ff" font-size="18" text-anchor="start">Cache 4 MiB</text>
+<rect x="238" y="113" width="30" height="18" rx="9" fill="#60e4ca"/><text x="278" y="129" fill="#f4f8ff" font-size="18" text-anchor="start">Cache 64 MiB</text>
+<text x="36" y="213" fill="#f4f8ff" font-size="17" text-anchor="start">Primeira consulta</text>
+<rect x="279" y="175" width="349.28" height="25" rx="9" fill="#7dbaff"/><text x="913" y="195" fill="#7dbaff" font-size="20" text-anchor="end">29,107 ms</text>
+<rect x="279" y="217" width="481.91" height="25" rx="9" fill="#60e4ca"/><text x="913" y="237" fill="#60e4ca" font-size="20" text-anchor="end">40,160 ms</text>
+<text x="36" y="329" fill="#f4f8ff" font-size="17" text-anchor="start">Mediana das repetições</text>
+<rect x="279" y="291" width="336.79" height="25" rx="9" fill="#7dbaff"/><text x="913" y="311" fill="#7dbaff" font-size="20" text-anchor="end">28,066 ms</text>
+<rect x="279" y="333" width="4.22" height="25" rx="9" fill="#60e4ca"/><text x="913" y="353" fill="#60e4ca" font-size="20" text-anchor="end">0,352 ms</text>
+<text x="36" y="424" fill="#f3bc6f" font-size="18" text-anchor="start">Cinco repetições por tamanho. O cache maior reteve todas as 636 páginas usadas.</text>
+</g></svg>

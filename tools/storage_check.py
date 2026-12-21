@@ -22,6 +22,7 @@ with tempfile.TemporaryDirectory() as tmp:
     base = Path(tmp)
     old = base / "input"
     receipt = base / "receipt.json"
+    golden = json.loads(Path("spec/graph-storage-vectors.json").read_text())
     roots = set()
     for i, row in enumerate(Path("tests/dimensions.hex").read_text().splitlines()[3:]):
         old.write_bytes(bytes.fromhex(row))
@@ -29,6 +30,8 @@ with tempfile.TemporaryDirectory() as tmp:
         receipt.write_bytes(run("convert", old, mlid, file, 1))
         result = json.loads(receipt.read_bytes())
         roots.add(result["root"])
+        check(result["root"] == golden["root"])
+        check(file.read_bytes() == bytes.fromhex(golden["file_hex"]))
         check(result["mlid"] == mlid)
         check(json.loads(run("audit", file, receipt)) == {"verified": True, "vertices": 3, "edges": 3})
         check(json.loads(run("vertex", file, receipt, 1))["attrs"]["properties"]["name"] == "Ana")

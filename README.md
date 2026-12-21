@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> **v0.8.4 · Graph Performance** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.5 · Graph Storage** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Why MORPH?
 
@@ -35,6 +35,16 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Geospatial | Maps and geometries | Spatial regions |
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
+
+## Graph Storage · v0.8.5
+
+MORPH013 stores graph segments with both outgoing and incoming indexes. Read a vertex, an edge or a neighborhood directly from disk. The Rust reader verifies pages on demand. A separate Python reader uses `mmap`.
+
+![MORPH013](assets/graph-storage.svg)
+
+In EXP-013 a Rust process limited to 256 MiB of virtual memory wrote, reopened and audited a **100 million edge** graph (4.99 GB). The sampled vertex had 1,000 incoming and 1,000 outgoing edges. The full `MATCH` engine still uses in-memory graphs.
+
+[Graph Storage v0.8.5](spec/GRAPH-STORAGE.md) · [EXP-013](docs/EXP-013.md) · [JSON](results/EXP-013/linux.json)
 
 ## Graph Performance · v0.8.4
 
@@ -311,6 +321,7 @@ cargo run -- transpose example.morph column.morph
 | 0.8.2 | Graph Analytics | Weighted paths and communities |
 | 0.8.3 | Graph Query | Read-only graph patterns |
 | 0.8.4 | Graph Performance | Indexes, parallel queries and connected patterns |
+| 0.8.5 | Graph Storage | Segmented files and verified page cache |
 | 0.9 | Bridge | Planned |
 | 1.0 | Morph | Future stable specification |
 

@@ -1,0 +1,134 @@
+{
+  "run": 50865234619,
+  "job": 156997392308,
+  "commit": "6275df48898e46c691bee023c544245a477f98cb",
+  "rust_limit_kib": 262144,
+  "rust": [
+    {
+      "audit_us": 509441,
+      "cache_pages": 64,
+      "degree": 100,
+      "edges": 10000000,
+      "experiment": "EXP-013",
+      "file_bytes": 501545316,
+      "in_sum": 499500050,
+      "larger": {
+        "cache_pages": 1024,
+        "pair_ns": [
+          668856,
+          25363,
+          24959,
+          24509,
+          23563,
+          25025
+        ],
+        "pair_page_bytes": [
+          983040,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "process_peak_rss_kib": 28440,
+        "resident_pages": 16
+      },
+      "mlid": "4aaffc690ad6936e9c7179244c1b5237744d9555982204f8f839cc05bb7d9571",
+      "open_us": 261,
+      "out_sum": 500005050,
+      "page_bytes": 65536,
+      "page_hits": 4839,
+      "page_misses": 16,
+      "pair_ns": [
+        720470,
+        24673,
+        22634,
+        22375,
+        22300,
+        23004
+      ],
+      "pair_page_bytes": [
+        983040,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_rss_kib": 28440,
+      "root": "7fd37fd82b3684d0f4a28238346e5cc90d43b013fa1e62b00449fd454dfe13e4",
+      "vertex": 50001,
+      "vertices": 100000,
+      "write_us": 2615438
+    },
+    {
+      "audit_us": 5061328,
+      "cache_pages": 64,
+      "degree": 1000,
+      "edges": 100000000,
+      "experiment": "EXP-013",
+      "file_bytes": 4985737756,
+      "in_sum": 49500000500,
+      "larger": {
+        "cache_pages": 1024,
+        "pair_ns": [
+          40159582,
+          617071,
+          351768,
+          407779,
+          345613,
+          343677
+        ],
+        "pair_page_bytes": [
+          41615360,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "process_peak_rss_kib": 45660,
+        "resident_pages": 636
+      },
+      "mlid": "cf035cf5a8ccd8e3561df34051f9947656c2884da1fa4d47eeab2179e06696a2",
+      "open_us": 2107,
+      "out_sum": 50000500500,
+      "page_bytes": 65536,
+      "page_hits": 44255,
+      "page_misses": 3806,
+      "pair_ns": [
+        29106877,
+        28235595,
+        28115235,
+        28065664,
+        27838584,
+        27256626
+      ],
+      "pair_page_bytes": [
+        41615360,
+        41549824,
+        41549824,
+        41549824,
+        41549824,
+        41549824
+      ],
+      "peak_rss_kib": 30468,
+      "root": "d348657c3f2f6319242310c72832e13a05413e35443da57a8513258f71e3e1ff",
+      "vertex": 50001,
+      "vertices": 100000,
+      "write_us": 25701214
+    }
+  ],
+  "mmap": [
+    {
+      "mmap_edges": 10000000,
+      "checked": 200,
+      "page_misses": 16
+    },
+    {
+      "mmap_edges": 100000000,
+      "checked": 2000,
+      "page_misses": 636
+    }
+  ]
+}

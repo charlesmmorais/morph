@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.8.4 · Graph Performance** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.5 · Graph Storage** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Por que MORPH?
 
@@ -35,6 +35,16 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Graph Storage · v0.8.5
+
+MORPH013 armazena segmentos de grafo com índices de saída e entrada. Leia um vértice, uma aresta ou uma vizinhança diretamente do disco. O leitor Rust verifica páginas sob demanda. Um leitor independente em Python usa `mmap`.
+
+![MORPH013](assets/graph-storage.pt-BR.svg)
+
+No EXP-013, um processo Rust limitado a 256 MiB de memória virtual gravou, reabriu e auditou um grafo com **100 milhões de arestas** (4,99 GB). O vértice consultado tinha 1.000 entradas e 1.000 saídas. O motor completo de `MATCH` ainda usa grafos em memória.
+
+[Graph Storage v0.8.5](spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](docs/EXP-013.pt-BR.md) · [JSON](results/EXP-013/linux.json)
 
 ## Graph Performance · v0.8.4
 
@@ -314,6 +324,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.8.2 | Graph Analytics | Caminhos ponderados e comunidades |
 | 0.8.3 | Graph Query | Consulta de padrões em grafos |
 | 0.8.4 | Graph Performance | Índices, consultas paralelas e padrões conectados |
+| 0.8.5 | Graph Storage | Arquivos segmentados e cache de páginas verificadas |
 | 0.9 | Bridge | Planejado |
 | 1.0 | Morph | Especificação estável futura |
 

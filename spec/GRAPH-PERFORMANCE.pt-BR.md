@@ -62,3 +62,9 @@ O padrão é um executor. Até 16 threads dividem intervalos contíguos de posi�
 O limite padrão é de cinco milhões de inspeções. `session.inspection_budget(10_000_000)?` habilita o máximo. Os limites de 100.000 correspondências e 10.000 grupos continuam globais. A contabilização de 16 MiB agora considera linhas brutas serializadas ou chaves únicas de grupo, excluindo o estado das agregações. A memória total pode superar esse valor.
 
 `Graph::in_memory` valida até um milhão de vértices e dez milhões de arestas com um buffer de registro reutilizável. Os limites de arquivo do [MORPH012](DIMENSIONS.pt-BR.md) continuam em vigor, inclusive os 64 MiB de conteúdo canônico. Grafos acima desse limite não podem ser codificados nem receber MLID canônico neste perfil. Os índices da consulta nunca entram no arquivo.
+
+## Graph Storage · v0.8.5
+
+Grandes fluxos ordenados podem usar `storage::create` para persistência. O leitor segmentado oferece buscas pontuais e de adjacência. Sessões de consulta continuam vinculadas a `Reader`.
+
+[Graph Storage v0.8.5](../spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](../docs/EXP-013.pt-BR.md)

@@ -101,3 +101,9 @@ The v0.8.3 reader adds declarative traversal over existing MORPH012 files. Tempo
 The separate in-memory constructor validates up to ten million edges. Canonical serialization still enforces the 64 MiB cap.
 
 [Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.md) · [EXP-012](../docs/EXP-012.md)
+
+## Graph Storage · v0.8.5
+
+MORPH012 retains its limits. `morph-storage convert` opens an existing file with a trusted MLID and emits a new MORPH013 file with a separate receipt.
+
+[Graph Storage v0.8.5](../spec/GRAPH-STORAGE.md) · [EXP-013](../docs/EXP-013.md)
