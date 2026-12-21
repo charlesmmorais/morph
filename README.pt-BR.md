@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.8.5 · Graph Storage** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.6 · Graph Execution** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Por que MORPH?
 
@@ -36,13 +36,29 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
 
+## Graph Execution · v0.8.6
+
+Execute `MATCH` diretamente em arquivos MORPH013. O leitor filtra vértices e arestas durante a travessia dos segmentos, escolhe o início pelo custo estimado de páginas e pode reutilizar índices persistentes de vértices.
+
+```cypher
+MATCH (a:Empresa)-[r:PARTICIPA]->(b:Empresa)
+WHERE b.setor = 7 AND r.percentual > 25
+RETURN ID(a), ID(b), r.percentual
+```
+
+![Graph Execution](assets/graph-execution.pt-BR.svg)
+
+Em um teste separado sobre um **anel de 100 milhões de arestas**, uma consulta de dois saltos com dois IDs fixos examinou 2.000 arestas e encontrou 1.000 trilhas. O pico de memória residente do processo Linux foi de 46,93 MiB. PageRank e Louvain sobre o grafo inteiro ainda exigem o leitor em memória.
+
+[Graph Execution v0.8.6](spec/GRAPH-EXECUTION.pt-BR.md) · [EXP-014](docs/EXP-014.pt-BR.md) · [JSON](results/EXP-014/linux.json)
+
 ## Graph Storage · v0.8.5
 
 MORPH013 armazena segmentos de grafo com índices de saída e entrada. Leia um vértice, uma aresta ou uma vizinhança diretamente do disco. O leitor Rust verifica páginas sob demanda. Um leitor independente em Python usa `mmap`.
 
 ![MORPH013](assets/graph-storage.pt-BR.svg)
 
-No EXP-013, um processo Rust limitado a 256 MiB de memória virtual gravou, reabriu e auditou um grafo com **100 milhões de arestas** (4,99 GB). O vértice consultado tinha 1.000 entradas e 1.000 saídas. O motor completo de `MATCH` ainda usa grafos em memória.
+No EXP-013, um processo Rust limitado a 256 MiB de memória virtual gravou, reabriu e auditou um grafo com **100 milhões de arestas** (4,99 GB). O vértice consultado tinha 1.000 entradas e 1.000 saídas.
 
 [Graph Storage v0.8.5](spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](docs/EXP-013.pt-BR.md) · [JSON](results/EXP-013/linux.json)
 
@@ -325,6 +341,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.8.3 | Graph Query | Consulta de padrões em grafos |
 | 0.8.4 | Graph Performance | Índices, consultas paralelas e padrões conectados |
 | 0.8.5 | Graph Storage | Arquivos segmentados e cache de páginas verificadas |
+| 0.8.6 | Graph Execution | Consultas em disco e índices persistentes |
 | 0.9 | Bridge | Planejado |
 | 1.0 | Morph | Especificação estável futura |
 

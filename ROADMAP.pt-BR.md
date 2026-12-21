@@ -20,6 +20,7 @@
 - [Graph Query v0.8.3](spec/GRAPH-QUERY.pt-BR.md) · [EXP-011](docs/EXP-011.pt-BR.md) · Consulte arquivos de grafos nativos com `MATCH`, `WHERE` e `RETURN`. Explore trilhas de até oito saltos, agrupe linhas e obtenha PageRank ou comunidades de Louvain pela linha de comando.
 - [Graph Performance v0.8.4](spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](docs/EXP-012.pt-BR.md) · Encontre empresas com um investidor comum, reutilize índices de vértices e escolha até 16 executores. O planejador compara os custos de começar por cada extremo.
 - [Graph Storage v0.8.5](spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](docs/EXP-013.pt-BR.md) · MORPH013 armazena segmentos de grafo com índices de saída e entrada. Leia um vértice, uma aresta ou uma vizinhança diretamente do disco. O leitor Rust verifica páginas sob demanda. Um leitor independente em Python usa `mmap`.
+- [Graph Execution v0.8.6](spec/GRAPH-EXECUTION.pt-BR.md) · [EXP-014](docs/EXP-014.pt-BR.md) · Execute `MATCH` diretamente em arquivos MORPH013. O leitor filtra vértices e arestas durante a travessia dos segmentos, escolhe o início pelo custo estimado de páginas e pode reutilizar índices persistentes de vértices.
 - M08 Bridge: interoperabilidade Arrow e leitor independente.
 - v1.0: especificação estável somente após atender aos critérios de conformidade, fuzzing, recuperação e interoperabilidade.
 

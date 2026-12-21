@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.8.6 — Graph Execution · Experimental
+
+- [Graph Execution v0.8.6](spec/GRAPH-EXECUTION.pt-BR.md) · [EXP-014](docs/EXP-014.pt-BR.md) · Execute `MATCH` diretamente em arquivos MORPH013. O leitor filtra vértices e arestas durante a travessia dos segmentos, escolhe o início pelo custo estimado de páginas e pode reutilizar índices persistentes de vértices.
+- Inclui `DiskSession`, `morph-storage query` e `morph-storage index`, execução paralela por segmento e caches adaptativos. Arquivos MORPH013 mantêm a compatibilidade.
+
 ## 0.8.5 — Graph Storage · Experimental
 
 - [Graph Storage v0.8.5](spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](docs/EXP-013.pt-BR.md) · MORPH013 armazena segmentos de grafo com índices de saída e entrada. Leia um vértice, uma aresta ou uma vizinhança diretamente do disco. O leitor Rust verifica páginas sob demanda. Um leitor independente em Python usa `mmap`.

@@ -131,3 +131,9 @@ A shared investor can be discovered by following two outgoing edges from the sam
 A graph may exceed the address space assigned to a process. Segmenting the edge catalog allows a bounded reader to inspect a neighborhood while preserving the logical identity across partitions.
 
 [Graph Storage v0.8.5](../spec/GRAPH-STORAGE.md) · [EXP-013](../docs/EXP-013.md)
+
+## Graph Execution · v0.8.6
+
+A question about direct stakes can start at either the investor or the investee. Query results preserve edge direction regardless of the physical access order.
+
+[Graph Execution v0.8.6](../spec/GRAPH-EXECUTION.md) · [EXP-014](../docs/EXP-014.md)

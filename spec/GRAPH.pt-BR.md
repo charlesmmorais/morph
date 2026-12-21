@@ -129,3 +129,9 @@ Arestas paralelas preservam a multiplicidade. O tratamento de nulos na consulta 
 MORPH013 processa em fluxo os bytes canônicos do perfil 2, versão 1. As fronteiras dos segmentos afetam a raiz do diretório e preservam o MLID.
 
 [Graph Storage v0.8.5](../spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](../docs/EXP-013.pt-BR.md)
+
+## Graph Execution · v0.8.6
+
+O índice de vértices MORPHIX1 se vincula ao MLID do grafo. O reparticionamento permite reutilizar o índice quando a identidade lógica é preservada.
+
+[Graph Execution v0.8.6](../spec/GRAPH-EXECUTION.pt-BR.md) · [EXP-014](../docs/EXP-014.pt-BR.md)

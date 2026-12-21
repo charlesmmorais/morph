@@ -94,4 +94,10 @@ O reparticionamento preserva o MLID. Alterar as fronteiras físicas muda o compr
 
 Um milhão de vértices, 100 milhões de arestas, 4.096 segmentos, um milhão de arestas por segmento, 1 MiB por registro e 32 GiB de corpo. Os limites se aplicam em conjunto. O gravador mantém metadados de vértices, posições de um segmento e resumos de páginas. Cada segmento usa $8(n+1)+8k$ bytes nos dois índices de adjacência. Segmentos pequenos podem encarecer a repetição das tabelas de linhas.
 
-Rust aceita de 1 a 4.096 páginas de 64 KiB e remove a menos usada recentemente. A busca no cache percorre a lista residente. Python mapeia o arquivo em memória virtual e guarda 64 cópias de páginas verificadas. Diretório, registros, alocador e caches do sistema exigem espaço adicional. As novas interfaces permitem leituras por ID e de arestas incidentes. `morph-query` e o motor completo de padrões ainda usam o leitor em memória.
+Rust aceita de 1 a 4.096 páginas de 64 KiB e remove a menos usada recentemente. A busca no cache percorre a lista residente. Python mapeia o arquivo em memória virtual e guarda 64 cópias de páginas verificadas. Diretório, registros, alocador e caches do sistema exigem espaço adicional. As novas interfaces permitem leituras por ID e de arestas incidentes. `morph-query` usa o leitor em memória.
+
+## Graph Execution · v0.8.6
+
+Use `morph-storage query` para executar padrões conectados sobre MORPH013. O índice opcional de igualdade reside em arquivo separado.
+
+[Graph Execution v0.8.6](../spec/GRAPH-EXECUTION.pt-BR.md) · [EXP-014](../docs/EXP-014.pt-BR.md)

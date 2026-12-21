@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> **v0.8.5 · Graph Storage** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.6 · Graph Execution** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Why MORPH?
 
@@ -36,13 +36,29 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
 
+## Graph Execution · v0.8.6
+
+Run `MATCH` directly on MORPH013 files. The reader filters vertices and edges as it traverses segments, selects a starting point by estimated page cost and can reuse persistent vertex indexes.
+
+```cypher
+MATCH (a:Empresa)-[r:PARTICIPA]->(b:Empresa)
+WHERE b.setor = 7 AND r.percentual > 25
+RETURN ID(a), ID(b), r.percentual
+```
+
+![Graph Execution](assets/graph-execution.svg)
+
+In a separate test on a **100-million-edge ring**, a two-hop query with two fixed IDs inspected 2,000 edges and found 1,000 trails. The Linux process peaked at 46.93 MiB of resident memory. Whole-graph PageRank and Louvain still require the memory reader.
+
+[Graph Execution v0.8.6](spec/GRAPH-EXECUTION.md) · [EXP-014](docs/EXP-014.md) · [JSON](results/EXP-014/linux.json)
+
 ## Graph Storage · v0.8.5
 
 MORPH013 stores graph segments with both outgoing and incoming indexes. Read a vertex, an edge or a neighborhood directly from disk. The Rust reader verifies pages on demand. A separate Python reader uses `mmap`.
 
 ![MORPH013](assets/graph-storage.svg)
 
-In EXP-013 a Rust process limited to 256 MiB of virtual memory wrote, reopened and audited a **100 million edge** graph (4.99 GB). The sampled vertex had 1,000 incoming and 1,000 outgoing edges. The full `MATCH` engine still uses in-memory graphs.
+In EXP-013 a Rust process limited to 256 MiB of virtual memory wrote, reopened and audited a **100 million edge** graph (4.99 GB). The sampled vertex had 1,000 incoming and 1,000 outgoing edges.
 
 [Graph Storage v0.8.5](spec/GRAPH-STORAGE.md) · [EXP-013](docs/EXP-013.md) · [JSON](results/EXP-013/linux.json)
 
@@ -322,6 +338,7 @@ cargo run -- transpose example.morph column.morph
 | 0.8.3 | Graph Query | Read-only graph patterns |
 | 0.8.4 | Graph Performance | Indexes, parallel queries and connected patterns |
 | 0.8.5 | Graph Storage | Segmented files and verified page cache |
+| 0.8.6 | Graph Execution | Disk queries and persistent indexes |
 | 0.9 | Bridge | Planned |
 | 1.0 | Morph | Future stable specification |
 

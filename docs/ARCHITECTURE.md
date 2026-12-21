@@ -125,3 +125,9 @@ A session owns typed vertex postings for an immutable reader. The planner compar
 The writer streams ordered edges, hashes the logical record sequence, emits both adjacency indexes and commits the page directory. The Rust reader checks pages before caching them. Python maps the file read-only and checks pages independently.
 
 [Graph Storage v0.8.5](../spec/GRAPH-STORAGE.md) · [EXP-013](../docs/EXP-013.md)
+
+## Graph Execution · v0.8.6
+
+The disk executor shares the parser and aggregation logic with the memory reader. Independent file cursors partition first-hop segments. All subsequent steps can access every segment.
+
+[Graph Execution v0.8.6](../spec/GRAPH-EXECUTION.md) · [EXP-014](../docs/EXP-014.md)

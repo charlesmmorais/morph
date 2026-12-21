@@ -94,3 +94,9 @@ Queries allow 16,384 UTF-8 bytes, 32 predicates and 32 columns. Execution fails 
 The single-pattern restriction above describes v0.8.3. From v0.8.4 a comma can introduce a fixed path rooted at a previously named vertex. Grouped queries now charge unique serialized keys against the byte budget.
 
 [Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.md) · [EXP-012](../docs/EXP-012.md)
+
+## Graph Execution · v0.8.6
+
+The disk executor accepts the bounded pattern language and aggregates. Global PageRank and Louvain scores require the memory reader.
+
+[Graph Execution v0.8.6](../spec/GRAPH-EXECUTION.md) · [EXP-014](../docs/EXP-014.md)

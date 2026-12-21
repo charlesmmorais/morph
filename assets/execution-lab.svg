@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img"><title>Two hops   /   Does parallel traversal help?</title><rect width="960" height="460" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="47" fill="#eff6ff" font-size="26" text-anchor="start">Two hops   /   Does parallel traversal help?</text>
+<text x="36" y="84" fill="#b0c1d8" font-size="19" text-anchor="start">Linux   /   Median of five repeats   /   Shorter bars mean less time</text>
+<text x="36" y="133" fill="#eff6ff" font-size="21" text-anchor="start">Ring   ·   100 million edges</text>
+<text x="36" y="176" fill="#eff6ff" font-size="18" text-anchor="start">1 worker</text>
+<rect x="207" y="157" width="196.02" height="24" rx="7" fill="#80bfff"/><text x="906" y="176" fill="#80bfff" font-size="21" text-anchor="end">1.032 ms</text>
+<text x="36" y="217" fill="#eff6ff" font-size="18" text-anchor="start">4 workers</text>
+<rect x="207" y="198" width="221.43" height="24" rx="7" fill="#60e4ca"/><text x="906" y="217" fill="#60e4ca" font-size="21" text-anchor="end">1.165 ms</text>
+<text x="36" y="279" fill="#eff6ff" font-size="21" text-anchor="start">Ownership network   ·   79,984 edges</text>
+<text x="36" y="322" fill="#eff6ff" font-size="18" text-anchor="start">1 worker</text>
+<rect x="207" y="303" width="501.86" height="24" rx="7" fill="#80bfff"/><text x="906" y="322" fill="#80bfff" font-size="21" text-anchor="end">2.641 ms</text>
+<text x="36" y="363" fill="#eff6ff" font-size="18" text-anchor="start">4 workers</text>
+<rect x="207" y="344" width="346.58" height="24" rx="7" fill="#60e4ca"/><text x="906" y="363" fill="#60e4ca" font-size="21" text-anchor="end">1.824 ms</text>
+<text x="36" y="425" fill="#f3bc6f" font-size="18" text-anchor="start">Same result per graph. The ring query fixes two vertex IDs.</text>
+</g></svg>

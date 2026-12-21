@@ -94,4 +94,10 @@ Repartitioning preserves MLID. Changing physical boundaries changes the director
 
 One million vertices, 100 million edges, 4,096 segments, one million edges per segment, 1 MiB per record and 32 GiB of body data. All limits apply together. The writer retains vertex metadata, a segment of positions and the page digests. Each segment spends $8(n+1)+8k$ bytes on the two adjacency indexes. Small segments can make the repeated row tables expensive.
 
-Rust accepts 1 through 4,096 pages of 64 KiB with least-recently-used eviction. Cache lookup scans the resident list. Python maps the file into virtual memory and caches 64 verified page copies. Directory, records, allocator and OS caches require additional space. The new interfaces support point reads and incident edges. `morph-query` and the full pattern engine still use the in-memory reader.
+Rust accepts 1 through 4,096 pages of 64 KiB with least-recently-used eviction. Cache lookup scans the resident list. Python maps the file into virtual memory and caches 64 verified page copies. Directory, records, allocator and OS caches require additional space. The new interfaces support point reads and incident edges. `morph-query` uses the in-memory reader.
+
+## Graph Execution · v0.8.6
+
+Use `morph-storage query` to run connected patterns on MORPH013. The optional equality index lives in a separate file.
+
+[Graph Execution v0.8.6](../spec/GRAPH-EXECUTION.md) · [EXP-014](../docs/EXP-014.md)

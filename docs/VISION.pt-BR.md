@@ -131,3 +131,9 @@ A busca por um investidor comum percorre duas arestas de saída do mesmo vértic
 Um grafo pode exceder o espaço de endereçamento atribuído a um processo. A segmentação do catálogo de arestas permite consultar uma vizinhança com memória limitada e preservar a identidade lógica entre partições.
 
 [Graph Storage v0.8.5](../spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](../docs/EXP-013.pt-BR.md)
+
+## Graph Execution · v0.8.6
+
+Uma pergunta sobre participações diretas pode partir do investidor ou da investida. Os resultados preservam o sentido das arestas independentemente da ordem de acesso físico.
+
+[Graph Execution v0.8.6](../spec/GRAPH-EXECUTION.pt-BR.md) · [EXP-014](../docs/EXP-014.pt-BR.md)

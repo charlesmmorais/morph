@@ -129,3 +129,9 @@ Session indexes map property values to vertex positions. Neither indexes nor wor
 MORPH013 streams the canonical bytes of profile 2, version 1. Segment boundaries affect the directory root and preserve the MLID.
 
 [Graph Storage v0.8.5](../spec/GRAPH-STORAGE.md) · [EXP-013](../docs/EXP-013.md)
+
+## Graph Execution · v0.8.6
+
+The MORPHIX1 vertex index binds to the graph MLID. Repartitioning allows reuse of the same index when the logical identity is preserved.
+
+[Graph Execution v0.8.6](../spec/GRAPH-EXECUTION.md) · [EXP-014](../docs/EXP-014.md)

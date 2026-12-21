@@ -125,3 +125,9 @@ A sessão mantém listas tipadas de posições de vértices para um leitor imut�
 O gravador processa arestas ordenadas, calcula a identidade dos registros, grava ambos os índices de adjacência e gera a raiz do diretório de páginas. Rust verifica as páginas antes do cache. Python mapeia o arquivo somente para leitura e verifica as páginas de forma independente.
 
 [Graph Storage v0.8.5](../spec/GRAPH-STORAGE.pt-BR.md) · [EXP-013](../docs/EXP-013.pt-BR.md)
+
+## Graph Execution · v0.8.6
+
+O executor em disco compartilha o analisador e a lógica de agregação com o leitor em memória. Cursores independentes dividem segmentos no primeiro salto. Todos os saltos posteriores podem acessar qualquer segmento.
+
+[Graph Execution v0.8.6](../spec/GRAPH-EXECUTION.pt-BR.md) · [EXP-014](../docs/EXP-014.pt-BR.md)

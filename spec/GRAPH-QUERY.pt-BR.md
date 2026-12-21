@@ -94,3 +94,9 @@ A consulta admite 16.384 bytes UTF-8, 32 predicados e 32 colunas. A execução f
 A restrição a um padrão acima descreve a v0.8.3. Desde a v0.8.4, uma vírgula pode iniciar um caminho fixo em um vértice já nomeado. Consultas agrupadas agora contabilizam chaves únicas serializadas no limite de bytes.
 
 [Graph Performance v0.8.4](../spec/GRAPH-PERFORMANCE.pt-BR.md) · [EXP-012](../docs/EXP-012.pt-BR.md)
+
+## Graph Execution · v0.8.6
+
+O executor em disco aceita padrões de comprimento limitado e agregações. As métricas globais de PageRank e Louvain exigem o leitor em memória.
+
+[Graph Execution v0.8.6](../spec/GRAPH-EXECUTION.pt-BR.md) · [EXP-014](../docs/EXP-014.pt-BR.md)

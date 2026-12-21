@@ -20,6 +20,7 @@
 - [Graph Query v0.8.3](spec/GRAPH-QUERY.md) · [EXP-011](docs/EXP-011.md) · Query native graph files with `MATCH`, `WHERE` and `RETURN`. Explore trails up to eight steps, group rows and request PageRank or Louvain communities from the command line.
 - [Graph Performance v0.8.4](spec/GRAPH-PERFORMANCE.md) · [EXP-012](docs/EXP-012.md) · Find companies with a common investor, reuse vertex indexes and choose up to 16 workers. The planner compares endpoint costs before traversal.
 - [Graph Storage v0.8.5](spec/GRAPH-STORAGE.md) · [EXP-013](docs/EXP-013.md) · MORPH013 stores graph segments with both outgoing and incoming indexes. Read a vertex, an edge or a neighborhood directly from disk. The Rust reader verifies pages on demand. A separate Python reader uses `mmap`.
+- [Graph Execution v0.8.6](spec/GRAPH-EXECUTION.md) · [EXP-014](docs/EXP-014.md) · Run `MATCH` directly on MORPH013 files. The reader filters vertices and edges as it traverses segments, selects a starting point by estimated page cost and can reuse persistent vertex indexes.
 - M08 Bridge: Arrow interoperability and independent reader.
 - v1.0: stable specification only after conformance, fuzzing, recovery and interoperability gates.
 
