@@ -23,7 +23,7 @@ pub struct Options {
 
 impl Default for Options {
     fn default() -> Self {
-        Self { cache_bytes: 8 << 20, max_gap: Some(0), parallelism: 4 }
+        Self { cache_bytes: 8 << 20, max_gap: Some(0), parallelism: 1 }
     }
 }
 

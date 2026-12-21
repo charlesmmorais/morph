@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: |
+          set -euo pipefail
           cargo build --release --example intelligence_lab
           target/release/examples/intelligence_lab | tee local.csv
           target/release/examples/intelligence_lab fixture > exp006.morph

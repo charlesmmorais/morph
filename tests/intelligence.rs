@@ -71,6 +71,7 @@ fn choices_preserve_order_and_match_scalar_oracle() -> io::Result<()> {
 
 #[test]
 fn gaps_and_eviction_are_accounted_for() -> io::Result<()> {
+    assert_eq!(Options::default().parallelism,1);
     let (bytes,s) = data();
     let mut q = Reader::open(Cursor::new(bytes),s.index_id)?.intelligence(Options {
         max_gap:Some(36),cache_bytes:72,parallelism:2
