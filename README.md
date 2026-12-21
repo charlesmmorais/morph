@@ -1,5 +1,7 @@
 # MORPH
 
+![MORPH](assets/banner.svg)
+
 **English** | [Português (Brasil)](README.pt-BR.md)
 
 **Morphological Data Format — One format. Many morphologies.**
@@ -17,6 +19,42 @@ Data access patterns change. A dataset may be ingested sequentially, queried ana
 **One format. Many morphologies.**
 
 MORPH aims to represent tables, hierarchical documents, time series, graphs, tensors, vectors, geometries, sparse matrices and binary objects within a shared extensible infrastructure. Each profile defines its logical model, equivalence rules, canonical serialization and permitted physical layouts. Identity, integrity, manifests and selective access are shared services. The current implementation supports only the tabular profile; other profiles are research and development targets.
+
+![Universal architecture](assets/architecture.svg)
+
+| Profile | Applications | Candidate morphologies |
+|---|---|---|
+| Tables | Business and financial records | Rows, columns, groups |
+| Documents | JSON and hierarchies | Trees, paths |
+| Time series | IoT and telemetry | Time blocks, channels |
+| Graphs | Networks and relationships | Edge lists, adjacency |
+| Tensors | Science and machine learning | Dense and sparse tiles |
+| Vectors | Embeddings and AI | Contiguous, blocked |
+| Geospatial | Maps and geometries | Spatial regions |
+| Sparse matrices | Scientific simulations | COO, CSR, CSC |
+| Binary | Images, audio and opaque objects | Fixed or variable chunks |
+
+## Core principles
+
+- **Adaptive morphology:** reorganize segments when expected savings exceed transformation costs.
+- **Logical identity:** preserve content identity across lossless physical representations.
+- **Semantic encoding:** select encodings according to data types and properties.
+- **Structural versioning:** share immutable segments across snapshots.
+- **Selective access:** retrieve only required segments.
+- **Self-description:** store explicit schemas and descriptors.
+- **Interoperability:** provide a public specification and external integrations.
+
+## Physical morphologies
+
+![Row, column and grouped layouts](assets/morphologies.svg)
+
+A group containing all fields favors full-record access; singleton groups enable column projection; hybrid groups combine frequently co-accessed fields. The Structure library already permits these three organizations for tables. Automatic selection remains planned.
+
+## Identity and evolution
+
+The vision distinguishes logical identity (MLID), physical identity (MPID) and historical snapshot identity. Lossless transformation should preserve MLID even when MPID changes. Canonical serialization is profile-specific; graph equality, document ordering and numeric semantics must not be silently assumed.
+
+The adaptive engine should minimize total cost: storage + expected reads + rewriting. Adaptation occurs only when expected savings exceed an uncertainty margin. These hypotheses will be evaluated experimentally, including transformation costs.
 
 ## Architecture
 
@@ -44,6 +82,23 @@ cargo run -- transpose example.morph column.morph
 - [Research and evaluation](docs/RESEARCH.md)
 - [Roadmap](ROADMAP.md)
 - [Changelog](CHANGELOG.md)
+
+## Project evolution
+
+| Version | Milestone | Status |
+|---|---|---|
+| 0.1 | Genesis | Experimental code |
+| 0.2 | Structure | Experimental code |
+| 0.3 | Identity | Planned |
+| 0.4 | Density | Planned |
+| 0.5 | Memory | Planned |
+| 0.6 | Horizon | Planned |
+| 0.7 | Evolution | Planned |
+| 0.8 | Dimensions | Planned |
+| 0.9 | Bridge | Planned |
+| 1.0 | Morph | Future stable specification |
+
+[Logical profile contract](spec/PROFILES.md). Build and benchmarks are not yet confirmed; only the table profile has experimental code. Universal diagrams represent the target architecture.
 
 ## Contributing
 
