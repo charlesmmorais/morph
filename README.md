@@ -150,3 +150,9 @@ Delta, Bit Packing and Dictionary primitives; container integration and EXP-003 
 ![Benchmark Lab](assets/benchmark-lab.svg)
 
 [Bit Packing simulator (open HTML locally)](examples/bit-packing.html) · [Documentation audit](docs/DOCUMENTATION-AUDIT.md)
+
+## EXP-003
+
+![Codec Lab](assets/codec-lab.svg)
+
+[Methodology, formulae and predictions](docs/EXP-003.md)
