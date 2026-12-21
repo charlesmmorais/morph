@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.5.4 — Memory Compaction · Experimental
+
+- [Memory Compaction v0.5.4](spec/COMPACTION.pt-BR.md) cria um arquivo MORPH010 separado, somente para leitura. Escolha entre preservar o histórico completo ou manter os últimos N snapshots por ramo. Apenas o modo integral permite restaurar a origem.
+- Deduplicação exata de tabelas, publicação verificada e tamanhos medidos no EXP-004. [CI](https://github.com/charlesmmorais/morph/actions/runs/50791075296)
+
 ## 0.5.3 — Memory Merge · Experimental
 
 - [Memory Merge v0.5.3](spec/MERGE.pt-BR.md) reconcilia uma tabela com chave entre dois ramos. Alterações independentes são combinadas automaticamente. Conflitos de registro ou campo exigem decisões explícitas. Use a v0.5.3 ou posterior para ler arquivos mesclados.

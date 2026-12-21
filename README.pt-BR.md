@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.5.3 · Memory Merge** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50786992894)
+> **v0.5.4 · Memory Compaction** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50791075296)
 
 ## Por que MORPH?
 
@@ -35,6 +35,18 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Arquivamento de um histórico
+
+[Memory Compaction v0.5.4](spec/COMPACTION.pt-BR.md) cria um arquivo MORPH010 separado, somente para leitura. Escolha entre preservar o histórico completo ou manter os últimos N snapshots por ramo. Apenas o modo integral permite restaurar a origem.
+
+![EXP-004](assets/compaction.pt-BR.svg)
+
+O [EXP-004](results/EXP-004/sizes.csv) mediu economia de 87,31% para oito gravações idênticas e acréscimo de 438 bytes para oito tabelas distintas.
+
+```sh
+cargo run --release --example compaction_lab -- exp004-run
+```
 
 ## Reconciliação de dois cenários
 

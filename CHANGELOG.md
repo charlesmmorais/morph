@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.4 — Memory Compaction · Experimental
+
+- [Memory Compaction v0.5.4](spec/COMPACTION.md) writes a separate read-only MORPH010 archive. Choose exact history restoration or the last N snapshots per branch. Only full archives can restore the source.
+- Exact table deduplication, verified publication and EXP-004 file sizes. [CI](https://github.com/charlesmmorais/morph/actions/runs/50791075296)
+
 ## 0.5.3 — Memory Merge · Experimental
 
 - [Memory Merge v0.5.3](spec/MERGE.md) reconciles one keyed table across two branches. Independent changes combine automatically. Conflicting rows or fields require explicit choices. Use v0.5.3 or later to read merged files.

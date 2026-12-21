@@ -52,6 +52,10 @@ De Genesis a Density, há armazenamento experimental de tabelas, compressão, pr
 
 [Memory Merge v0.5.3](../spec/MERGE.pt-BR.md) reconcilia uma tabela com chave entre dois ramos. Alterações independentes são combinadas automaticamente. Conflitos de registro ou campo exigem decisões explícitas. Use a v0.5.3 ou posterior para ler arquivos mesclados. O leitor reaplica as decisões sobre os dois ancestrais e confere o MLID resultante. A ancestralidade da origem vale apenas para a tabela selecionada.
 
+## Memory Compaction · v0.5.4
+
+[Memory Compaction v0.5.4](../spec/COMPACTION.pt-BR.md) cria um arquivo MORPH010 separado, somente para leitura. Escolha entre preservar o histórico completo ou manter os últimos N snapshots por ramo. Apenas o modo integral permite restaurar a origem. Uma coincidência de MPID é confirmada byte a byte. Layouts diferentes continuam separados mesmo quando seus MLIDs coincidem.
+
 ## MORPH Graph · Memory v0.5
 
 [MORPH Graph](../spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.

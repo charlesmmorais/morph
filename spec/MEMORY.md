@@ -60,10 +60,14 @@ Limits are 64 MiB per file including framing, 256 generations, 1–1024 edits pe
 
 Compare History::valid_len() with input length. A valid header alone can yield zero snapshots. Check the recovered head against a trusted external checkpoint. A shorter valid history may indicate rollback, corruption or interruption. Keep the original, investigate the suffix and only copy an accepted prefix to a new file. The hash chain alone cannot authenticate authorship or detect removal of a complete suffix.
 
-Tests exercise every truncation boundary of a two-frame fixture, one bit flip at each byte of its final frame, malformed edits with recomputed outer digests, locking, stale writes, deletion, segment reuse and historical reads. These simulate byte-level failures. Power loss, filesystem faults, concurrent readers, compaction, commit timestamps and cross-profile references require further work.
+Tests exercise every truncation boundary of a two-frame fixture, one bit flip at each byte of its final frame, malformed edits with recomputed outer digests, locking, stale writes, deletion, segment reuse and historical reads. These simulate byte-level failures. Power loss, filesystem faults, concurrent readers, commit timestamps and cross-profile references require further work.
 
 [Memory Temporal v0.5.1](TEMPORAL.md) selects the facts valid at a given time as recorded in an exact generation. The Rust API compares complete rows by I64 key. MORPH008 bytes are unchanged.
 
 ## MORPH009
 
 [Memory Branches v0.5.2](BRANCHES.md) adds named branches in MORPH009. A fork shares an existing snapshot’s table segments. MORPH008 histories remain linear. Use branch_as_of to resolve a branch at a global generation before selecting records.
+
+## MORPH010
+
+[Memory Compaction v0.5.4](COMPACTION.md) writes a separate read-only MORPH010 archive. Choose exact history restoration or the last N snapshots per branch. Only full archives can restore the source.

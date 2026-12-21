@@ -52,6 +52,10 @@ Genesis through Density provide experimental table storage, compression, project
 
 [Memory Merge v0.5.3](../spec/MERGE.md) reconciles one keyed table across two branches. Independent changes combine automatically. Conflicting rows or fields require explicit choices. Use v0.5.3 or later to read merged files. The reader replays the decisions against both parents and verifies the resulting MLID. Source ancestry applies only to the selected table.
 
+## Memory Compaction · v0.5.4
+
+[Memory Compaction v0.5.4](../spec/COMPACTION.md) writes a separate read-only MORPH010 archive. Choose exact history restoration or the last N snapshots per branch. Only full archives can restore the source. An MPID match is confirmed byte for byte. Different layouts remain separate even when their MLIDs match.
+
 ## MORPH Graph · Memory v0.5
 
 [MORPH Graph](../spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.

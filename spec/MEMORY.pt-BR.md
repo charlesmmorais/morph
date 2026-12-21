@@ -60,10 +60,14 @@ Os limites são 64 MiB por arquivo incluindo metadados, 256 gerações, 1 a 1.02
 
 Compare History::valid_len() com o tamanho da entrada. Só o cabeçalho válido pode resultar em zero snapshots. Confira o último MSID recuperado com um registro externo confiável. Um histórico válido mais curto pode indicar reversão, corrupção ou interrupção. Preserve o original, investigue o sufixo e copie apenas um prefixo aceito para um novo arquivo. A cadeia de hashes por si só não autentica autoria nem detecta a remoção de um sufixo completo.
 
-Os testes cobrem cada ponto de truncamento de um exemplo com duas gerações, inversão de um bit em cada byte da última geração, alterações inválidas com resumo externo recalculado, bloqueio, gravações desatualizadas, exclusão, compartilhamento de segmentos e leituras históricas. São simulações de falhas em bytes. Perda de energia, falhas do sistema de arquivos, leitores simultâneos, compactação, datas de gravação e referências entre perfis ainda precisam de validação ou implementação.
+Os testes cobrem cada ponto de truncamento de um exemplo com duas gerações, inversão de um bit em cada byte da última geração, alterações inválidas com resumo externo recalculado, bloqueio, gravações desatualizadas, exclusão, compartilhamento de segmentos e leituras históricas. São simulações de falhas em bytes. Perda de energia, falhas do sistema de arquivos, leitores simultâneos, datas de gravação e referências entre perfis ainda precisam de validação ou implementação.
 
 [Memory Temporal v0.5.1](TEMPORAL.pt-BR.md) seleciona os fatos válidos em um instante conforme registrados em uma geração exata. A API Rust compara registros completos por chave I64. Os bytes do MORPH008 permanecem compatíveis.
 
 ## MORPH009
 
 [Memory Branches v0.5.2](BRANCHES.pt-BR.md) introduz ramos nomeados no MORPH009. Cada ramo começa compartilhando os segmentos de tabela de um snapshot existente. Históricos MORPH008 continuam lineares. Use branch_as_of para localizar o snapshot de um ramo em determinada geração global antes de selecionar os registros.
+
+## MORPH010
+
+[Memory Compaction v0.5.4](COMPACTION.pt-BR.md) cria um arquivo MORPH010 separado, somente para leitura. Escolha entre preservar o histórico completo ou manter os últimos N snapshots por ramo. Apenas o modo integral permite restaurar a origem.
