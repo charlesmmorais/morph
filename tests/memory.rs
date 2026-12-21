@@ -111,3 +111,22 @@ fn invalid_changes_do_not_append() -> io::Result<()> {
     assert_eq!(Store::open(&p.0)?.history().head(), Some(a));
     Ok(())
 }
+
+#[test]
+fn independent_wire_vector() -> io::Result<()> {
+    let p = path("vector");
+    let mut store = Store::create(&p.0)?;
+    let mut t = Table {
+        fields: vec![Field { id: 1, name: "count".into(), kind: Kind::I64, nullable: false }],
+        rows: vec![vec![Value::I64(10)]],
+    };
+    let groups = [vec![0]];
+    let a = store.commit(None, &[Put(42, &t, &groups), Put(7, &t, &groups)])?;
+    t.rows[0][0] = Value::I64(11);
+    store.commit(Some(a), &[Put(42, &t, &groups)])?;
+    drop(store);
+    let data = fs::read(&p.0)?;
+    let hex = data.iter().map(|x| format!("{x:02x}")).collect::<String>();
+    assert_eq!(hex, include_str!("memory.hex").trim());
+    Ok(())
+}
