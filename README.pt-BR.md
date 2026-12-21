@@ -133,3 +133,9 @@ Todos os documentos acima possuem versões em inglês e português.
 Adote mudanças pequenas e revisadas, testes reproduzíveis e atualizações explícitas da especificação. Nunca anuncie funcionalidades planejadas como implementadas. Alterações sensíveis à segurança do leitor exigem testes com entradas malformadas.
 
 A escolha da licença aguarda confirmação do mantenedor.
+
+## Density Semantic — v0.4.1 experimental
+
+![Arquitetura semântica](assets/semantic.pt-BR.svg)
+
+Segmentos por campo, Raw/RLE/Zstd, projeção seletiva e preservação de MLID. [Especificação e modelo matemático](spec/SEMANTIC.pt-BR.md). CI pendente; Delta, dicionário, bit packing e grupos híbridos planejados.
