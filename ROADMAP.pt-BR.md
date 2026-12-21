@@ -1,0 +1,16 @@
+# Roteiro de desenvolvimento
+
+[English](ROADMAP.md) | **Português (Brasil)**
+
+- M00 Genesis: formato limitado de inteiros, conversão por linhas/colunas, testes de entradas malformadas e CI.
+- M01 Structure: esquema tipado, identificadores de campos, segmentos independentes e projeção.
+- M02 Identity: serialização canônica, hashes criptográficos e vetores de referência.
+- M03 Density: codecs com limites e seleção baseada em medições.
+- M04 Memory: manifestos imutáveis, snapshots e testes de injeção de falhas.
+- M05 Horizon: leituras por intervalos e verificações de consistência.
+- M06 Evolution: registros de cargas, modelo de custo, adaptação e benchmarks comparativos.
+- M07 Dimensions: avaliar perfis aninhados e multidimensionais.
+- M08 Bridge: interoperabilidade Arrow e leitor independente.
+- v1.0: especificação estável somente após atender aos critérios de conformidade, fuzzing, recuperação e interoperabilidade.
+
+Cada marco exige testes, alterações na especificação, limitações documentadas e evidências reproduzíveis. Não há compromisso de datas ou garantias de desempenho.
