@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 — Benchmark Lab (development)
+
+- Deterministic benchmark, raw CSV, cross-platform CI and bilingual documentation. v0.3.1 CI 76 passed; new results pending.
+
 **English** | [Português (Brasil)](CHANGELOG.pt-BR.md)
 
 ## Unreleased — Identity (0.3.0 development)
