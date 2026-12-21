@@ -9,5 +9,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/golden.py golden.txt
       - run: cargo test
+        env:
+          MORPH_GOLDEN: golden.txt
       - run: cargo build --release
