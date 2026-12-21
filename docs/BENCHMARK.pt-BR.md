@@ -21,3 +21,9 @@ CI publica CSV por sistema. Registrar CPU, RAM, SO, versão Rust e commit ao exe
 ## Próximos passos
 
 Confirmar CI v0.3.2, coletar resultados, ampliar distribuições e tipos, medir memória e disco, adicionar fuzzing e CLI tipada. Density deverá medir compressão e custo de decodificação sem alterar MLID.
+
+## Arquitetura e previsão analítica
+
+![Laboratório](../assets/benchmark-lab.pt-BR.svg)
+
+Para 10.000 registros, oito campos e nove bytes por célula, a projeção do primeiro campo lê teoricamente 720 kB em Row, 180 kB em Hybrid e 90 kB em Column, excluindo metadados. Economia: 75% e 87,5%. $B=nkg$, com n registros, k campos no grupo e g bytes por célula. Menor volume não garante menor latência. CI 87 aprovada; CSV medido não recuperado.
