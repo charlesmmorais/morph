@@ -111,3 +111,20 @@ fn deleted_payload_excluded_and_layouts_distinct() -> io::Result<()> {
     assert_eq!(last.checkpoints()[0].objects().count(),0);
     Ok(())
 }
+
+#[test]
+fn independent_archive_vectors() -> io::Result<()> {
+    let hex = include_str!("memory.hex").trim();
+    let bytes: Vec<_> = (0..hex.len()).step_by(2)
+        .map(|i| u8::from_str_radix(&hex[i..i+2],16).unwrap()).collect();
+    let h = History::decode(&bytes)?;
+    let vectors: Vec<_> = include_str!("compaction.hex").lines().collect();
+    assert_eq!(vectors.len(),2);
+    for (i,mode) in [All,LastPerBranch(1)].into_iter().enumerate() {
+        let data = h.compact(mode)?;
+        assert_eq!(data.iter().map(|x| format!("{x:02x}")).collect::<String>(),vectors[i]);
+        let a = Archive::decode(&data)?;
+        assert_eq!(a.read(h.head().unwrap(),7)?,h.read(h.head().unwrap(),7)?);
+    }
+    Ok(())
+}

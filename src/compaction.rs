@@ -308,3 +308,21 @@ fn publish(path: &Path, data: &[u8], verify: impl FnOnce(&[u8]) -> io::Result<()
     let _ = fs::remove_file(tmp);
     result
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn staged_verification_failure_never_publishes() -> io::Result<()> {
+        let dir = std::env::temp_dir().join(format!("morph-verify-{}-{}", std::process::id(),
+            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
+        fs::create_dir(&dir)?;
+        let dst = dir.join("history.archive");
+        let failure = publish(&dst,b"incomplete",|bytes| Archive::decode(bytes).map(|_|()));
+        assert!(failure.is_err());
+        assert!(!dst.exists());
+        assert_eq!(fs::read_dir(&dir)?.count(),0);
+        fs::remove_dir(dir)
+    }
+}
