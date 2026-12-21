@@ -237,13 +237,16 @@ impl<S: RangeSource> Reader<S> {
             Some((i,p))
         } else { None };
         let mut report = Scan::default();
-        for g in &self.groups {
+        if range.is_empty() {
+            report.groups_skipped = self.groups.len();
+            return Ok(report);
+        }
+        let first = self.groups.partition_point(|g| g.start + g.count as u64 <= range.start);
+        let end = self.groups.partition_point(|g| g.start < range.end);
+        report.groups_skipped = first + self.groups.len() - end;
+        for g in &self.groups[first..end] {
             let from = range.start.max(g.start);
             let to = range.end.min(g.start + g.count as u64);
-            if from >= to {
-                report.groups_skipped += 1;
-                continue;
-            }
             let mut mask = vec![false;g.count];
             mask[(from-g.start) as usize..(to-g.start) as usize].fill(true);
             let mut cached = None;
