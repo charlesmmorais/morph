@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> **v0.5.2 · Memory Branches** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50780574625)
+> **v0.5.3 · Memory Merge** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50786992894)
 
 ## Why MORPH?
 
@@ -35,6 +35,18 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Geospatial | Maps and geometries | Spatial regions |
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
+
+## Reconciling two scenarios
+
+[Memory Merge v0.5.3](spec/MERGE.md) reconciles one keyed table across two branches. Independent changes combine automatically. Conflicting rows or fields require explicit choices. Use v0.5.3 or later to read merged files.
+
+![Memory Merge](assets/merge.svg)
+
+Run the [review example](examples/merge.rs) with a new file name.
+
+```sh
+cargo run --example merge -- review.morph
+```
 
 ## Independent scenarios
 
@@ -162,7 +174,7 @@ cargo run -- transpose example.morph column.morph
 | 0.2 | Structure | Experimental code |
 | 0.3 | Identity | Experimental code |
 | 0.4 | Density | Experimental code |
-| 0.5 | Memory | Experimental branches and bitemporal tables, graph draft |
+| 0.5 | Memory | Experimental merges, branches and bitemporal tables, graph draft |
 | 0.6 | Horizon | Planned |
 | 0.7 | Evolution | Planned |
 | 0.8 | Dimensions | Planned |

@@ -9,6 +9,7 @@
 - M04 [Memory v0.5.0](spec/MEMORY.pt-BR.md) armazena snapshots imutáveis de tabelas no MORPH008. Um manifesto incremental reaproveita tabelas inalteradas. Cada MSID vincula uma geração à anterior. A seguir, validar perda de energia e compactação. [MORPH Graph](spec/GRAPH.pt-BR.md) com especificação do perfil e invariantes dos snapshots.
 - [Memory Temporal v0.5.1](spec/TEMPORAL.pt-BR.md) seleciona os fatos válidos em um instante conforme registrados em uma geração exata. A API Rust compara registros completos por chave I64. Os bytes do MORPH008 permanecem compatíveis.
 - [Memory Branches v0.5.2](spec/BRANCHES.pt-BR.md) introduz ramos nomeados no MORPH009. Cada ramo começa compartilhando os segmentos de tabela de um snapshot existente. Históricos MORPH008 continuam lineares.
+- [Memory Merge v0.5.3](spec/MERGE.pt-BR.md) reconcilia uma tabela com chave entre dois ramos. Alterações independentes são combinadas automaticamente. Conflitos de registro ou campo exigem decisões explícitas. Use a v0.5.3 ou posterior para ler arquivos mesclados.
 - M05 Horizon: leituras por intervalos e verificações de consistência.
 - M06 Evolution: registros de cargas, modelo de custo, adaptação e benchmarks comparativos.
 - M07 Dimensions: avaliar perfis aninhados e multidimensionais. Prever leitor e gravador de grafos, CSR/CSC e testes independentes de conformidade.

@@ -75,4 +75,8 @@ Cada nome de seis bytes do diagrama custa 119 bytes ao criar o ramo, independent
 
 O [codificador Python independente](../tools/branch_vector.py) cria um [vetor de 903 bytes](../tests/branches.hex) com quatro registros, separado do exemplo visual. O Rust lê o vetor e reproduz seus bytes. Os testes cobrem uma base antiga, ramos aninhados, compartilhamento de intervalos, exclusão isolada, gravações desatualizadas, validação de nomes, reserva global de IDs, cada truncamento da criação de um ramo e vínculos inválidos com os resumos externos recalculados.
 
-A recuperação segue a ordem física e para no primeiro registro inválido, mesmo que os posteriores pertençam a outros ramos. Compare o prefixo verificado e o MSID global com evidências externas confiáveis. Os ramos separam alterações dentro de um arquivo. A versão não oferece controle de acesso entre ramos, isolamento contra falhas no arquivo, escritores simultâneos, mesclagem automática, exclusão de ramos ou garantia de preservação arquivística.
+A recuperação segue a ordem física e para no primeiro registro inválido, mesmo que os posteriores pertençam a outros ramos. Compare o prefixo verificado e o MSID global com evidências externas confiáveis. Os ramos separam alterações dentro de um arquivo. A versão não oferece controle de acesso entre ramos, isolamento contra falhas no arquivo, escritores simultâneos, exclusão de ramos ou garantia de preservação arquivística.
+
+## MORPH009 · Tag 2
+
+[Memory Merge v0.5.3](MERGE.pt-BR.md) reconcilia uma tabela com chave entre dois ramos. Alterações independentes são combinadas automaticamente. Conflitos de registro ou campo exigem decisões explícitas. Use a v0.5.3 ou posterior para ler arquivos mesclados.

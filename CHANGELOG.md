@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.3 — Memory Merge · Experimental
+
+- [Memory Merge v0.5.3](spec/MERGE.md) reconciles one keyed table across two branches. Independent changes combine automatically. Conflicting rows or fields require explicit choices. Use v0.5.3 or later to read merged files.
+- Per-object ancestry, stale-plan rejection, verified replay and an independent binary fixture. [CI](https://github.com/charlesmmorais/morph/actions/runs/50786992894)
+
 ## 0.5.2 — Memory Branches · Experimental
 
 - [Memory Branches v0.5.2](spec/BRANCHES.md) adds named branches in MORPH009. A fork shares an existing snapshot’s table segments. MORPH008 histories remain linear.

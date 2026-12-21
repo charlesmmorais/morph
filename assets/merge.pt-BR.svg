@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img"><title>Memory Merge   /   Um conflito, duas decisões</title><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#7fcfda"/></marker></defs><rect width="960" height="420" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" text-anchor="middle" fill="#f4f8ff">
+<text x="480" y="40" fill="#f4f8ff" font-size="25">Memory Merge   /   Um conflito, duas decisões</text>
+<text x="480" y="74" fill="#b8d2e5" font-size="18">Objeto 42   /   Chave 7   /   Valor e pontuação</text>
+<rect x="38" y="168" width="220" height="96" rx="11" fill="#285681"/><text x="148" y="201" fill="#f4f8ff" font-size="18">G1   ·   main</text>
+<text x="103" y="240" fill="#ffdf9d" font-size="24">100</text>
+<text x="193" y="240" fill="#aff9e7" font-size="24">5</text>
+<rect x="370" y="102" width="220" height="96" rx="11" fill="#285681"/><text x="480" y="135" fill="#f4f8ff" font-size="18">case-A → review</text>
+<text x="435" y="174" fill="#ffdf9d" font-size="24">120</text>
+<text x="525" y="174" fill="#aff9e7" font-size="24">5</text>
+<rect x="370" y="234" width="220" height="96" rx="11" fill="#60518c"/><text x="480" y="267" fill="#f4f8ff" font-size="18">case-B</text>
+<text x="435" y="306" fill="#ffdf9d" font-size="24">80</text>
+<text x="525" y="306" fill="#aff9e7" font-size="24">8</text>
+<rect x="702" y="168" width="220" height="96" rx="11" fill="#106b65"/><text x="812" y="201" fill="#f4f8ff" font-size="18">G7   ·   review</text>
+<text x="767" y="240" fill="#ffdf9d" font-size="24">120</text>
+<text x="857" y="240" fill="#aff9e7" font-size="24">8</text>
+<path d="M258 199 L369 150" stroke="#7fcfda" fill="none" stroke-width="2" marker-end="url(#a)"/><path d="M258 233 L369 282" stroke="#7fcfda" fill="none" stroke-width="2" marker-end="url(#a)"/><path d="M590 150 L701 199" stroke="#7fcfda" fill="none" stroke-width="2" marker-end="url(#a)"/><path d="M590 282 L701 233" stroke="#7fcfda" fill="none" stroke-width="2" marker-end="url(#a)"/><text x="480" y="365" fill="#ffdf9d" font-size="18">Valor  ·  Escolha explícita de 120 do ramo A</text>
+<text x="480" y="394" fill="#aff9e7" font-size="18">Pontuação  ·  Só B alterou o campo, então 8 é incorporado automaticamente</text>
+</g></svg>

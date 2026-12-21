@@ -54,6 +54,10 @@ Genesis, Structure, Identity e Density possuem código experimental para tabelas
 
 [Memory Branches v0.5.2](../spec/BRANCHES.pt-BR.md) introduz ramos nomeados no MORPH009. Cada ramo começa compartilhando os segmentos de tabela de um snapshot existente. Históricos MORPH008 continuam lineares. A ancestralidade lógica determina os objetos herdados. A cadeia física verifica a ordem global de gravação.
 
+## Memory Merge · v0.5.3
+
+[Memory Merge v0.5.3](../spec/MERGE.pt-BR.md) reconcilia uma tabela com chave entre dois ramos. Alterações independentes são combinadas automaticamente. Conflitos de registro ou campo exigem decisões explícitas. Use a v0.5.3 ou posterior para ler arquivos mesclados. O leitor reaplica as decisões sobre os dois ancestrais e confere o MLID resultante. A ancestralidade da origem vale apenas para a tabela selecionada.
+
 ## MORPH Graph · Memory v0.5
 
 [MORPH Graph](../spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.

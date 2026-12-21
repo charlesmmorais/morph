@@ -9,6 +9,7 @@
 - M04 [Memory v0.5.0](spec/MEMORY.md) stores immutable table snapshots in MORPH008. An incremental manifest reuses unchanged tables. Each MSID binds a generation to its parent. Next, validate power loss and compaction. [MORPH Graph](spec/GRAPH.md) profile specification and snapshot invariants.
 - [Memory Temporal v0.5.1](spec/TEMPORAL.md) selects the facts valid at a given time as recorded in an exact generation. The Rust API compares complete rows by I64 key. MORPH008 bytes are unchanged.
 - [Memory Branches v0.5.2](spec/BRANCHES.md) adds named branches in MORPH009. A fork shares an existing snapshot’s table segments. MORPH008 histories remain linear.
+- [Memory Merge v0.5.3](spec/MERGE.md) reconciles one keyed table across two branches. Independent changes combine automatically. Conflicting rows or fields require explicit choices. Use v0.5.3 or later to read merged files.
 - M05 Horizon: range reads and consistency checks.
 - M06 Evolution: workload traces, cost model, adaptation and comparative benchmarks.
 - M07 Dimensions: evaluate nested and multidimensional profiles. Target graph reader, writer, CSR/CSC and independent conformance tests.

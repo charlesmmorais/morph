@@ -48,6 +48,10 @@ Genesis through Density provide experimental table storage, compression, project
 
 [Memory Branches v0.5.2](../spec/BRANCHES.md) adds named branches in MORPH009. A fork shares an existing snapshot’s table segments. MORPH008 histories remain linear. Logical ancestry selects the inherited objects. The physical chain verifies global append order.
 
+## Memory Merge · v0.5.3
+
+[Memory Merge v0.5.3](../spec/MERGE.md) reconciles one keyed table across two branches. Independent changes combine automatically. Conflicting rows or fields require explicit choices. Use v0.5.3 or later to read merged files. The reader replays the decisions against both parents and verifies the resulting MLID. Source ancestry applies only to the selected table.
+
 ## MORPH Graph · Memory v0.5
 
 [MORPH Graph](../spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.

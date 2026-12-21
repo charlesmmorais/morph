@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.5.3 — Memory Merge · Experimental
+
+- [Memory Merge v0.5.3](spec/MERGE.pt-BR.md) reconcilia uma tabela com chave entre dois ramos. Alterações independentes são combinadas automaticamente. Conflitos de registro ou campo exigem decisões explícitas. Use a v0.5.3 ou posterior para ler arquivos mesclados.
+- Ancestralidade por objeto, rejeição de planos desatualizados, reexecução verificada e vetor binário independente. [CI](https://github.com/charlesmmorais/morph/actions/runs/50786992894)
+
 ## 0.5.2 — Memory Branches · Experimental
 
 - [Memory Branches v0.5.2](spec/BRANCHES.pt-BR.md) introduz ramos nomeados no MORPH009. Cada ramo começa compartilhando os segmentos de tabela de um snapshot existente. Históricos MORPH008 continuam lineares.

@@ -75,4 +75,8 @@ Each six-byte name in the diagram costs 119 bytes to fork, independent of table 
 
 The [independent Python encoder](../tools/branch_vector.py) creates a separate [903-byte fixture](../tests/branches.hex) with four records. Rust reads it and reproduces its bytes. Tests cover an older base, nested forks, shared ranges, isolated deletion, stale writes, name validation, global ID reservation, every truncated prefix of a fork and malformed links with recomputed outer digests.
 
-Recovery follows the physical log and stops at the first invalid record, even if later records belong to other branches. Compare the verified prefix and global tip with trusted external evidence. A branch separates changes inside one file. It provides no access control, independent failure domain, concurrent writers, automatic merge, deletion of branch names or archival guarantee.
+Recovery follows the physical log and stops at the first invalid record, even if later records belong to other branches. Compare the verified prefix and global tip with trusted external evidence. A branch separates changes inside one file. It provides no access control, independent failure domain, concurrent writers, deletion of branch names or archival guarantee.
+
+## MORPH009 · Tag 2
+
+[Memory Merge v0.5.3](MERGE.md) reconciles one keyed table across two branches. Independent changes combine automatically. Conflicting rows or fields require explicit choices. Use v0.5.3 or later to read merged files.
