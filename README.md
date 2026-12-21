@@ -1,5 +1,7 @@
 # MORPH
 
+**English** | [Português (Brasil)](README.pt-BR.md)
+
 **Morphological Data Format — Data evolves. So should its format.**
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
