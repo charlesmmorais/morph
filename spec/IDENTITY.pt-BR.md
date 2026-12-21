@@ -16,3 +16,11 @@ Folha = SHA-256("MORPH:LEAF:v1\0" || chunk). Nó = SHA-256("MORPH:NODE:v1\0" || 
 ## Segurança e validação
 
 Verificar MLID e MPID contra valores esperados confiáveis; a fonte deve permanecer imutável durante a leitura. Hash não autentica autoria. MSID, provas Merkle, hashes embutidos e snapshots são futuros. Testes de invariância, alteração de conteúdo e ordem Merkle foram adicionados; execução ainda não confirmada. O perfil tabular mantém os limites Structure.
+
+## Explicação visual
+
+![Identidade](../assets/identity.pt-BR.svg)
+
+![Merkle](../assets/merkle.pt-BR.svg)
+
+[Visão consolidada](../docs/VISION.pt-BR.md).
