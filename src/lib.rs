@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 pub mod structure;
+pub mod graph;
 pub mod evolution;
 pub mod horizon;
 pub mod identity;
