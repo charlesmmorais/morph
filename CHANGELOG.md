@@ -2,6 +2,12 @@
 
 **English** | [Português (Brasil)](CHANGELOG.pt-BR.md)
 
+## Unreleased — Identity (0.3.0 development)
+
+- SHA-256 MLID and MPID, LogicalProfile interface, experimental Merkle root and verification against trusted hashes.
+- Bilingual specification and invariance tests; execution unconfirmed.
+- MSID, Merkle proofs and additional profiles pending.
+
 ## Unreleased — Structure (0.2.0 development)
 
 - Typed schemas, nullable values, grouped layouts and seek-based projection in the library.
