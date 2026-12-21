@@ -1,0 +1,13 @@
+# Histórico de alterações
+
+[English](CHANGELOG.md) | **Português (Brasil)**
+
+## Não lançado — Genesis (0.1.0 em desenvolvimento)
+
+- Perfil binário experimental inicial para conjuntos retangulares de inteiros de 64 bits com sinal.
+- Codificação por linhas e colunas e conversão determinística.
+- CLI experimental e testes de entradas malformadas.
+- Configuração de CI multiplataforma; resultados de execução não são afirmados aqui.
+- Documentação em inglês e português brasileiro.
+
+Não há alegação de release estável ou resultado de benchmark.
