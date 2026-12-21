@@ -61,3 +61,5 @@ mod tests {
 }
 
 pub mod codecs;
+
+pub mod hybrid;
