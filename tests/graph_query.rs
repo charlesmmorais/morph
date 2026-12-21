@@ -129,3 +129,20 @@ fn large_ids_and_typed_values() -> io::Result<()> {
     assert_eq!(r.query("MATCH (a) WHERE ID(a)=18446744073709551614 RETURN ID(a)")?.matched,0);
     Ok(())
 }
+
+#[test]
+fn selective_endpoints_and_budgets() -> io::Result<()> {
+    let r=fixture(Layout::Csc);
+    let out=r.query("MATCH (a)-[r]->(b) WHERE ID(b)=4 RETURN ID(a)")?;
+    assert_eq!(out.inspected,1);
+    assert_eq!(out.plan,"backward: CSC (ID lookup)");
+    assert_eq!(json!(out.rows),json!([[3]]));
+    assert_eq!(r.query("MATCH (a)-[]->(b) WHERE ID(a)=90 RETURN ID(b)")?.inspected,0);
+    let attrs=|| Attributes{label:"x".into(),properties:vec![]};
+    let g=Graph::new(vec![Vertex{id:1,attrs:attrs()}],
+        (1..=10).map(|id| Edge{id,src:1,dst:1,attrs:attrs()}).collect())?;
+    let r=Reader::build(g,Layout::Csr);
+    let err=r.query("MATCH (a)-[*6]->(b) RETURN COUNT(*) LIMIT 1").unwrap_err();
+    assert!(err.to_string().contains("match budget"));
+    Ok(())
+}

@@ -91,16 +91,25 @@ impl Binding<'_> {
     }
 }
 
+// Avoid rounding large integer IDs when comparing with decimal literals.
+fn number_order(x:&serde_json::Number,y:&serde_json::Number) -> Option<Ordering> {
+    match (x.as_i128(),y.as_i128()) {
+        (Some(u),Some(v))=>Some(u.cmp(&v)),
+        (None,None)=>x.as_f64()?.partial_cmp(&y.as_f64()?),
+        (Some(u),None)=>{
+            let v=y.as_f64()?;
+            let order=u.cmp(&(v as i128));
+            if order.is_eq() {0.0f64.partial_cmp(&v.fract())} else {Some(order)}
+        }
+        (None,Some(_))=>number_order(y,x).map(Ordering::reverse),
+    }
+}
+
 fn compare(a:&Value,op:&str,b:&Value) -> bool {
     if op=="null" {return a.is_null();}
     if op=="notnull" {return !a.is_null();}
     let order=match (a,b) {
-        (Value::Number(x),Value::Number(y))=>{
-            match (x.as_i128(),y.as_i128()) {
-                (Some(u),Some(v))=>Some(u.cmp(&v)),
-                _=>a.as_f64().partial_cmp(&b.as_f64()),
-            }
-        }
+        (Value::Number(x),Value::Number(y))=>number_order(x,y),
         (Value::String(x),Value::String(y))=>Some(x.cmp(y)),
         (Value::Bool(x),Value::Bool(y))=>Some(x.cmp(y)),
         _=>None,
@@ -274,14 +283,28 @@ impl Reader {
         let n=q.incoming.len();
         let stored_in=self.layout==Layout::Csc;
         let aligned=q.incoming.iter().filter(|&&d| d==stored_in).count();
-        let reverse=self.layout!=Layout::EdgeList && 2*aligned<n;
+        let anchor=|slot| q.tests.iter().find_map(|test| match test {
+            Test(Expr::Id(i),op,v) if *i==slot && op=="=" => v.as_u64(),
+            _=>None,
+        });
+        let (left,right)=(anchor(0),anchor(2*n));
+        let reverse=match (left,right) {
+            (None,Some(_))=>true,
+            (Some(_),None)=>false,
+            _=>self.layout!=Layout::EdgeList && 2*aligned<n,
+        };
+        let seed=if reverse {right} else {left};
         let mut plan=Plan {reader:self,q:&q,scores:Scores::new(&self.graph,&q)?,
             reverse,temp:[None,None]};
-        let description=plan.prepare()?;
+        let mut description=plan.prepare()?;
+        let starts=if let Some(id)=seed {
+            description.push_str(" (ID lookup)");
+            self.graph.position(id).map(|i| i..i+1).unwrap_or(0..0)
+        } else {0..self.graph.vertices.len()};
         let mut result=Results::default();
         let mut path=Vec::with_capacity(17);
         for depth in q.depth.clone().unwrap_or(n..=n) {
-            for i in 0..self.graph.vertices.len() {
+            for i in starts.clone() {
                 path.clear();
                 path.push(i);
                 plan.walk(depth,&mut path,&mut result)?;
