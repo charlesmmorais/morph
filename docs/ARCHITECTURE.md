@@ -1,5 +1,7 @@
 # Vision and architecture
 
+**English** | [Português (Brasil)](ARCHITECTURE.pt-BR.md)
+
 MORPH separates logical values, physical representation and historical state. It is a file format with a reference library, not a DBMS. A writer may transform physical representations; readers never silently mutate files.
 
 ## Invariants
