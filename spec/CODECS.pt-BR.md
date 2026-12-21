@@ -15,3 +15,24 @@ Comparar raw, RLE, Zstd, delta combinado, bit packing e dicionário em sequênci
 ## Estado
 
 CI 109 da v0.4.1 aprovada: https://github.com/charlesmmorais/morph/actions/runs/50722372016 . Primitivas Rust e testes publicados; ainda não integrados ao MORPH004. Grupos híbridos, seleção automática tipada e benchmark EXP-003 pendentes. Não há novo perfil binário nesta etapa. Limites de alocação do encoder de dicionário e delta precisam de reforço antes de aceitar entrada hostil.
+
+## Exemplos didáticos completos
+
+![Delta e Dictionary](../assets/codec-examples.pt-BR.svg)
+
+Delta representa 1000, 1002, 1004, 1006, 1008 como 1000, 2, 2, 2, 2. A soma modular reconstrói exatamente os valores, inclusive extremos de 64 bits. Delta sozinho não comprime necessariamente.
+
+Bit Packing utiliza somente a largura necessária. $S(n,w)=\lceil nw/8\rceil$. Para 100000 valores de quatro bits: 50000 bytes contra 800000 bytes em i64, economia de 93,75%, excluindo metadados. [Simulador interativo](../examples/bit-packing.html) (abrir localmente no navegador).
+
+Dictionary substitui Brasil, Japão, Brasil, França, Brasil, Japão pelos índices 0,1,0,2,0,1. Dicionário: 0 Brasil; 1 Japão; 2 França.
+
+| Distribuição | Codec candidato |
+|---|---|
+| Séries monotônicas | Delta |
+| Inteiros de baixa amplitude | Bit Packing |
+| Textos repetitivos | Dictionary |
+| Repetições | RLE |
+| Dados heterogêneos | Zstandard |
+| Pouco compressíveis | Raw |
+
+Próxima etapa: integração dos codecs, grupos híbridos e EXP-003. Primitivas ainda não integradas ao contêiner.
