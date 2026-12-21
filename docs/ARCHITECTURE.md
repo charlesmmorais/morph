@@ -107,3 +107,9 @@ The graph stores a stable object ID. The snapshot determines which revision of t
 ![Dijkstra](../assets/graph-analytics.svg)
 
 [EXP-010](EXP-010.md) compares Louvain and label propagation on 60 fictional companies. Both recovered all six groups with one external link per company. As links increased, modularity and agreement with known groups diverged.
+
+## Graph Query · v0.8.3
+
+`Reader::query` resolves aliases, selects a starting endpoint, prepares missing adjacency indexes and traverses trails. It restores pattern order before filtering, grouping and limiting rows.
+
+[Graph Query v0.8.3](../spec/GRAPH-QUERY.md) · [EXP-011](../docs/EXP-011.md)

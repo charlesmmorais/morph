@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> **v0.8.2 · Graph Analytics** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.3 · Graph Query** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Why MORPH?
 
@@ -35,6 +35,20 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Geospatial | Maps and geometries | Spatial regions |
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
+
+## Graph Query · v0.8.3
+
+Query native graph files with `MATCH`, `WHERE` and `RETURN`. Explore trails up to eight steps, group rows and request PageRank or Louvain communities from the command line.
+
+![Graph Query](assets/graph-query.svg)
+
+```sh
+cargo run --release --bin morph-query -- --demo "MATCH (a:Empresa)-[r:PARTICIPA]->(b:Empresa) WHERE r.percentual > 25 RETURN a.nome, b.nome, r.percentual"
+```
+
+Three matches · Aurora → Boreal (40%), Boreal → Cais (60%), Cais → Duna (35%).
+
+[Graph Query v0.8.3](spec/GRAPH-QUERY.md) · [EXP-011](docs/EXP-011.md) · [JSON](results/EXP-011/graph-query.json)
 
 ## Graph Analytics · v0.8.2
 
@@ -279,6 +293,7 @@ cargo run -- transpose example.morph column.morph
 | 0.8.0 | Dimensions | Experimental native graphs |
 | 0.8.1 | Graph Intelligence | Experimental graph analytics |
 | 0.8.2 | Graph Analytics | Weighted paths and communities |
+| 0.8.3 | Graph Query | Read-only graph patterns |
 | 0.9 | Bridge | Planned |
 | 1.0 | Morph | Future stable specification |
 

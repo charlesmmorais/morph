@@ -111,3 +111,9 @@ GraphRAG can connect evidence to embeddings. Knowledge graphs and social network
 ## Graph Analytics · v0.8.2
 
 [Graph Analytics v0.8.2](GRAPH-ANALYTICS.md) adds PageRank, weighted paths with Dijkstra, Brandes betweenness, strong components, circular edges, Louvain communities and structural signals. The read-only view preserves MORPH012. [EXP-010](../docs/EXP-010.md) compares Louvain and label propagation on 60 fictional companies. Both recovered all six groups with one external link per company. As links increased, modularity and agreement with known groups diverged.
+
+## Graph Query · v0.8.3
+
+Parallel edges preserve multiplicity. Query-time null handling leaves the stored property representation and graph identity intact.
+
+[Graph Query v0.8.3](../spec/GRAPH-QUERY.md) · [EXP-011](../docs/EXP-011.md)

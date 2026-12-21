@@ -1,0 +1,183 @@
+{
+  "csc": {
+    "columns": [
+      "ID(a)",
+      "ID(r)",
+      "ID(b)"
+    ],
+    "inspected": 3,
+    "matched": 2,
+    "mlid": "2ae7b105efeb10e69817cac9f438f19b39ad0d750ae612b8366eea6e0140d6b1",
+    "plan": "backward: CSC",
+    "query": "MATCH (a:person)-[r:works]->(b:project) RETURN ID(a), ID(r), ID(b)",
+    "rows": [
+      [
+        1,
+        10,
+        2
+      ],
+      [
+        1,
+        11,
+        2
+      ]
+    ],
+    "truncated": false
+  },
+  "csr": {
+    "columns": [
+      "ID(a)",
+      "ID(r)",
+      "ID(b)"
+    ],
+    "inspected": 2,
+    "matched": 2,
+    "mlid": "2ae7b105efeb10e69817cac9f438f19b39ad0d750ae612b8366eea6e0140d6b1",
+    "plan": "forward: CSR",
+    "query": "MATCH (a:person)-[r:works]->(b:project) RETURN ID(a), ID(r), ID(b)",
+    "rows": [
+      [
+        1,
+        10,
+        2
+      ],
+      [
+        1,
+        11,
+        2
+      ]
+    ],
+    "truncated": false
+  },
+  "groups": {
+    "columns": [
+      "a.nome",
+      "COUNT(*)",
+      "SUM(r.percentual)"
+    ],
+    "inspected": 5,
+    "matched": 5,
+    "mlid": "65859aa08126898b31958aa92ecc832201860835ec7bdf1f6ef37428897f5ed8",
+    "plan": "forward: CSR",
+    "query": "MATCH (a)-[r]->(b) RETURN a.nome, COUNT(*), SUM(r.percentual)",
+    "rows": [
+      [
+        "Aurora",
+        2,
+        65
+      ],
+      [
+        "Boreal",
+        1,
+        60
+      ],
+      [
+        "Cais",
+        1,
+        35
+      ],
+      [
+        "Duna",
+        1,
+        10
+      ]
+    ],
+    "truncated": false
+  },
+  "list": {
+    "columns": [
+      "ID(a)",
+      "ID(r)",
+      "ID(b)"
+    ],
+    "inspected": 2,
+    "matched": 2,
+    "mlid": "2ae7b105efeb10e69817cac9f438f19b39ad0d750ae612b8366eea6e0140d6b1",
+    "plan": "forward: temporary CSR",
+    "query": "MATCH (a:person)-[r:works]->(b:project) RETURN ID(a), ID(r), ID(b)",
+    "rows": [
+      [
+        1,
+        10,
+        2
+      ],
+      [
+        1,
+        11,
+        2
+      ]
+    ],
+    "truncated": false
+  },
+  "ownership": {
+    "columns": [
+      "a.nome",
+      "b.nome",
+      "r.percentual"
+    ],
+    "inspected": 5,
+    "matched": 3,
+    "mlid": "65859aa08126898b31958aa92ecc832201860835ec7bdf1f6ef37428897f5ed8",
+    "plan": "forward: CSR",
+    "query": "MATCH (a:Empresa)-[r:PARTICIPA]->(b:Empresa) WHERE r.percentual > 25 RETURN a.nome, b.nome, r.percentual",
+    "rows": [
+      [
+        "Aurora",
+        "Boreal",
+        40
+      ],
+      [
+        "Boreal",
+        "Cais",
+        60
+      ],
+      [
+        "Cais",
+        "Duna",
+        35
+      ]
+    ],
+    "truncated": false
+  },
+  "trails": {
+    "columns": [
+      "PATH()",
+      "EDGES()",
+      "LENGTH()"
+    ],
+    "inspected": 12,
+    "matched": 2,
+    "mlid": "65859aa08126898b31958aa92ecc832201860835ec7bdf1f6ef37428897f5ed8",
+    "plan": "forward: CSR (ID lookup)",
+    "query": "MATCH (a)-[:PARTICIPA*1..3]->(b) WHERE ID(a) = 1 AND ID(b) = 4 RETURN PATH(), EDGES(), LENGTH()",
+    "rows": [
+      [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          10,
+          12,
+          13
+        ],
+        3
+      ],
+      [
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          11,
+          13
+        ],
+        2
+      ]
+    ],
+    "truncated": false
+  }
+}

@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.8.2 · Graph Analytics** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.3 · Graph Query** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Por que MORPH?
 
@@ -35,6 +35,20 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Graph Query · v0.8.3
+
+Consulte arquivos de grafos nativos com `MATCH`, `WHERE` e `RETURN`. Explore trilhas de até oito saltos, agrupe linhas e obtenha PageRank ou comunidades de Louvain pela linha de comando.
+
+![Graph Query](assets/graph-query.pt-BR.svg)
+
+```sh
+cargo run --release --bin morph-query -- --demo "MATCH (a:Empresa)-[r:PARTICIPA]->(b:Empresa) WHERE r.percentual > 25 RETURN a.nome, b.nome, r.percentual"
+```
+
+Três resultados · Aurora → Boreal (40%), Boreal → Cais (60%), Cais → Duna (35%).
+
+[Graph Query v0.8.3](spec/GRAPH-QUERY.pt-BR.md) · [EXP-011](docs/EXP-011.pt-BR.md) · [JSON](results/EXP-011/graph-query.json)
 
 ## Graph Analytics · v0.8.2
 
@@ -282,6 +296,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.8.0 | Dimensions | Grafos nativos experimentais |
 | 0.8.1 | Graph Intelligence | Análise experimental de grafos |
 | 0.8.2 | Graph Analytics | Caminhos ponderados e comunidades |
+| 0.8.3 | Graph Query | Consulta de padrões em grafos |
 | 0.9 | Bridge | Planejado |
 | 1.0 | Morph | Especificação estável futura |
 

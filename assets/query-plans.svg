@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img"><title>EXP-011  /  One answer, three plans</title><rect width="960" height="380" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">EXP-011  /  One answer, three plans</text>
+<text x="36" y="88" fill="#7dbaff" font-size="19" text-anchor="start">MATCH (a:person)-[r:works]-&gt;(b:project) RETURN ID(a), ID(r), ID(b)</text>
+<text x="36" y="140" fill="#b0c1d8" font-size="17" text-anchor="start">File</text>
+<text x="210" y="140" fill="#b0c1d8" font-size="17" text-anchor="start">Execution</text>
+<text x="503" y="140" fill="#b0c1d8" font-size="17" text-anchor="start">Edges inspected</text>
+<text x="768" y="140" fill="#b0c1d8" font-size="17" text-anchor="start">Returned IDs</text>
+<text x="36" y="188" fill="#f4f8ff" font-size="19" text-anchor="start">EdgeList</text>
+<text x="210" y="188" fill="#f4f8ff" font-size="18" text-anchor="start">Build forward index</text>
+<rect x="503" y="166" width="110" height="27" rx="9" fill="#60e4ca"/><text x="630" y="187" fill="#f4f8ff" font-size="18" text-anchor="start">2</text>
+<text x="793" y="188" fill="#f3bc6f" font-size="18" text-anchor="start">10, 11</text>
+<text x="36" y="239" fill="#f4f8ff" font-size="19" text-anchor="start">CSR</text>
+<text x="210" y="239" fill="#f4f8ff" font-size="18" text-anchor="start">From the source</text>
+<rect x="503" y="217" width="110" height="27" rx="9" fill="#60e4ca"/><text x="630" y="238" fill="#f4f8ff" font-size="18" text-anchor="start">2</text>
+<text x="793" y="239" fill="#f3bc6f" font-size="18" text-anchor="start">10, 11</text>
+<text x="36" y="290" fill="#f4f8ff" font-size="19" text-anchor="start">CSC</text>
+<text x="210" y="290" fill="#f4f8ff" font-size="18" text-anchor="start">From the target</text>
+<rect x="503" y="268" width="165" height="27" rx="9" fill="#7dbaff"/><text x="685" y="289" fill="#f4f8ff" font-size="18" text-anchor="start">3</text>
+<text x="793" y="290" fill="#f3bc6f" font-size="18" text-anchor="start">10, 11</text>
+<text x="36" y="346" fill="#b0c1d8" font-size="17" text-anchor="start">CSC also visits the loop at vertex 2. Its label fails the filter. Index build work is excluded.</text>
+</g></svg>

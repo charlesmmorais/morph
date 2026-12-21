@@ -84,8 +84,14 @@ $$
 
 Referências em arquivos avulsos são IDs positivos sem resolução implícita. GraphStore verifica o conjunto completo de IDs proposto, inclusive grafos inalterados, antes de gravar. Ciclos são válidos porque as referências guardam IDs. Ao segui-las, registre os objetos visitados. Uma versão inicial desatualizada, o reaproveitamento de ID excluído ou uma referência sem destino causam erro. Leia por MSID exato com `read_at`. A reabertura estrita verifica cada snapshot. Após interrupção use `History::recover` em uma cópia, confira o prefixo e a versão esperados e valide os grafos recuperados antes de adotá-los.
 
-O leitor v0.8.0 oferece iteradores de um salto. Manifestos mistos, ramos para grafos, armazenamento de tensores e linguagem de consulta permanecem fora deste perfil.
+O leitor v0.8.0 oferece iteradores de um salto. Manifestos mistos, ramos para grafos e armazenamento de tensores permanecem fora deste perfil.
 
 ## Graph Intelligence · v0.8.1
 
 [Graph Intelligence v0.8.1](GRAPH-INTELLIGENCE.pt-BR.md) inclui BFS, DFS, caminhos com o mínimo de saltos, detecção de ciclos dirigidos, componentes fracos, centralidade de grau e estimativas de comunidades por propagação de rótulos. [EXP-009](../docs/EXP-009.pt-BR.md) testou **2.000.000 de arestas e 32.768 vértices** em memória. A sessão pode manter CSR e CSC juntos. As consultas observadas orientam a seleção de um único layout para um arquivo MORPH012 compatível.
+
+## Graph Query · v0.8.3
+
+O leitor v0.8.3 acrescenta travessia declarativa sobre arquivos MORPH012 existentes. Índices temporários existem apenas durante a execução.
+
+[Graph Query v0.8.3](../spec/GRAPH-QUERY.pt-BR.md) · [EXP-011](../docs/EXP-011.pt-BR.md)

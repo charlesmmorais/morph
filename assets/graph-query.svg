@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="419" viewBox="0 0 960 419" role="img"><title>Graph Query  /  Who owns more than 25%?</title><rect width="960" height="419" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">Graph Query  /  Who owns more than 25%?</text>
+<text x="36" y="85" fill="#7dbaff" font-size="19" text-anchor="start">MATCH (a:Empresa)-[r:PARTICIPA]-&gt;(b:Empresa) WHERE r.percentual &gt; 25</text>
+<defs><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b0c1d8"/></marker></defs><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#60e4ca"/></marker></defs><path d="M181 222L369 151" stroke="#60e4ca"  fill="none" stroke-width="3" marker-end="url(#m)"/><text x="249" y="158" fill="#60e4ca" font-size="20" text-anchor="middle">40%</text>
+<path d="M181 244L369 311" stroke="#b0c1d8" stroke-dasharray="8 6" fill="none" stroke-width="3" marker-end="url(#d)"/><text x="249" y="307" fill="#b0c1d8" font-size="20" text-anchor="middle">25%</text>
+<path d="M445 168V288" stroke="#60e4ca"  fill="none" stroke-width="3" marker-end="url(#m)"/><text x="488" y="236" fill="#60e4ca" font-size="20" text-anchor="middle">60%</text>
+<path d="M518 309L769 242" stroke="#60e4ca"  fill="none" stroke-width="3" marker-end="url(#m)"/><text x="662" y="312" fill="#60e4ca" font-size="20" text-anchor="middle">35%</text>
+<path d="M769 220L518 151" stroke="#b0c1d8" stroke-dasharray="8 6" fill="none" stroke-width="3" marker-end="url(#d)"/><text x="662" y="158" fill="#b0c1d8" font-size="20" text-anchor="middle">10%</text>
+<rect x="40" y="207" width="140" height="52" rx="9" fill="#244a72"/><text x="110" y="240" fill="white" font-size="20" text-anchor="middle">Aurora</text>
+<rect x="375" y="115" width="140" height="52" rx="9" fill="#244a72"/><text x="445" y="148" fill="white" font-size="20" text-anchor="middle">Boreal</text>
+<rect x="375" y="294" width="140" height="52" rx="9" fill="#244a72"/><text x="445" y="327" fill="white" font-size="20" text-anchor="middle">Cais</text>
+<rect x="770" y="207" width="140" height="52" rx="9" fill="#244a72"/><text x="840" y="240" fill="white" font-size="20" text-anchor="middle">Duna</text>
+<text x="36" y="388" fill="#60e4ca" font-size="18" text-anchor="start">Solid arrows are the three matches. The strict comparison excludes exactly 25%.</text>
+</g></svg>

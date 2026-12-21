@@ -107,3 +107,9 @@ O grafo armazena um ID de objeto estável. O snapshot determina qual revisão de
 ![Dijkstra](../assets/graph-analytics.pt-BR.svg)
 
 [EXP-010](EXP-010.pt-BR.md) compara Louvain e propagação de rótulos em 60 empresas fictícias. Ambos recuperaram os seis grupos com uma ligação externa por empresa. Com mais ligações, modularidade e concordância com os grupos conhecidos divergiram.
+
+## Graph Query · v0.8.3
+
+`Reader::query` resolve nomes, escolhe um extremo inicial, prepara índices de adjacência ausentes e percorre trilhas. Restaura a ordem do padrão antes de filtrar, agrupar e limitar linhas.
+
+[Graph Query v0.8.3](../spec/GRAPH-QUERY.pt-BR.md) · [EXP-011](../docs/EXP-011.pt-BR.md)

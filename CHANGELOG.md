@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.3 — Graph Query · Experimental
+
+- [Graph Query v0.8.3](spec/GRAPH-QUERY.md) · [EXP-011](docs/EXP-011.md) · Query native graph files with `MATCH`, `WHERE` and `RETURN`. Explore trails up to eight steps, group rows and request PageRank or Louvain communities from the command line.
+- Added `Reader::query`, `morph-query`, deterministic output and cross-platform CLI checks. MORPH012 stays unchanged.
+
 ## 0.8.2 — Graph Analytics · Experimental
 
 - [Graph Analytics v0.8.2](spec/GRAPH-ANALYTICS.md) adds PageRank, weighted paths with Dijkstra, Brandes betweenness, strong components, circular edges, Louvain communities and structural signals. The read-only view preserves MORPH012.

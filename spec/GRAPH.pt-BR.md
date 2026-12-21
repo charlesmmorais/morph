@@ -111,3 +111,9 @@ GraphRAG pode conectar evidências a embeddings. Grafos de conhecimento e redes 
 ## Graph Analytics · v0.8.2
 
 [Graph Analytics v0.8.2](GRAPH-ANALYTICS.pt-BR.md) inclui PageRank, caminhos ponderados com Dijkstra, intermediação de Brandes, componentes fortes, arestas em ciclos, comunidades por Louvain e sinais estruturais. A visão de leitura preserva o MORPH012. [EXP-010](../docs/EXP-010.pt-BR.md) compara Louvain e propagação de rótulos em 60 empresas fictícias. Ambos recuperaram os seis grupos com uma ligação externa por empresa. Com mais ligações, modularidade e concordância com os grupos conhecidos divergiram.
+
+## Graph Query · v0.8.3
+
+Arestas paralelas preservam a multiplicidade. O tratamento de nulos na consulta preserva a representação das propriedades e a identidade do grafo.
+
+[Graph Query v0.8.3](../spec/GRAPH-QUERY.pt-BR.md) · [EXP-011](../docs/EXP-011.pt-BR.md)

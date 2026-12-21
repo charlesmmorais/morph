@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.8.3 — Graph Query · Experimental
+
+- [Graph Query v0.8.3](spec/GRAPH-QUERY.pt-BR.md) · [EXP-011](docs/EXP-011.pt-BR.md) · Consulte arquivos de grafos nativos com `MATCH`, `WHERE` e `RETURN`. Explore trilhas de até oito saltos, agrupe linhas e obtenha PageRank ou comunidades de Louvain pela linha de comando.
+- Inclui `Reader::query`, `morph-query`, saída determinística e testes multiplataforma da CLI. MORPH012 permanece inalterado.
+
 ## 0.8.2 — Graph Analytics · Experimental
 
 - [Graph Analytics v0.8.2](spec/GRAPH-ANALYTICS.pt-BR.md) inclui PageRank, caminhos ponderados com Dijkstra, intermediação de Brandes, componentes fortes, arestas em ciclos, comunidades por Louvain e sinais estruturais. A visão de leitura preserva o MORPH012.
