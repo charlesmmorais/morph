@@ -1,5 +1,7 @@
 # Roadmap
 
+**English** | [Português (Brasil)](ROADMAP.pt-BR.md)
+
 - M00 Genesis: bounded integer format, row/column conversion, malformed input tests, CI.
 - M01 Structure: typed schema, field IDs, independent segments and projection.
 - M02 Identity: canonical serialization, cryptographic hashes, golden vectors.
