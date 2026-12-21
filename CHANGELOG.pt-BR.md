@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.8.0 — Dimensions · Experimental
+
+- [Dimensions v0.8.0](spec/DIMENSIONS.pt-BR.md) armazena multigrafos dirigidos com propriedades no MORPH012. Lista de arestas, CSR e CSC compartilham a mesma identidade lógica. CSR indexa saídas e CSC indexa entradas.
+- GraphStore valida referências em snapshots lineares exclusivos de grafos. Manifestos com perfis mistos continuam em estudo.
+- [EXP-008](docs/EXP-008.pt-BR.md) compara três layouts com 512 vértices e 4.096 arestas. Cada índice acrescentou 18.436 bytes. Consulte as medidas de construção, abertura, percurso e armazenamento. [CI](https://github.com/charlesmmorais/morph/actions/runs/50812616141)
+
 ## 0.7.0 — Evolution · Experimental
 
 - [Evolution v0.7.0](spec/EVOLUTION.pt-BR.md) usa as projeções observadas para escolher entre o layout atual, linhas, colunas e grupos de campos lidos juntos. Só devolve uma cópia MORPH002 verificada quando a economia estimada cobre a reescrita e uma margem de segurança, respeitado o intervalo entre mudanças. A origem permanece intacta.

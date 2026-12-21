@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="493" viewBox="0 0 960 493" role="img"><title>Dimensions  /  Um grafo, duas direções</title><rect width="960" height="493" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">Dimensions  /  Um grafo, duas direções</text>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#60e4ca"/></marker></defs><path d="M170 139 Q295 70 420 139" fill="none" stroke="#60e4ca" stroke-width="3" marker-end="url(#tip)"/><path d="M170 167 Q295 236 420 167" fill="none" stroke="#60e4ca" stroke-width="3" marker-end="url(#tip)"/><path d="M498 143 C610 23 639 252 498 168" fill="none" stroke="#60e4ca" stroke-width="3" marker-end="url(#tip)"/><text x="295" y="92" fill="#60e4ca" font-size="20" text-anchor="middle">10</text>
+<text x="295" y="226" fill="#60e4ca" font-size="20" text-anchor="middle">11</text>
+<text x="617" y="147" fill="#60e4ca" font-size="20" text-anchor="middle">12</text>
+<circle cx="130" cy="153" r="40" fill="#244a72" stroke="#7dbaff" stroke-width="2"/><text x="130" y="162" fill="white" font-size="26" text-anchor="middle">1</text>
+<text x="130" y="228" fill="#b0c1d8" font-size="18" text-anchor="middle">Ana</text>
+<circle cx="460" cy="153" r="40" fill="#244a72" stroke="#7dbaff" stroke-width="2"/><text x="460" y="162" fill="white" font-size="26" text-anchor="middle">2</text>
+<text x="460" y="228" fill="#b0c1d8" font-size="18" text-anchor="middle">MORPH</text>
+<circle cx="802" cy="153" r="40" fill="#244a72" stroke="#7dbaff" stroke-width="2"/><text x="802" y="162" fill="white" font-size="26" text-anchor="middle">3</text>
+<text x="802" y="228" fill="#b0c1d8" font-size="18" text-anchor="middle">Isolado</text>
+<rect x="36" y="260" width="436" height="157" rx="6" fill="#1d3048"/><text x="58" y="298" fill="#60e4ca" font-size="21" text-anchor="start">CSR   /   Saída</text>
+<text x="58" y="345" fill="#b0c1d8" font-size="16" text-anchor="start">Deslocamentos</text>
+<text x="237" y="345" fill="#7dbaff" font-size="18" text-anchor="start">0    2    3    3</text>
+<text x="58" y="388" fill="#b0c1d8" font-size="16" text-anchor="start">Arestas por vértice</text>
+<text x="237" y="388" fill="#f4f8ff" font-size="17" text-anchor="start">10, 11   |   12   |   ∅</text>
+<rect x="488" y="260" width="436" height="157" rx="6" fill="#1d3048"/><text x="510" y="298" fill="#60e4ca" font-size="21" text-anchor="start">CSC   /   Entrada</text>
+<text x="510" y="345" fill="#b0c1d8" font-size="16" text-anchor="start">Deslocamentos</text>
+<text x="689" y="345" fill="#7dbaff" font-size="18" text-anchor="start">0    0    3    3</text>
+<text x="510" y="388" fill="#b0c1d8" font-size="16" text-anchor="start">Arestas por vértice</text>
+<text x="689" y="388" fill="#f4f8ff" font-size="17" text-anchor="start">∅   |   10, 11, 12   |   ∅</text>
+<text x="36" y="464" fill="#f3bc6f" font-size="18" text-anchor="start">As arestas 10 e 11 permanecem distintas. O laço 12 aparece uma vez em cada direção.</text>
+</g></svg>

@@ -68,9 +68,15 @@ Genesis, Structure, Identity e Density possuem código experimental para tabelas
 
 ![Horizon](../assets/horizon.pt-BR.svg)
 
-## MORPH Graph · Memory v0.5
+## Dimensions · v0.8.0
 
-[MORPH Graph](../spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.
+[Dimensions v0.8.0](../spec/DIMENSIONS.pt-BR.md) armazena multigrafos dirigidos com propriedades no MORPH012. Lista de arestas, CSR e CSC compartilham a mesma identidade lógica. CSR indexa saídas e CSC indexa entradas. GraphStore valida referências em snapshots lineares exclusivos de grafos. Manifestos com perfis mistos continuam em estudo.
+
+![Dimensions](../assets/dimensions.pt-BR.svg)
+
+[EXP-008](EXP-008.pt-BR.md) compara três layouts com 512 vértices e 4.096 arestas. Cada índice acrescentou 18.436 bytes. Consulte as medidas de construção, abertura, percurso e armazenamento.
+
+Proposta de perfis mistos
 
 ![empresa.morph](../assets/graph-profiles.pt-BR.svg)
 

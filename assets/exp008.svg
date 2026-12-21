@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="429" viewBox="0 0 960 429" role="img"><title>EXP-008  /  Traversal time by direction</title><rect width="960" height="429" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">EXP-008  /  Traversal time by direction</text>
+<text x="36" y="88" fill="#b0c1d8" font-size="17" text-anchor="start">Ubuntu   •   512 vertices   •   4,096 edges   •   microseconds per sweep</text>
+<text x="36" y="158" fill="#f4f8ff" font-size="19" text-anchor="start">Edge list</text>
+<text x="155" y="145" fill="#b0c1d8" font-size="16" text-anchor="start">Out</text>
+<rect x="247" y="128" width="396.74070000000006" height="21" rx="6" fill="#60e4ca"/><text x="656.7407000000001" y="145" fill="#f4f8ff" font-size="16" text-anchor="start">1469.4</text>
+<text x="155" y="176" fill="#b0c1d8" font-size="16" text-anchor="start">In</text>
+<rect x="247" y="159" width="409.25412000000006" height="21" rx="6" fill="#7dbaff"/><text x="669.2541200000001" y="176" fill="#f4f8ff" font-size="16" text-anchor="start">1515.8</text>
+<text x="36" y="244" fill="#f4f8ff" font-size="19" text-anchor="start">CSR</text>
+<text x="155" y="231" fill="#b0c1d8" font-size="16" text-anchor="start">Out</text>
+<rect x="247" y="214" width="7.628310000000001" height="21" rx="6" fill="#60e4ca"/><text x="267.62831" y="231" fill="#f4f8ff" font-size="16" text-anchor="start">28.3</text>
+<text x="155" y="262" fill="#b0c1d8" font-size="16" text-anchor="start">In</text>
+<rect x="247" y="245" width="378.32184" height="21" rx="6" fill="#7dbaff"/><text x="638.3218400000001" y="262" fill="#f4f8ff" font-size="16" text-anchor="start">1401.2</text>
+<text x="36" y="330" fill="#f4f8ff" font-size="19" text-anchor="start">CSC</text>
+<text x="155" y="317" fill="#b0c1d8" font-size="16" text-anchor="start">Out</text>
+<rect x="247" y="300" width="559.27314" height="21" rx="6" fill="#60e4ca"/><text x="819.27314" y="317" fill="#f4f8ff" font-size="16" text-anchor="start">2071.4</text>
+<text x="155" y="348" fill="#b0c1d8" font-size="16" text-anchor="start">In</text>
+<rect x="247" y="331" width="11.36673" height="21" rx="6" fill="#7dbaff"/><text x="271.36673" y="348" fill="#f4f8ff" font-size="16" text-anchor="start">42.1</text>
+<text x="36" y="399" fill="#f3bc6f" font-size="17" text-anchor="start">One run after opening. Shorter bars indicate less time.</text>
+</g></svg>

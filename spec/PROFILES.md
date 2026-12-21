@@ -9,19 +9,21 @@ A MORPH profile defines a logical model independently of its physical layouts. E
 | Table | Ordered typed records | Row, column, grouped fields |
 | Document | Typed trees | Tree, path-oriented |
 | Time series | Ordered timestamped samples | Time blocks, channels |
-| [MORPH Graph](GRAPH.md) | Vertices and edges with explicit IDs | Edge lists, adjacency |
+| [MORPH Graph](GRAPH.md) | Vertices and edges with explicit IDs | Edge list, CSR, CSC |
 | Tensor | Shape, element type and indexed values | Dense tiles, sparse coordinates |
 | Vector | Ordered numeric components | Contiguous, blocked |
 | Geospatial | Geometry and coordinate reference system | Geometry blocks, spatial tiles |
 | Sparse matrix | Shape and indexed nonzero values | COO, CSR, CSC |
 | Binary | Ordered opaque bytes | Fixed or variable chunks |
 
-Only the table profile has an experimental implementation. The others are candidates, not supported wire formats. Profile-specific equality must be explicit: graph isomorphism, coordinate conversion, document key ordering and floating-point normalization must not be silently assumed.
+Table and graph profiles have experimental implementations. Other profiles remain research targets. Profile-specific equality must be explicit: graph isomorphism, coordinate conversion, document key ordering and floating-point normalization must not be silently assumed.
 
 Shared container services must eventually include profile discovery, bounded segment decoding, physical integrity, canonical logical identity, snapshot manifests and selective IO. Unknown required profiles must be rejected rather than misinterpreted.
 
 Acceptance: each profile requires a normative specification, golden vectors, independent decoding tests and proof of lossless layout conversion before being advertised as supported.
 
-## Memory · v0.5
+## Dimensions · v0.8.0
 
-[MORPH Graph](GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions. Profile ID 2 and canonical version 1 are provisional. Equality preserves explicit vertex and edge IDs.
+[Dimensions v0.8.0](DIMENSIONS.md) stores directed property multigraphs in MORPH012. Edge lists, CSR and CSC share one logical identity. CSR indexes outgoing edges and CSC indexes incoming edges. GraphStore checks references in graph-only linear snapshots. Mixed-profile manifests remain a proposal.
+
+Graph profile 2, version 1 is experimental. Equality preserves explicit vertex and edge IDs.

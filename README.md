@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> **v0.7.0 · Evolution** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.0 · Dimensions** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Why MORPH?
 
@@ -20,7 +20,7 @@ Data access patterns change. A dataset may be ingested sequentially, queried ana
 
 **One format. Many morphologies.**
 
-MORPH aims to represent tables, hierarchical documents, time series, graphs, tensors, vectors, geometries, sparse matrices and binary objects within a shared extensible infrastructure. Each profile defines its logical model, equivalence rules, canonical serialization and permitted physical layouts. Identity, integrity, manifests and selective access are shared services. The current implementation supports only the tabular profile; other profiles are research and development targets.
+MORPH aims to represent tables, hierarchical documents, time series, graphs, tensors, vectors, geometries, sparse matrices and binary objects within a shared extensible infrastructure. Each profile defines its logical model, equivalence rules, canonical serialization and permitted physical layouts. Identity, integrity, manifests and selective access are shared services. Table and graph profiles have experimental implementations. Other profiles remain research targets.
 
 ![Universal architecture](assets/architecture.svg)
 
@@ -29,12 +29,27 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Tables | Business and financial records | Rows, columns, groups |
 | Documents | JSON and hierarchies | Trees, paths |
 | Time series | IoT and telemetry | Time blocks, channels |
-| Graphs | Networks and relationships | Edge lists, adjacency |
+| Graphs | Networks and relationships | Edge list, CSR, CSC |
 | Tensors | Science and machine learning | Dense and sparse tiles |
 | Vectors | Embeddings and AI | Contiguous, blocked |
 | Geospatial | Maps and geometries | Spatial regions |
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
+
+## Dimensions · v0.8.0
+
+[Dimensions v0.8.0](spec/DIMENSIONS.md) stores directed property multigraphs in MORPH012. Edge lists, CSR and CSC share one logical identity. CSR indexes outgoing edges and CSC indexes incoming edges.
+
+![Dimensions](assets/dimensions.svg)
+
+[EXP-008](docs/EXP-008.md) compares 512 vertices and 4,096 edges across three layouts. Each index added 18,436 bytes. See the construction, opening, traversal and storage measurements.
+
+![EXP-008](assets/exp008.svg)
+
+```sh
+cargo test --test graph
+cargo run --release --example graph_lab
+```
 
 ## Evolution · v0.7.0
 
@@ -132,15 +147,15 @@ cargo run --example temporal -- correction.morph
 
 ![Memory](assets/memory.svg)
 
-Run the [example](examples/memory.rs) with a new path. The Rust library currently accepts MORPH002 tables only.
+Run the [example](examples/memory.rs) with a new path. Memory stores MORPH002 tables directly. GraphStore uses a table envelope for each native graph.
 
 ```sh
 cargo run --example memory -- history.morph
 ```
 
-## Native graphs · Memory design draft
+## Native graph model
 
-[MORPH Graph](spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.
+[MORPH Graph](spec/GRAPH.md) defines stable vertex and edge IDs, typed properties and canonical bytes. GraphStore checks references in graph-only linear snapshots. Mixed-profile manifests remain a proposal.
 
 ![MORPH Graph](assets/graph-native.svg)
 
@@ -231,11 +246,11 @@ cargo run -- transpose example.morph column.morph
 | 0.5 | Memory | Experimental merges, branches and bitemporal tables, graph draft |
 | 0.6.1 | Horizon Intelligence | Experimental range reads |
 | 0.7.0 | Evolution | Experimental layout selection |
-| 0.8 | Dimensions | Planned |
+| 0.8.0 | Dimensions | Experimental native graphs |
 | 0.9 | Bridge | Planned |
 | 1.0 | Morph | Future stable specification |
 
-[Logical profile contract](spec/PROFILES.md). Only the table profile has experimental code. Universal diagrams represent the target architecture.
+[Logical profile contract](spec/PROFILES.md). Tables and graphs have experimental implementations. Universal diagrams represent the target architecture.
 
 ## Contributing
 

@@ -68,9 +68,15 @@ Genesis, Structure, Identity and Density have experimental table implementations
 
 ![Horizon](../assets/horizon.svg)
 
-## MORPH Graph · Memory v0.5
+## Dimensions · v0.8.0
 
-[MORPH Graph](../spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.
+[Dimensions v0.8.0](../spec/DIMENSIONS.md) stores directed property multigraphs in MORPH012. Edge lists, CSR and CSC share one logical identity. CSR indexes outgoing edges and CSC indexes incoming edges. GraphStore checks references in graph-only linear snapshots. Mixed-profile manifests remain a proposal.
+
+![Dimensions](../assets/dimensions.svg)
+
+[EXP-008](EXP-008.md) compares 512 vertices and 4,096 edges across three layouts. Each index added 18,436 bytes. See the construction, opening, traversal and storage measurements.
+
+Mixed-profile proposal
 
 ![empresa.morph](../assets/graph-profiles.svg)
 

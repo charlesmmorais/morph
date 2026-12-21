@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.7.0 · Evolution** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.0 · Dimensions** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Por que MORPH?
 
@@ -20,7 +20,7 @@ Os padrões de acesso aos dados mudam. Um conjunto de dados pode ser gravado seq
 
 **Um formato. Muitas morfologias.**
 
-O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries temporais, grafos, tensores, vetores, geometrias, matrizes esparsas e objetos binários em uma infraestrutura extensível comum. Cada perfil define seu modelo lógico, regras de equivalência, serialização canônica e layouts físicos permitidos. Identidade, integridade, manifestos e acesso seletivo constituem serviços compartilhados. A implementação atual suporta somente o perfil tabular; os demais são objetivos de pesquisa e desenvolvimento.
+O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries temporais, grafos, tensores, vetores, geometrias, matrizes esparsas e objetos binários em uma infraestrutura extensível comum. Cada perfil define seu modelo lógico, regras de equivalência, serialização canônica e layouts físicos permitidos. Identidade, integridade, manifestos e acesso seletivo constituem serviços compartilhados. Tabelas e grafos têm implementação experimental. Os demais perfis continuam em estudo.
 
 ![Arquitetura universal](assets/architecture.pt-BR.svg)
 
@@ -29,12 +29,27 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Tabelas | Registros empresariais e financeiros | Linhas, colunas, grupos |
 | Documentos | JSON e hierarquias | Árvores, caminhos |
 | Séries temporais | IoT e telemetria | Blocos temporais, canais |
-| Grafos | Redes e relacionamentos | Arestas, adjacências |
+| Grafos | Redes e relacionamentos | Lista de arestas, CSR, CSC |
 | Tensores | Ciência e aprendizado de máquina | Blocos densos e esparsos |
 | Vetores | Embeddings e IA | Contíguo, blocos |
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Dimensions · v0.8.0
+
+[Dimensions v0.8.0](spec/DIMENSIONS.pt-BR.md) armazena multigrafos dirigidos com propriedades no MORPH012. Lista de arestas, CSR e CSC compartilham a mesma identidade lógica. CSR indexa saídas e CSC indexa entradas.
+
+![Dimensions](assets/dimensions.pt-BR.svg)
+
+[EXP-008](docs/EXP-008.pt-BR.md) compara três layouts com 512 vértices e 4.096 arestas. Cada índice acrescentou 18.436 bytes. Consulte as medidas de construção, abertura, percurso e armazenamento.
+
+![EXP-008](assets/exp008.pt-BR.svg)
+
+```sh
+cargo test --test graph
+cargo run --release --example graph_lab
+```
 
 ## Evolution · v0.7.0
 
@@ -132,15 +147,15 @@ cargo run --example temporal -- correction.morph
 
 ![Memory](assets/memory.pt-BR.svg)
 
-Execute o [exemplo](examples/memory.rs) com um caminho novo. A biblioteca Rust aceita apenas tabelas MORPH002 no histórico.
+Execute o [exemplo](examples/memory.rs) com um caminho novo. Memory armazena tabelas MORPH002 diretamente. GraphStore usa um invólucro tabular para cada grafo nativo.
 
 ```sh
 cargo run --example memory -- history.morph
 ```
 
-## Grafos nativos · Proposta para Memory
+## Modelo de grafo nativo
 
-[MORPH Graph](spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.
+[MORPH Graph](spec/GRAPH.pt-BR.md) define IDs estáveis de vértices e arestas, propriedades tipadas e bytes canônicos. GraphStore valida referências em snapshots lineares exclusivos de grafos. Manifestos com perfis mistos continuam em estudo.
 
 ![MORPH Graph](assets/graph-native.pt-BR.svg)
 
@@ -234,11 +249,11 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.5 | Memory | Mesclagens, ramos e tabelas bitemporais experimentais, proposta de grafos |
 | 0.6.1 | Horizon Intelligence | Leituras experimentais por intervalo |
 | 0.7.0 | Evolution | Seleção experimental de layout |
-| 0.8 | Dimensions | Planejado |
+| 0.8.0 | Dimensions | Grafos nativos experimentais |
 | 0.9 | Bridge | Planejado |
 | 1.0 | Morph | Especificação estável futura |
 
-[Contrato de perfis](spec/PROFILES.pt-BR.md). Somente o perfil tabular possui código experimental. Os diagramas universais representam a arquitetura-alvo.
+[Contrato de perfis](spec/PROFILES.pt-BR.md). Tabelas e grafos têm implementação experimental. Os diagramas universais representam a arquitetura-alvo.
 
 ## Contribuições
 

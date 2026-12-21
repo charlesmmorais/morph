@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="376" viewBox="0 0 960 376" role="img"><title>Memory  /  Which snapshot can be published?</title><rect width="960" height="376" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">Memory  /  Which snapshot can be published?</text>
+<rect x="36" y="84" width="284" height="208" rx="6" fill="#1d3048"/><text x="178" y="126" fill="#60e4ca" font-size="25" text-anchor="middle">A</text>
+<text x="178" y="169" fill="white" font-size="19" text-anchor="middle">Edge list</text>
+<text x="178" y="218" fill="#7dbaff" font-size="23" text-anchor="middle">7 → 42</text>
+<text x="178" y="265" fill="#60e4ca" font-size="18" text-anchor="middle">Published</text>
+<rect x="336" y="84" width="284" height="208" rx="6" fill="#1d3048"/><text x="478" y="126" fill="#60e4ca" font-size="25" text-anchor="middle">B</text>
+<text x="478" y="169" fill="white" font-size="19" text-anchor="middle">CSR</text>
+<text x="478" y="218" fill="#7dbaff" font-size="23" text-anchor="middle">7 → 42</text>
+<text x="478" y="265" fill="#60e4ca" font-size="18" text-anchor="middle">Same graph MLID</text>
+<rect x="636" y="84" width="284" height="208" rx="6" fill="#1d3048"/><text x="778" y="126" fill="#f3bc6f" font-size="25" text-anchor="middle">×</text>
+<text x="778" y="169" fill="white" font-size="19" text-anchor="middle">Delete 42 only</text>
+<text x="778" y="218" fill="#7dbaff" font-size="23" text-anchor="middle">7 → ?</text>
+<text x="778" y="265" fill="#f3bc6f" font-size="18" text-anchor="middle">Rejected</text>
+<text x="36" y="339" fill="#b0c1d8" font-size="18" text-anchor="start">Remove the reference and its target together. Earlier snapshots remain readable.</text>
+</g></svg>

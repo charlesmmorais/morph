@@ -14,8 +14,8 @@
 <path d="M550 201 L732 100" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="0" marker-end="url(#a)"/>
 <text x="640" y="96" fill="#f4f8ff" font-size="16">suporta</text>
 <rect x="733.0" y="177" width="174" height="48" rx="12" fill="#574488"/><text x="820" y="207" fill="#f4f8ff" font-size="18">Grafos</text>
-<path d="M550 201 L732 201" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="6" marker-end="url(#a)"/>
-<text x="640" y="197" fill="#f4f8ff" font-size="16">previsto</text>
+<path d="M550 201 L732 201" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="0" marker-end="url(#a)"/>
+<text x="640" y="197" fill="#f4f8ff" font-size="16">suporta</text>
 <rect x="733.0" y="278" width="174" height="48" rx="12" fill="#574488"/><text x="820" y="308" fill="#f4f8ff" font-size="18">Tensores</text>
 <path d="M550 201 L732 302" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="6" marker-end="url(#a)"/>
 <text x="640" y="318" fill="#f4f8ff" font-size="16">previsto</text>

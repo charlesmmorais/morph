@@ -9,19 +9,21 @@ Um perfil MORPH define um modelo lógico independentemente de seus layouts físi
 | Tabela | Registros tipados ordenados | Linhas, colunas, grupos |
 | Documento | Árvores tipadas | Árvore, caminhos |
 | Série temporal | Amostras temporais ordenadas | Blocos temporais, canais |
-| [MORPH Graph](GRAPH.pt-BR.md) | Vértices e arestas com IDs explícitos | Listas de arestas, adjacência |
+| [MORPH Graph](GRAPH.pt-BR.md) | Vértices e arestas com IDs explícitos | Lista de arestas, CSR, CSC |
 | Tensor | Dimensões, tipo e valores indexados | Blocos densos, coordenadas esparsas |
 | Vetor | Componentes numéricos ordenados | Contíguo, blocos |
 | Geoespacial | Geometria e sistema de referência | Blocos geométricos, regiões espaciais |
 | Matriz esparsa | Dimensões e valores não nulos indexados | COO, CSR, CSC |
 | Binário | Bytes opacos ordenados | Blocos fixos ou variáveis |
 
-Somente o perfil tabular possui implementação experimental. Os demais são candidatos, não formatos binários suportados. A igualdade específica de cada perfil deve ser explícita: isomorfismo de grafos, conversão de coordenadas, ordenação de chaves e normalização de ponto flutuante não podem ser presumidos silenciosamente.
+Tabelas e grafos têm implementação experimental. Os demais perfis continuam em estudo. A igualdade específica de cada perfil deve ser explícita: isomorfismo de grafos, conversão de coordenadas, ordenação de chaves e normalização de ponto flutuante não podem ser presumidos silenciosamente.
 
 Os serviços compartilhados deverão incluir descoberta de perfis, decodificação limitada de segmentos, integridade física, identidade lógica canônica, manifestos de snapshots e E/S seletiva. Perfis obrigatórios desconhecidos devem ser rejeitados.
 
 Aceite: cada perfil exige especificação normativa, vetores de referência, testes independentes de decodificação e demonstração de conversão sem perdas antes de ser anunciado como suportado.
 
-## Memory · v0.5
+## Dimensions · v0.8.0
 
-[MORPH Graph](GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions. O ID de perfil 2 e a versão canônica 1 são provisórios. A igualdade preserva os IDs explícitos dos vértices e das arestas.
+[Dimensions v0.8.0](DIMENSIONS.pt-BR.md) armazena multigrafos dirigidos com propriedades no MORPH012. Lista de arestas, CSR e CSC compartilham a mesma identidade lógica. CSR indexa saídas e CSC indexa entradas. GraphStore valida referências em snapshots lineares exclusivos de grafos. Manifestos com perfis mistos continuam em estudo.
+
+O perfil de grafos 2, versão 1, é experimental. A igualdade preserva IDs explícitos de vértices e arestas.

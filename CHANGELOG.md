@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 — Dimensions · Experimental
+
+- [Dimensions v0.8.0](spec/DIMENSIONS.md) stores directed property multigraphs in MORPH012. Edge lists, CSR and CSC share one logical identity. CSR indexes outgoing edges and CSC indexes incoming edges.
+- GraphStore checks references in graph-only linear snapshots. Mixed-profile manifests remain a proposal.
+- [EXP-008](docs/EXP-008.md) compares 512 vertices and 4,096 edges across three layouts. Each index added 18,436 bytes. See the construction, opening, traversal and storage measurements. [CI](https://github.com/charlesmmorais/morph/actions/runs/50812616141)
+
 ## 0.7.0 — Evolution · Experimental
 
 - [Evolution v0.7.0](spec/EVOLUTION.md) uses observed projections to choose between the current layout, rows, columns and groups of fields read together. It returns a verified MORPH002 copy only when the estimated savings cover rewriting and a safety margin, subject to a cooldown. The source stays intact.

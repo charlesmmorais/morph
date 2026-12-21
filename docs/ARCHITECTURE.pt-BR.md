@@ -8,7 +8,7 @@ O MORPH separa valores lógicos, representação física e estado histórico. É
 
 **Um formato. Muitas morfologias.**
 
-O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries temporais, grafos, tensores, vetores, geometrias, matrizes esparsas e objetos binários em uma infraestrutura extensível comum. Cada perfil define seu modelo lógico, regras de equivalência, serialização canônica e layouts físicos permitidos. Identidade, integridade, manifestos e acesso seletivo constituem serviços compartilhados. A implementação atual suporta somente o perfil tabular; os demais são objetivos de pesquisa e desenvolvimento.
+O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries temporais, grafos, tensores, vetores, geometrias, matrizes esparsas e objetos binários em uma infraestrutura extensível comum. Cada perfil define seu modelo lógico, regras de equivalência, serialização canônica e layouts físicos permitidos. Identidade, integridade, manifestos e acesso seletivo constituem serviços compartilhados. Tabelas e grafos têm implementação experimental. Os demais perfis continuam em estudo.
 
 ## Invariantes
 
@@ -62,9 +62,15 @@ De Genesis a Density, há armazenamento experimental de tabelas, compressão, pr
 
 ![Horizon](../assets/horizon.pt-BR.svg)
 
-## MORPH Graph · Memory v0.5
+## Dimensions · v0.8.0
 
-[MORPH Graph](../spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.
+[Dimensions v0.8.0](../spec/DIMENSIONS.pt-BR.md) armazena multigrafos dirigidos com propriedades no MORPH012. Lista de arestas, CSR e CSC compartilham a mesma identidade lógica. CSR indexa saídas e CSC indexa entradas. GraphStore valida referências em snapshots lineares exclusivos de grafos. Manifestos com perfis mistos continuam em estudo.
+
+![Dimensions](../assets/dimensions.pt-BR.svg)
+
+[EXP-008](EXP-008.pt-BR.md) compara três layouts com 512 vértices e 4.096 arestas. Cada índice acrescentou 18.436 bytes. Consulte as medidas de construção, abertura, percurso e armazenamento.
+
+Proposta de perfis mistos
 
 ![empresa.morph](../assets/graph-profiles.pt-BR.svg)
 

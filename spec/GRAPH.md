@@ -1,12 +1,12 @@
-# MORPH Graph · Memory v0.5
+# MORPH Graph · Dimensions v0.8.0
 
 **English** · [Português](GRAPH.pt-BR.md) · [Profiles](PROFILES.md) · [Identity](IDENTITY.md)
 
-**Design draft.** Memory defines graphs as first-class logical objects so that snapshot manifests can handle relationships from the start. The experimental Rust container supports tables only. The graph reader, writer and physical encodings are targeted for v0.8 Dimensions. No new file magic, query language or stable profile registration is introduced here.
+[Dimensions v0.8.0](DIMENSIONS.md) stores directed property multigraphs in MORPH012. Edge lists, CSR and CSC share one logical identity. CSR indexes outgoing edges and CSC indexes incoming edges. GraphStore checks references in graph-only linear snapshots. Mixed-profile manifests remain a proposal.
 
 ## 1. Directed property multigraph
 
-![Charles develops MORPH, knows Paty and Paty participates in MORPH. Tables are experimental. Graphs and tensors are planned.](../assets/graph-native.svg)
+![Charles develops MORPH, knows Paty and Paty participates in MORPH. Tables and graphs are experimental. Tensors are planned.](../assets/graph-native.svg)
 
 $$
 G=(V,E,P), \qquad e=(id,src,dst,label), \quad src,dst\in V_{id}
@@ -39,9 +39,9 @@ $$
 
 Here $E_L$ encodes and $D_L$ decodes a lossless layout. Compute MLID on the reconstructed graph. Physical bytes have their own MPID. A projection or a lossy conversion cannot inherit the original identity by assumption.
 
-## 3. Canonical bytes for the draft
+## 3. Canonical bytes
 
-Proposed profile ID **2**, canonical version **1**. Apply the existing MLID domain, including its final zero byte. The table keeps ID 1. All integers use little-endian encoding. Concatenate fields without padding.
+Experimental profile ID **2**, canonical version **1**. Apply the existing MLID domain, including its final zero byte. The table keeps ID 1. All integers use little-endian encoding. Concatenate fields without padding.
 
 ```text
 MLID = SHA-256("MORPH:MLID:v1\0" || u32(2) || u32(1) || C)
@@ -62,7 +62,7 @@ Sort each record set by ascending numeric ID and each property map by ascending 
 | 3 | String | text, possibly empty |
 | 4 | Object reference | Positive u64 object ID in this snapshot |
 
-Draft limits are 1,000,000 vertices, 4,000,000 edges, 1,024 properties per owner, 65,535 bytes per string and 64 MiB for C. Enforce all limits together. Check lengths and arithmetic before allocation. A reader may impose lower documented resource limits and report a resource error.
+Experimental limits are 1,000,000 vertices, 4,000,000 edges, 1,024 properties per owner, 65,535 bytes per string and 64 MiB for C. Enforce all limits together. Check lengths and arithmetic before allocation. A reader may impose lower documented resource limits and report a resource error.
 
 ## 4. One file with multiple profiles
 
@@ -85,7 +85,7 @@ Each segment descriptor must identify immutable bytes, layout, range and physica
 | C | Reuse B segments | Revision 2 | Graph MLID stays fixed, document MLID changes |
 | D | Remove reference to 42 | Removed | Graph MLID changes |
 
-Deleting 42 in C while retaining the reference must fail. Write and verify new segments, make them durable, then publish a complete manifest with its parent reference. After interruption, recover the last complete valid generation. Preserve segments reachable from older snapshots. Snapshot identity (MSID) must distinguish generations even if graph MLID stays fixed. [Memory v0.5.0](MEMORY.md) defines the wire format and recovery for tables. Graph integration is still planned.
+Deleting 42 in C while retaining the reference must fail. Write and verify new segments, make them durable, then publish a complete manifest with its parent reference. After interruption, recover the last complete valid generation. Preserve segments reachable from older snapshots. Snapshot identity (MSID) must distinguish generations even if graph MLID stays fixed. [Memory v0.5.0](MEMORY.md) defines the wire format and recovery for tables. GraphStore checks references in graph-only linear snapshots. Mixed-profile manifests remain a proposal.
 
 ## 5. Reproducible checks and acceptance
 
@@ -98,7 +98,7 @@ diff -u spec/graph-vectors.json /tmp/graph-vectors.json
 
 The empty graph has eight zero bytes in C. The second example has vertices 1, 2 and 3. Edges 10 and 11 go from 1 to 2. Edge 12 loops at 2 and references object 42. Vertex 3 is isolated. With edge IDs in ascending order within neighborhoods, CSR offsets are [0,2,3,3] and CSC offsets are [0,0,3,3]. The generator checks both reconstructions, record and key order, edge deletion, reversal, null removal, duplicate IDs, missing endpoints and ID zero. It operates only on small trusted examples. Reference resolution requires a manifest and is outside this test.
 
-Before claiming support, require an independent decoder matching both vectors, lossless round trips across layouts, rejection of malformed offsets and unbounded lengths, reference validation, historical reads and crash injection before and after publication. Measure incoming and outgoing traversal costs including index construction and snapshot storage.
+[EXP-008](../docs/EXP-008.md) compares 512 vertices and 4,096 edges across three layouts. Each index added 18,436 bytes. See the construction, opening, traversal and storage measurements. The tests simulate interrupted publication by truncation. Physical power-loss testing remains open.
 
 ## 6. Applications to evaluate
 

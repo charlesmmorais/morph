@@ -1,12 +1,12 @@
-# MORPH Graph · Memory v0.5
+# MORPH Graph · Dimensions v0.8.0
 
 [English](GRAPH.md) · **Português** · [Perfis](PROFILES.pt-BR.md) · [Identidade](IDENTITY.pt-BR.md)
 
-**Especificação preliminar.** Memory define o grafo como objeto lógico nativo para que os manifestos de snapshots possam tratar relacionamentos desde o início. O contêiner experimental em Rust suporta apenas tabelas. O leitor, o gravador e as codificações físicas de grafos estão previstos para a v0.8 Dimensions. Esta proposta mantém a assinatura binária dos arquivos atuais. A linguagem de consulta e o registro definitivo do perfil ficam fora deste escopo.
+[Dimensions v0.8.0](DIMENSIONS.pt-BR.md) armazena multigrafos dirigidos com propriedades no MORPH012. Lista de arestas, CSR e CSC compartilham a mesma identidade lógica. CSR indexa saídas e CSC indexa entradas. GraphStore valida referências em snapshots lineares exclusivos de grafos. Manifestos com perfis mistos continuam em estudo.
 
 ## 1. Multigrafo dirigido com propriedades
 
-![Charles desenvolve o MORPH, conhece Paty e Paty participa do MORPH. Tabelas são experimentais. Grafos e tensores estão previstos.](../assets/graph-native.pt-BR.svg)
+![Charles desenvolve o MORPH, conhece Paty e Paty participa do MORPH. Tabelas e grafos são experimentais. Tensores estão previstos.](../assets/graph-native.pt-BR.svg)
 
 $$
 G=(V,E,P), \qquad e=(id,src,dst,label), \quad src,dst\in V_{id}
@@ -39,9 +39,9 @@ $$
 
 Aqui $E_L$ codifica e $D_L$ decodifica uma representação sem perdas. Calcule o MLID sobre o grafo reconstruído. Os bytes físicos têm seu próprio MPID. Uma projeção ou conversão com perdas exige nova avaliação da identidade.
 
-## 3. Bytes canônicos da proposta
+## 3. Bytes canônicos
 
-ID de perfil proposto **2**, versão canônica **1**. Aplique o domínio de MLID existente, incluindo o byte zero final. A tabela mantém o ID 1. Todos os inteiros usam a ordem little-endian. Concatene os campos sem preenchimento.
+ID de perfil experimental **2**, versão canônica **1**. Aplique o domínio de MLID existente, incluindo o byte zero final. A tabela mantém o ID 1. Todos os inteiros usam a ordem little-endian. Concatene os campos sem preenchimento.
 
 ```text
 MLID = SHA-256("MORPH:MLID:v1\0" || u32(2) || u32(1) || C)
@@ -62,7 +62,7 @@ Ordene cada conjunto de registros por ID numérico crescente e cada mapa de prop
 | 3 | Texto | text, inclusive vazio |
 | 4 | Referência a objeto | ID u64 positivo no mesmo snapshot |
 
-Os limites propostos são 1.000.000 de vértices, 4.000.000 de arestas, 1.024 propriedades por elemento, 65.535 bytes por texto e 64 MiB para C. Aplique todos os limites simultaneamente. Confira comprimentos e operações aritméticas antes de alocar memória. O leitor pode impor limites locais menores, documentá-los e sinalizar insuficiência de recursos.
+Os limites experimentais são 1.000.000 de vértices, 4.000.000 de arestas, 1.024 propriedades por elemento, 65.535 bytes por texto e 64 MiB para C. Aplique todos os limites simultaneamente. Confira comprimentos e operações aritméticas antes de alocar memória. O leitor pode impor limites locais menores, documentá-los e sinalizar insuficiência de recursos.
 
 ## 4. Um arquivo com vários perfis
 
@@ -85,7 +85,7 @@ Cada descritor de segmento deve identificar bytes imutáveis, layout, intervalo 
 | C | Reutiliza os segmentos de B | Revisão 2 | MLID do grafo preservado, MLID do documento alterado |
 | D | Remove a referência a 42 | Excluído | MLID do grafo alterado |
 
-Excluir 42 em C mantendo a referência deve falhar. Grave e verifique os novos segmentos, garanta sua persistência e só então publique o manifesto completo com a referência ao ancestral. Após uma interrupção, recupere a última geração válida e completa. Preserve segmentos alcançáveis por snapshots anteriores. A identidade do snapshot (MSID) deve distinguir gerações mesmo quando o MLID do grafo permanece igual. [Memory v0.5.0](MEMORY.pt-BR.md) define o formato binário e a recuperação para tabelas. A integração com grafos segue planejada.
+Excluir 42 em C mantendo a referência deve falhar. Grave e verifique os novos segmentos, garanta sua persistência e só então publique o manifesto completo com a referência ao ancestral. Após uma interrupção, recupere a última geração válida e completa. Preserve segmentos alcançáveis por snapshots anteriores. A identidade do snapshot (MSID) deve distinguir gerações mesmo quando o MLID do grafo permanece igual. [Memory v0.5.0](MEMORY.pt-BR.md) define o formato binário e a recuperação para tabelas. GraphStore valida referências em snapshots lineares exclusivos de grafos. Manifestos com perfis mistos continuam em estudo.
 
 ## 5. Verificações reproduzíveis e critérios de aceitação
 
@@ -98,7 +98,7 @@ diff -u spec/graph-vectors.json /tmp/graph-vectors.json
 
 O grafo vazio tem oito bytes zero em C. O segundo exemplo contém os vértices 1, 2 e 3. As arestas 10 e 11 vão de 1 para 2. A aresta 12 forma um laço em 2 e referencia o objeto 42. O vértice 3 está isolado. Ordenando os IDs de arestas dentro de cada vizinhança, os deslocamentos CSR são [0,2,3,3] e os CSC são [0,0,3,3]. O gerador verifica as duas reconstruções, a ordem de registros e chaves, a exclusão de aresta, a inversão de direção, a remoção de nulo, IDs duplicados, extremos ausentes e ID zero. Opera apenas sobre exemplos pequenos e confiáveis. A resolução de referências depende do manifesto e fica fora deste teste.
 
-Antes de anunciar suporte, exigir um decodificador independente compatível com os dois vetores, conversões sem perdas entre layouts, rejeição de deslocamentos inválidos e comprimentos excessivos, validação de referências, leituras históricas e injeção de falhas antes e depois da publicação. Medir o custo dos percursos de entrada e saída incluindo a construção de índices e o armazenamento dos snapshots.
+[EXP-008](../docs/EXP-008.pt-BR.md) compara três layouts com 512 vértices e 4.096 arestas. Cada índice acrescentou 18.436 bytes. Consulte as medidas de construção, abertura, percurso e armazenamento. Os testes simulam publicação interrompida por truncamento. A validação de perda física de energia permanece pendente.
 
 ## 6. Aplicações a avaliar
 

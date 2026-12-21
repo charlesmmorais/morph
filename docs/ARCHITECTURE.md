@@ -8,7 +8,7 @@ MORPH separates logical values, physical representation and historical state. It
 
 **One format. Many morphologies.**
 
-MORPH aims to represent tables, hierarchical documents, time series, graphs, tensors, vectors, geometries, sparse matrices and binary objects within a shared extensible infrastructure. Each profile defines its logical model, equivalence rules, canonical serialization and permitted physical layouts. Identity, integrity, manifests and selective access are shared services. The current implementation supports only the tabular profile; other profiles are research and development targets.
+MORPH aims to represent tables, hierarchical documents, time series, graphs, tensors, vectors, geometries, sparse matrices and binary objects within a shared extensible infrastructure. Each profile defines its logical model, equivalence rules, canonical serialization and permitted physical layouts. Identity, integrity, manifests and selective access are shared services. Table and graph profiles have experimental implementations. Other profiles remain research targets.
 
 ## Invariants
 
@@ -62,9 +62,15 @@ Genesis through Density provide experimental table storage, compression, project
 
 ![Horizon](../assets/horizon.svg)
 
-## MORPH Graph · Memory v0.5
+## Dimensions · v0.8.0
 
-[MORPH Graph](../spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.
+[Dimensions v0.8.0](../spec/DIMENSIONS.md) stores directed property multigraphs in MORPH012. Edge lists, CSR and CSC share one logical identity. CSR indexes outgoing edges and CSC indexes incoming edges. GraphStore checks references in graph-only linear snapshots. Mixed-profile manifests remain a proposal.
+
+![Dimensions](../assets/dimensions.svg)
+
+[EXP-008](EXP-008.md) compares 512 vertices and 4,096 edges across three layouts. Each index added 18,436 bytes. See the construction, opening, traversal and storage measurements.
+
+Mixed-profile proposal
 
 ![empresa.morph](../assets/graph-profiles.svg)
 
