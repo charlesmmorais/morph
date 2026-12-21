@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> Status: Density (0.4.0 development). Experimental.
+> Status: v0.4.2 experimental; typed primitives not yet integrated.
 
 ## Why MORPH?
 
@@ -117,7 +117,7 @@ cargo run -- transpose example.morph column.morph
 | 0.1 | Genesis | Experimental code |
 | 0.2 | Structure | Experimental code |
 | 0.3 | Identity | Experimental code |
-| 0.4 | Density | Planned |
+| 0.4 | Density | Experimental code |
 | 0.5 | Memory | Planned |
 | 0.6 | Horizon | Planned |
 | 0.7 | Evolution | Planned |
@@ -137,8 +137,16 @@ License selection pending maintainer confirmation.
 
 ![Semantic architecture](assets/semantic.svg)
 
-Field segments, Raw/RLE/Zstd, selective projection and MLID preservation. [Specification and mathematical model](spec/SEMANTIC.md). CI pending; Delta, dictionary, bit packing and hybrid groups planned.
+Field segments, Raw/RLE/Zstd, selective projection and MLID preservation. [Specification and mathematical model](spec/SEMANTIC.md). CI 109 passed; Delta, dictionary, bit packing and hybrid groups planned.
 
 ## v0.4.2 — Density Intelligence
 
 Delta, Bit Packing and Dictionary primitives; container integration and EXP-003 pending. [Mathematical models and protocol](spec/CODECS.md). v0.4.1 CI 109 passed; new tests unconfirmed.
+
+## Learning gallery and laboratory
+
+![Codec examples](assets/codec-examples.svg)
+
+![Benchmark Lab](assets/benchmark-lab.svg)
+
+[Bit Packing simulator (open HTML locally)](examples/bit-packing.html) · [Documentation audit](docs/DOCUMENTATION-AUDIT.md)
