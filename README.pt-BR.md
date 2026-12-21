@@ -8,7 +8,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> Estado: Identity (0.3.0 em desenvolvimento). Não recomendado para produção. Não há alegação de superioridade de desempenho ou originalidade científica comprovada.
+> Estado: Validation (0.3.1 em desenvolvimento). Não recomendado para produção. Não há alegação de superioridade de desempenho ou originalidade científica comprovada.
 
 ## Por que MORPH?
 
@@ -89,6 +89,8 @@ cargo run -- transpose example.morph column.morph
 
 ## Documentação
 
+- [Validação e evidências](docs/VALIDATION.pt-BR.md)
+
 - [Visão científica e tecnológica](docs/VISION.pt-BR.md)
 - [Política de desenvolvimento](docs/DEVELOPMENT.pt-BR.md)
 - [Contrato de perfis](spec/PROFILES.pt-BR.md)
@@ -120,7 +122,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.9 | Bridge | Planejado |
 | 1.0 | Morph | Especificação estável futura |
 
-[Contrato de perfis](spec/PROFILES.pt-BR.md). Compilação e benchmarks ainda não confirmados; somente o perfil tabular possui código experimental. Os diagramas universais representam a arquitetura-alvo.
+[Contrato de perfis](spec/PROFILES.pt-BR.md). CI da v0.3.0 aprovada em três sistemas; novos testes v0.3.1 e benchmarks ainda não confirmados; somente o perfil tabular possui código experimental. Os diagramas universais representam a arquitetura-alvo.
 
 ## Contribuições
 
