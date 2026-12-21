@@ -2,7 +2,7 @@
 
 [English](README.md) | **Português (Brasil)**
 
-**Morphological Data Format — Os dados evoluem. Seu formato também deveria evoluir.**
+**Morphological Data Format — Um formato. Muitas morfologias.**
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
@@ -12,20 +12,11 @@ MORPH é um formato binário experimental e autodescritivo, concebido para separ
 
 Os padrões de acesso aos dados mudam. Um conjunto de dados pode ser gravado sequencialmente, consultado analiticamente e depois recuperado registro a registro. O MORPH investiga se um arquivo portátil pode acomodar essas mudanças preservando uma identidade lógica verificável.
 
-## Comparação
+## Um formato universal para diferentes dados
 
-| Capacidade | CSV | JSON | Parquet | Arrow IPC | MORPH (meta) |
-|---|---|---|---|---|---|
-| Esquema tipado autodescritivo | Não | Parcial | Sim | Sim | Sim |
-| Projeção de colunas | Varredura | Varredura | Sim | Sim | Sim |
-| Layout físico por linhas | Sim | Comum | Não | Não | Sim |
-| Múltiplos layouts físicos por conjunto | Não | Não | Limitado | Limitado | Sim |
-| Evolução orientada pela carga de trabalho | Externa | Externa | Externa | Externa | Planejada |
-| Identidade lógica independente do layout | Externa | Externa | Externa | Externa | Planejada |
-| Snapshots estruturais | Externos | Externos | Externos | Externos | Planejados |
-| Leitura remota seletiva | Limitada | Limitada | Sim | Possível | Planejada |
+**Um formato. Muitas morfologias.**
 
-A comparação considera as capacidades nativas dos formatos, não dos sistemas de banco de dados ou lakehouse associados. As metas do MORPH não representam resultados de benchmarks.
+O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries temporais, grafos, tensores, vetores, geometrias, matrizes esparsas e objetos binários em uma infraestrutura extensível comum. Cada perfil define seu modelo lógico, regras de equivalência, serialização canônica e layouts físicos permitidos. Identidade, integridade, manifestos e acesso seletivo constituem serviços compartilhados. A implementação atual suporta somente o perfil tabular; os demais são objetivos de pesquisa e desenvolvimento.
 
 ## Arquitetura
 
