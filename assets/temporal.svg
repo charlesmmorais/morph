@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 370" width="940" height="370" role="img" aria-labelledby="title"><title id="title">Memory Temporal   /   A correction effective from day 10</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#72ddce"/></marker></defs><rect width="940" height="370" rx="20" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" text-anchor="middle" fill="#f4f8ff">
+<text x="470" y="40" fill="#f4f8ff" font-size="23">Memory Temporal   /   A correction effective from day 10</text>
+<text x="145" y="99" fill="#b5d0e4" font-size="18">Generation</text>
+<text x="250" y="99" fill="#b5d0e4" font-size="18">1</text>
+<text x="565" y="99" fill="#b5d0e4" font-size="18">10</text>
+<text x="635" y="99" fill="#72ddce" font-size="18">12</text>
+<text x="880" y="99" fill="#b5d0e4" font-size="18">19</text>
+<text x="145" y="162" fill="#f4f8ff" font-size="22">1</text>
+<text x="145" y="243" fill="#f4f8ff" font-size="22">2</text>
+<rect x="250.0" y="131" width="630" height="48" rx="12" fill="#265784"/><text x="565" y="161" fill="#f4f8ff" font-size="18">100</text>
+<rect x="250.0" y="212" width="315" height="48" rx="12" fill="#265784"/><text x="407.5" y="242" fill="#f4f8ff" font-size="18">100</text>
+<rect x="565.0" y="212" width="315" height="48" rx="12" fill="#106b65"/><text x="722.5" y="242" fill="#f4f8ff" font-size="18">120</text>
+<path d="M635 110 V277" stroke="#f7d07a" stroke-width="3" stroke-dasharray="6 4"/><text x="470" y="314" fill="#f7d07a" font-size="21">Day 12   ·   G1 records 100   →   G2 records 120</text>
+<text x="470" y="347" fill="#b5d0e4" font-size="16">Object 42   /   Key 7   /   Days 1–18 shown</text>
+</g></svg>

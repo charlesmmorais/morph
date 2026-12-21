@@ -60,4 +60,6 @@ Limits are 64 MiB per file including framing, 256 generations, 1–1024 edits pe
 
 Compare History::valid_len() with input length. A valid header alone can yield zero snapshots. Check the recovered head against a trusted external checkpoint. A shorter valid history may indicate rollback, corruption or interruption. Keep the original, investigate the suffix and only copy an accepted prefix to a new file. The hash chain alone cannot authenticate authorship or detect removal of a complete suffix.
 
-Tests exercise every truncation boundary of a two-frame fixture, one bit flip at each byte of its final frame, malformed edits with recomputed outer digests, locking, stale writes, deletion, segment reuse and historical reads. These simulate byte-level failures. Power loss, filesystem faults, concurrent readers, compaction, event time and cross-profile references require further work.
+Tests exercise every truncation boundary of a two-frame fixture, one bit flip at each byte of its final frame, malformed edits with recomputed outer digests, locking, stale writes, deletion, segment reuse and historical reads. These simulate byte-level failures. Power loss, filesystem faults, concurrent readers, compaction, commit timestamps and cross-profile references require further work.
+
+[Memory Temporal v0.5.1](TEMPORAL.md) selects the facts valid at a given time as recorded in an exact generation. The Rust API compares complete rows by I64 key. MORPH008 bytes are unchanged.

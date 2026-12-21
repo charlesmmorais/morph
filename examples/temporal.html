@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MORPH · Memory Temporal</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(16px,5vw,48px);max-width:790px;background:#101b2c;color:#eff6ff;font:17px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:1em;color:#72ddce;letter-spacing:.1em}
+button{background:#213652;border:1px solid #65829a;color:white;border-radius:.5em;padding:.6em 1em;font:inherit;cursor:pointer}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2}
+section{background:#182942;padding:1em;border-radius:16px}p{color:#bfd4e6}
+.track{margin:1.7em 0 1em 2em;position:relative}.track:after{content:"";position:absolute;left:var(--x);top:-.8em;bottom:-.8em;border-left:3px dashed #ffdb89;pointer-events:none}
+.row{display:flex;margin:1em 0;position:relative;background:#101b2c;border-radius:7px}
+b{position:absolute;left:-2em;top:.72em}span{padding:.75em 0;background:#275984;text-align:center;flex:1;border-radius:7px}
+.late{background:#0d7367}.empty{background:none;flex:0 0 5.26316%}
+input{width:100%;accent-color:#ffdb89;margin:1em 0}
+output{font-weight:bold;color:#ffdb89}footer{margin-top:1.6em;color:#aac6dd;font-size:.9em}
+</style>
+<header>MORPH / 0.5.1 <button id="lang">English</button></header>
+<main>
+<h1 id="heading"></h1>
+<p id="intro"></p>
+<section>
+<label for="day" id="label"></label> <output id="tick" for="day"></output>
+<input id="day" type="range" min="0" max="18" value="12">
+<div class="track" id="track" aria-hidden="true">
+<div class="row"><b>G1</b><span class="empty"></span><span>100</span></div>
+<div class="row"><b>G2</b><span class="empty"></span><span>100</span><span class="late">120</span></div>
+</div>
+<p id="legend"></p>
+<output id="result" aria-live="polite"></output>
+</section>
+<footer id="note"></footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+let pt = true;
+function render() {
+  const t = (br,en) => pt ? br : en;
+  const day = Number(el('day').value);
+  const missing = t('ausente','absent');
+  const first = day < 1 ? missing : 100;
+  const second = day < 10 ? first : 120;
+  document.documentElement.lang = t('pt-BR','en');
+  el('lang').textContent = t('English','Português');
+  el('heading').textContent = t('O que sabíamos sobre esse dia?', 'What did we know about that day?');
+  el('intro').textContent = t('A geração 1 registrou 100 a partir do dia 1. A geração 2 corrigiu o valor para 120 a partir do dia 10. Mova o controle para comparar as duas versões.', 'Generation 1 recorded 100 from day 1. Generation 2 corrected the value to 120 from day 10. Move the slider to compare both versions.');
+  el('label').textContent = t('Dia de vigência','Valid day');
+  el('tick').textContent = day;
+  el('track').style.setProperty('--x', ((day + .5) / 19 * 100) + '%');
+  el('legend').textContent = t('Dias 0 a 18 · Objeto 42 · Chave 7','Days 0 to 18 · Object 42 · Key 7');
+  el('result').textContent = 'G1 → G2   ·   ' + first + ' → ' + second;
+  el('note').textContent = t('Simulação local do valor. O DIFF em Rust também compara os limites de vigência. Antes do dia 10, o valor pode ser igual mesmo quando o intervalo mudou.', 'Local value simulation. Rust DIFF also compares validity bounds. Before day 10 the value can match even though the interval changed.');
+}
+el('day').oninput = render;
+el('lang').onclick = () => { pt = !pt; render(); };
+render();
+</script>
+</html>

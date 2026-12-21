@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.5.0 · Memory** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50727031897)
+> **v0.5.1 · Memory Temporal** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50727817930)
 
 ## Por que MORPH?
 
@@ -35,6 +35,18 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## O que sabíamos sobre o dia 12?
+
+[Memory Temporal v0.5.1](spec/TEMPORAL.pt-BR.md) seleciona os fatos válidos em um instante conforme registrados em uma geração exata. A API Rust compara registros completos por chave I64. Os bytes do MORPH008 permanecem compatíveis.
+
+![Memory Temporal](assets/temporal.pt-BR.svg)
+
+[Linha do tempo interativa · baixe e abra localmente](examples/temporal.html) · [Exemplo Rust](examples/temporal.rs)
+
+```sh
+cargo run --example temporal -- correction.morph
+```
 
 ## Snapshots de tabelas
 
@@ -141,7 +153,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.2 | Structure | Código experimental |
 | 0.3 | Identity | Código experimental |
 | 0.4 | Density | Código experimental |
-| 0.5 | Memory | Histórico tabular experimental, proposta de grafos |
+| 0.5 | Memory | Tabelas bitemporais experimentais, proposta de grafos |
 | 0.6 | Horizon | Planejado |
 | 0.7 | Evolution | Planejado |
 | 0.8 | Dimensions | Planejado |

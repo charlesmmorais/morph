@@ -46,6 +46,10 @@ Hipóteses: invariância lógica, redução de custo total sob cargas variáveis
 
 Genesis, Structure, Identity e Density possuem código experimental para tabelas. A CLI tipada, o intercâmbio CSV/JSON e o fuzzing seguem em aberto.  [Resultados](DENSITY-RESULTS.pt-BR.md).
 
+## Memory Temporal · v0.5.1
+
+[Memory Temporal v0.5.1](../spec/TEMPORAL.pt-BR.md) seleciona os fatos válidos em um instante conforme registrados em uma geração exata. A API Rust compara registros completos por chave I64. Os bytes do MORPH008 permanecem compatíveis. A ordem de gravação define o tempo de transação. Colunas da aplicação definem intervalos de vigência com início inclusivo e fim exclusivo. Datas de gravação e índices temporais seguem em aberto.
+
 ## MORPH Graph · Memory v0.5
 
 [MORPH Graph](../spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.

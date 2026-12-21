@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1 — Memory Temporal · Experimental
+
+- [Memory Temporal v0.5.1](spec/TEMPORAL.md) selects the facts valid at a given time as recorded in an exact generation. The Rust API compares complete rows by I64 key. MORPH008 bytes are unchanged.
+- Added generation lookup, validity checks, insert/update/delete diffs and a bilingual timeline. [CI](https://github.com/charlesmmorais/morph/actions/runs/50727817930)
+
 ## 0.5.0 — Memory · Experimental
 
 - [Memory v0.5.0](spec/MEMORY.md) stores immutable table snapshots in MORPH008. An incremental manifest reuses unchanged tables. Each MSID binds a generation to its parent.

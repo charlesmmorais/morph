@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.5.1 — Memory Temporal · Experimental
+
+- [Memory Temporal v0.5.1](spec/TEMPORAL.pt-BR.md) seleciona os fatos válidos em um instante conforme registrados em uma geração exata. A API Rust compara registros completos por chave I64. Os bytes do MORPH008 permanecem compatíveis.
+- Inclui busca por geração, validação de vigência, comparação de inserções, alterações e exclusões e linha do tempo bilíngue. [CI](https://github.com/charlesmmorais/morph/actions/runs/50727817930)
+
 ## 0.5.0 — Memory · Experimental
 
 - [Memory v0.5.0](spec/MEMORY.pt-BR.md) armazena snapshots imutáveis de tabelas no MORPH008. Um manifesto incremental reaproveita tabelas inalteradas. Cada MSID vincula uma geração à anterior.

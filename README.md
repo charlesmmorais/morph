@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> **v0.5.0 · Memory** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50727031897)
+> **v0.5.1 · Memory Temporal** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50727817930)
 
 ## Why MORPH?
 
@@ -35,6 +35,18 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Geospatial | Maps and geometries | Spatial regions |
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
+
+## What did we know on day 12?
+
+[Memory Temporal v0.5.1](spec/TEMPORAL.md) selects the facts valid at a given time as recorded in an exact generation. The Rust API compares complete rows by I64 key. MORPH008 bytes are unchanged.
+
+![Memory Temporal](assets/temporal.svg)
+
+[Interactive timeline · download and open locally](examples/temporal.html) · [Rust example](examples/temporal.rs)
+
+```sh
+cargo run --example temporal -- correction.morph
+```
 
 ## Table snapshots
 
@@ -138,7 +150,7 @@ cargo run -- transpose example.morph column.morph
 | 0.2 | Structure | Experimental code |
 | 0.3 | Identity | Experimental code |
 | 0.4 | Density | Experimental code |
-| 0.5 | Memory | Experimental table history, graph draft |
+| 0.5 | Memory | Experimental bitemporal tables, graph draft |
 | 0.6 | Horizon | Planned |
 | 0.7 | Evolution | Planned |
 | 0.8 | Dimensions | Planned |

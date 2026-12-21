@@ -40,6 +40,10 @@ Treat all file bytes as hostile. Validate bounds before allocation, reject overf
 
 Genesis through Density provide experimental table storage, compression, projection and identity. Remote access and adaptation remain planned. [Identity](../spec/IDENTITY.md) · [Vision](VISION.md)
 
+## Memory Temporal · v0.5.1
+
+[Memory Temporal v0.5.1](../spec/TEMPORAL.md) selects the facts valid at a given time as recorded in an exact generation. The Rust API compares complete rows by I64 key. MORPH008 bytes are unchanged. Commit order supplies transaction time. Application columns supply half-open validity intervals. Calendar commit timestamps and temporal indexes remain open.
+
 ## MORPH Graph · Memory v0.5
 
 [MORPH Graph](../spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.

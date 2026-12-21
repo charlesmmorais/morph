@@ -40,6 +40,10 @@ Tratar todos os bytes do arquivo como potencialmente hostis. Validar limites ant
 
 De Genesis a Density, há armazenamento experimental de tabelas, compressão, projeção e identidade. Acesso remoto e adaptação continuam planejados. [Identity](../spec/IDENTITY.pt-BR.md) · [Vision](VISION.pt-BR.md)
 
+## Memory Temporal · v0.5.1
+
+[Memory Temporal v0.5.1](../spec/TEMPORAL.pt-BR.md) seleciona os fatos válidos em um instante conforme registrados em uma geração exata. A API Rust compara registros completos por chave I64. Os bytes do MORPH008 permanecem compatíveis. A ordem de gravação define o tempo de transação. Colunas da aplicação definem intervalos de vigência com início inclusivo e fim exclusivo. Datas de gravação e índices temporais seguem em aberto.
+
 ## MORPH Graph · Memory v0.5
 
 [MORPH Graph](../spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.
