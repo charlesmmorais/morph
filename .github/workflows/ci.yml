@@ -17,3 +17,8 @@ jobs:
         env:
           MORPH_GOLDEN: golden.txt
       - run: cargo build --release
+      - run: cargo run --release --example benchmark_lab -- 10000 > benchmark.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ matrix.os }}
+          path: benchmark.csv
