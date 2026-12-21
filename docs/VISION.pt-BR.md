@@ -16,13 +16,13 @@ Tabelas, documentos hierárquicos, séries temporais, grafos, tensores, vetores,
 
 ![Identidade morfológica](../assets/identity.pt-BR.svg)
 
-Imagine dados gravados por linhas, reorganizados por colunas ou agrupados em segmentos híbridos. O conteúdo lógico permanece igual, mas os bytes físicos mudam. MLID identifica conteúdo lógico; MPID identifica bytes físicos; MSID identificará uma versão histórica. MLID = H(domínio lógico || perfil || versão canônica || C(D)); MPID = H(domínio físico || B(D,L)). Para uma transformação sem perdas, MLID é invariante, enquanto MPID normalmente muda se os bytes mudarem. Igualdade de hash não é prova matemática absoluta de igualdade, mas evidência criptográfica sujeita à resistência a colisões. Transformações com perdas que alteram valores criam outra identidade lógica.
+Imagine dados gravados por linhas, reorganizados por colunas ou agrupados em segmentos híbridos. O conteúdo lógico permanece igual, mas os bytes físicos mudam. MLID identifica conteúdo lógico; MPID identifica bytes físicos; MSID identifica uma versão histórica. MLID = H(domínio lógico || perfil || versão canônica || C(D)); MPID = H(domínio físico || B(D,L)). Para uma transformação sem perdas, MLID é invariante, enquanto MPID normalmente muda se os bytes mudarem. Igualdade de hash não é prova matemática absoluta de igualdade, mas evidência criptográfica sujeita à resistência a colisões. Transformações com perdas que alteram valores criam outra identidade lógica.
 
 A serialização canônica tabular preserva ordem, esquema, nulos, Unicode em bytes e bits IEEE 754. Outros perfis precisam definir igualdade explicitamente. Não confundir identidade com autenticação.
 
 ![Merkle](../assets/merkle.pt-BR.svg)
 
-Árvores Merkle fornecem uma fundação para futura verificação parcial, deduplicação e compartilhamento de segmentos. A raiz experimental atual não integra MLID; fronteiras canônicas, provas e snapshots estão pendentes.
+Árvores Merkle fornecem uma fundação para futura verificação parcial, deduplicação e compartilhamento de segmentos. A raiz experimental atual não integra MLID; fronteiras canônicas e provas estão pendentes.
 
 ## Morfologia e compressão
 
@@ -36,7 +36,7 @@ J(L) = S(L) + H × soma_q f(q) R(q,L) + W(L_atual,L). S é custo de armazenament
 
 ## Evolução e acesso
 
-Snapshots futuros compartilharão segmentos imutáveis e manifestos verificáveis. Acesso remoto por intervalos HTTP deverá fixar a versão do objeto. Integrar Rust, Python, JavaScript/WASM, Arrow, DataFusion e ferramentas de importação/exportação; são metas, não integrações disponíveis. Um banco de dados poderá usar MORPH como backend sem tornar o formato um SGBD.
+[Memory v0.5.0](../spec/MEMORY.pt-BR.md) armazena snapshots imutáveis de tabelas no MORPH008. Um manifesto incremental reaproveita tabelas inalteradas. Cada MSID vincula uma geração à anterior. Acesso remoto por intervalos HTTP deverá fixar a versão do objeto. Integrar Rust, Python, JavaScript/WASM, Arrow, DataFusion e ferramentas de importação/exportação; são metas, não integrações disponíveis. Um banco de dados poderá usar MORPH como backend sem tornar o formato um SGBD.
 
 ## Validação
 
@@ -44,7 +44,7 @@ Hipóteses: invariância lógica, redução de custo total sob cargas variáveis
 
 ## Estado
 
-Genesis, Structure, Identity e Density possuem código experimental para tabelas. A CLI tipada, o intercâmbio CSV/JSON e o fuzzing seguem em aberto. Memory é o próximo marco planejado. [Resultados](DENSITY-RESULTS.pt-BR.md).
+Genesis, Structure, Identity e Density possuem código experimental para tabelas. A CLI tipada, o intercâmbio CSV/JSON e o fuzzing seguem em aberto.  [Resultados](DENSITY-RESULTS.pt-BR.md).
 
 ## MORPH Graph · Memory v0.5
 

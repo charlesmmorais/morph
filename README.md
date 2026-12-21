@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> **v0.4.5 · Density Validation** · Experimental. CI passed on Ubuntu, Windows and macOS. [Measured results](docs/DENSITY-RESULTS.md).
+> **v0.5.0 · Memory** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50727031897)
 
 ## Why MORPH?
 
@@ -35,6 +35,18 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Geospatial | Maps and geometries | Spatial regions |
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
+
+## Table snapshots
+
+[Memory v0.5.0](spec/MEMORY.md) stores immutable table snapshots in MORPH008. An incremental manifest reuses unchanged tables. Each MSID binds a generation to its parent.
+
+![Memory](assets/memory.svg)
+
+Run the [example](examples/memory.rs) with a new path. The Rust library currently accepts MORPH002 tables only.
+
+```sh
+cargo run --example memory -- history.morph
+```
 
 ## Native graphs · Memory design draft
 
@@ -64,7 +76,7 @@ A group containing all fields favors full-record access; singleton groups enable
 
 ![Morphological identity](assets/identity.svg)
 
-Imagine the same data stored by rows, columns or hybrid groups. Physical bytes change, but logical content remains. MLID identifies content, MPID identifies bytes and MSID will identify history. Lossless transformations preserve MLID; byte changes normally change MPID.
+Imagine the same data stored by rows, columns or hybrid groups. Physical bytes change, but logical content remains. MLID identifies content, MPID identifies bytes and MSID identifies history. Lossless transformations preserve MLID; byte changes normally change MPID.
 
 ![Merkle tree](assets/merkle.svg)
 
@@ -84,11 +96,11 @@ The initial prototype implements a bounded binary container for rectangular sign
 
 The Structure library adds typed schemas, nullable values, grouped-field segments and seek-based projection. See [Structure specification](spec/STRUCTURE.md). The CLI still uses Genesis.
 
-The Identity library implements SHA-256 MLID and MPID, a profile interface and an experimental Merkle root. [Identity specification](spec/IDENTITY.md). MSID and Merkle proofs remain planned.
+The Identity library implements SHA-256 MLID and MPID, a profile interface and an experimental Merkle root. [Identity specification](spec/IDENTITY.md). Memory implements MSID. Merkle proofs remain planned.
 
 ## Quick start
 
-Requires stable Rust.
+Requires stable Rust 1.89+.
 
 ```sh
 cargo test
@@ -126,7 +138,7 @@ cargo run -- transpose example.morph column.morph
 | 0.2 | Structure | Experimental code |
 | 0.3 | Identity | Experimental code |
 | 0.4 | Density | Experimental code |
-| 0.5 | Memory | Graph specification drafted |
+| 0.5 | Memory | Experimental table history, graph draft |
 | 0.6 | Horizon | Planned |
 | 0.7 | Evolution | Planned |
 | 0.8 | Dimensions | Planned |

@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.4.5 · Density Validation** · Experimental. CI aprovada em Ubuntu, Windows e macOS. [Resultados medidos](docs/DENSITY-RESULTS.pt-BR.md).
+> **v0.5.0 · Memory** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50727031897)
 
 ## Por que MORPH?
 
@@ -35,6 +35,18 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Snapshots de tabelas
+
+[Memory v0.5.0](spec/MEMORY.pt-BR.md) armazena snapshots imutáveis de tabelas no MORPH008. Um manifesto incremental reaproveita tabelas inalteradas. Cada MSID vincula uma geração à anterior.
+
+![Memory](assets/memory.pt-BR.svg)
+
+Execute o [exemplo](examples/memory.rs) com um caminho novo. A biblioteca Rust aceita apenas tabelas MORPH002 no histórico.
+
+```sh
+cargo run --example memory -- history.morph
+```
 
 ## Grafos nativos · Proposta para Memory
 
@@ -64,7 +76,7 @@ Um grupo com todos os campos favorece acesso a registros completos; grupos unit�
 
 ![Identidade morfológica](assets/identity.pt-BR.svg)
 
-Imagine os mesmos dados armazenados por linhas, colunas ou grupos híbridos. Os bytes físicos mudam, mas o conteúdo lógico permanece. MLID identifica conteúdo, MPID identifica bytes e MSID identificará o histórico. Transformações sem perdas preservam MLID; alterações nos bytes normalmente mudam MPID.
+Imagine os mesmos dados armazenados por linhas, colunas ou grupos híbridos. Os bytes físicos mudam, mas o conteúdo lógico permanece. MLID identifica conteúdo, MPID identifica bytes e MSID identifica o histórico. Transformações sem perdas preservam MLID; alterações nos bytes normalmente mudam MPID.
 
 ![Árvore de Merkle](assets/merkle.pt-BR.svg)
 
@@ -84,11 +96,11 @@ O protótipo inicial implementa um contêiner binário limitado para conjuntos r
 
 A biblioteca Structure acrescenta esquemas tipados, valores nulos, segmentos por grupos de campos e projeção por seek. Consulte a [especificação Structure](spec/STRUCTURE.pt-BR.md). A CLI ainda utiliza Genesis.
 
-A biblioteca Identity implementa MLID e MPID com SHA-256, interface de perfis e raiz Merkle experimental. [Especificação Identity](spec/IDENTITY.pt-BR.md). MSID e provas Merkle permanecem planejados.
+A biblioteca Identity implementa MLID e MPID com SHA-256, interface de perfis e raiz Merkle experimental. [Especificação Identity](spec/IDENTITY.pt-BR.md). Memory implementa o MSID. Provas Merkle permanecem planejadas.
 
 ## Início rápido
 
-Requer Rust estável.
+Requer Rust estável 1.89+.
 
 ```sh
 cargo test
@@ -129,7 +141,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.2 | Structure | Código experimental |
 | 0.3 | Identity | Código experimental |
 | 0.4 | Density | Código experimental |
-| 0.5 | Memory | Especificação preliminar de grafos |
+| 0.5 | Memory | Histórico tabular experimental, proposta de grafos |
 | 0.6 | Horizon | Planejado |
 | 0.7 | Evolution | Planejado |
 | 0.8 | Dimensions | Planejado |

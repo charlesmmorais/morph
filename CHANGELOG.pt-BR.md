@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.5.0 — Memory · Experimental
+
+- [Memory v0.5.0](spec/MEMORY.pt-BR.md) armazena snapshots imutáveis de tabelas no MORPH008. Um manifesto incremental reaproveita tabelas inalteradas. Cada MSID vincula uma geração à anterior.
+- Escritor exclusivo, abertura estrita, recuperação explícita do prefixo e vetor binário independente. [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50727031897)
+
 ## 0.5 Memory · Projeto preliminar, sem lançamento
 
 - [MORPH Graph](spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.

@@ -16,13 +16,13 @@ Tables, hierarchical documents, time series, graphs, tensors, vectors, geometrie
 
 ![Morphological identity](../assets/identity.svg)
 
-Imagine data written by rows, reorganized by columns or grouped into hybrid segments. Logical content remains unchanged while physical bytes change. MLID identifies logical content; MPID identifies physical bytes; MSID will identify a historical version. MLID = H(logical domain || profile || canonical version || C(D)); MPID = H(physical domain || B(D,L)). For lossless transformation MLID is invariant, while MPID normally changes when bytes change. Hash equality is cryptographic evidence subject to collision resistance, not absolute mathematical proof of equality. Lossy transformations that change values create a different logical identity.
+Imagine data written by rows, reorganized by columns or grouped into hybrid segments. Logical content remains unchanged while physical bytes change. MLID identifies logical content; MPID identifies physical bytes; MSID identifies a historical version. MLID = H(logical domain || profile || canonical version || C(D)); MPID = H(physical domain || B(D,L)). For lossless transformation MLID is invariant, while MPID normally changes when bytes change. Hash equality is cryptographic evidence subject to collision resistance, not absolute mathematical proof of equality. Lossy transformations that change values create a different logical identity.
 
 Tabular canonical serialization preserves ordering, schema, nulls, Unicode bytes and IEEE 754 bits. Other profiles must define equality explicitly. Identity is not authentication.
 
 ![Merkle](../assets/merkle.svg)
 
-Merkle trees provide a foundation for future partial verification, deduplication and segment sharing. The current experimental root is not part of MLID; canonical boundaries, proofs and snapshots remain pending.
+Merkle trees provide a foundation for future partial verification, deduplication and segment sharing. The current experimental root is not part of MLID; canonical boundaries and proofs remain pending.
 
 ## Morphology and compression
 
@@ -36,7 +36,7 @@ J(L) = S(L) + H × sum_q f(q) R(q,L) + W(L_current,L). S is storage cost, H hori
 
 ## Evolution and access
 
-Future snapshots share immutable segments and verifiable manifests. HTTP range access must pin the object version. Integrate Rust, Python, JavaScript/WASM, Arrow, DataFusion and import/export tools; these are targets, not available integrations. A database may use MORPH as a backend without turning the format into a DBMS.
+[Memory v0.5.0](../spec/MEMORY.md) stores immutable table snapshots in MORPH008. An incremental manifest reuses unchanged tables. Each MSID binds a generation to its parent. HTTP range access must pin the object version. Integrate Rust, Python, JavaScript/WASM, Arrow, DataFusion and import/export tools; these are targets, not available integrations. A database may use MORPH as a backend without turning the format into a DBMS.
 
 ## Validation
 
@@ -44,7 +44,7 @@ Hypotheses: logical invariance, lower total cost under changing workloads and sn
 
 ## Status
 
-Genesis, Structure, Identity and Density have experimental table implementations. The typed CLI, CSV/JSON interchange and fuzzing remain open. Memory is the next planned milestone. [Results](DENSITY-RESULTS.md).
+Genesis, Structure, Identity and Density have experimental table implementations. The typed CLI, CSV/JSON interchange and fuzzing remain open.  [Results](DENSITY-RESULTS.md).
 
 ## MORPH Graph · Memory v0.5
 

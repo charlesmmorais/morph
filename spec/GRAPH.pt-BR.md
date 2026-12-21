@@ -85,7 +85,7 @@ Cada descritor de segmento deve identificar bytes imutáveis, layout, intervalo 
 | C | Reutiliza os segmentos de B | Revisão 2 | MLID do grafo preservado, MLID do documento alterado |
 | D | Remove a referência a 42 | Excluído | MLID do grafo alterado |
 
-Excluir 42 em C mantendo a referência deve falhar. Grave e verifique os novos segmentos, garanta sua persistência e só então publique o manifesto completo com a referência ao ancestral. Após uma interrupção, recupere a última geração válida e completa. Preserve segmentos alcançáveis por snapshots anteriores. A identidade do snapshot (MSID) deve distinguir gerações mesmo quando o MLID do grafo permanece igual. O formato binário do MSID e o protocolo de recuperação continuam em desenvolvimento no marco Memory.
+Excluir 42 em C mantendo a referência deve falhar. Grave e verifique os novos segmentos, garanta sua persistência e só então publique o manifesto completo com a referência ao ancestral. Após uma interrupção, recupere a última geração válida e completa. Preserve segmentos alcançáveis por snapshots anteriores. A identidade do snapshot (MSID) deve distinguir gerações mesmo quando o MLID do grafo permanece igual. [Memory v0.5.0](MEMORY.pt-BR.md) define o formato binário e a recuperação para tabelas. A integração com grafos segue planejada.
 
 ## 5. Verificações reproduzíveis e critérios de aceitação
 

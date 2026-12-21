@@ -30,7 +30,7 @@ Estimate total cost over a horizon H: J(L)=storage_cost(L)+sum_q frequency(q)*H*
 
 ## Publication and recovery
 
-Future snapshots use append-only segments and checksummed manifests. Commit records are published only after data durability; recovery selects the latest valid complete generation. Single-writer locking and reader snapshot isolation are design goals, not implemented guarantees. Remote reads require immutable object versions or conditional range requests to avoid mixing generations.
+[Memory v0.5.0](../spec/MEMORY.md) stores immutable table snapshots in MORPH008. An incremental manifest reuses unchanged tables. Each MSID binds a generation to its parent. Store takes an exclusive cooperative lock. Two file syncs separate data persistence from the commit marker. Explicit recovery reads the verified prefix. Concurrent readers remain future work. Remote reads must pin object versions.
 
 ## Threat model
 
@@ -38,7 +38,7 @@ Treat all file bytes as hostile. Validate bounds before allocation, reject overf
 
 ## Scope and status
 
-Genesis through Density provide experimental table storage, compression, projection and identity. Snapshot manifests, remote access and adaptation remain planned. [Identity](../spec/IDENTITY.md) · [Vision](VISION.md)
+Genesis through Density provide experimental table storage, compression, projection and identity. Remote access and adaptation remain planned. [Identity](../spec/IDENTITY.md) · [Vision](VISION.md)
 
 ## MORPH Graph · Memory v0.5
 

@@ -6,7 +6,7 @@
 - M01 Structure: typed schema, field IDs, independent segments and projection.
 - M02 Identity: canonical serialization, cryptographic hashes, golden vectors.
 - M03 Density: bounded codecs and measured selection.
-- M04 Memory: immutable manifests, snapshots, crash-injection tests. [MORPH Graph](spec/GRAPH.md) profile specification and snapshot invariants.
+- M04 [Memory v0.5.0](spec/MEMORY.md) stores immutable table snapshots in MORPH008. An incremental manifest reuses unchanged tables. Each MSID binds a generation to its parent. Next, validate power loss and compaction. [MORPH Graph](spec/GRAPH.md) profile specification and snapshot invariants.
 - M05 Horizon: range reads and consistency checks.
 - M06 Evolution: workload traces, cost model, adaptation and comparative benchmarks.
 - M07 Dimensions: evaluate nested and multidimensional profiles. Target graph reader, writer, CSR/CSC and independent conformance tests.

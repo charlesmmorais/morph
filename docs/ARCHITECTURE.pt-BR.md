@@ -30,7 +30,7 @@ Estimar o custo total em um horizonte H: J(L)=custo_armazenamento(L)+sum_q frequ
 
 ## Publicação e recuperação
 
-Snapshots futuros utilizam segmentos somente de acréscimo e manifestos com somas de verificação. Registros de commit são publicados apenas após a persistência durável dos dados; a recuperação seleciona a geração completa válida mais recente. Bloqueio de escritor único e isolamento de snapshots para leitores são objetivos, não garantias implementadas. Leituras remotas exigem versões imutáveis de objetos ou requisições condicionais por intervalos para evitar misturar gerações.
+[Memory v0.5.0](../spec/MEMORY.pt-BR.md) armazena snapshots imutáveis de tabelas no MORPH008. Um manifesto incremental reaproveita tabelas inalteradas. Cada MSID vincula uma geração à anterior. Store mantém bloqueio exclusivo cooperativo. Duas sincronizações separam a persistência dos dados da publicação do marcador. A recuperação explícita lê o prefixo verificado. Leitores simultâneos continuam planejados. Leituras remotas devem fixar a versão do objeto.
 
 ## Modelo de ameaças
 
@@ -38,7 +38,7 @@ Tratar todos os bytes do arquivo como potencialmente hostis. Validar limites ant
 
 ## Escopo e estado
 
-De Genesis a Density, há armazenamento experimental de tabelas, compressão, projeção e identidade. Manifestos de snapshots, acesso remoto e adaptação continuam planejados. [Identity](../spec/IDENTITY.pt-BR.md) · [Vision](VISION.pt-BR.md)
+De Genesis a Density, há armazenamento experimental de tabelas, compressão, projeção e identidade. Acesso remoto e adaptação continuam planejados. [Identity](../spec/IDENTITY.pt-BR.md) · [Vision](VISION.pt-BR.md)
 
 ## MORPH Graph · Memory v0.5
 

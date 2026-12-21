@@ -15,7 +15,7 @@ Leaf = SHA-256("MORPH:LEAF:v1\0" || chunk). Node = SHA-256("MORPH:NODE:v1\0" || 
 
 ## Security and validation
 
-Verify MLID and MPID against trusted expected values; the source must remain immutable during reading. Hashes do not authenticate authorship. MSID, Merkle proofs, embedded hashes and snapshots are future work. Invariance, content mutation and Merkle ordering tests are included; execution is not confirmed. Table profile retains Structure limits.
+Verify MLID and MPID against trusted expected values; the source must remain immutable during reading. Hashes do not authenticate authorship. [Memory v0.5.0](MEMORY.md) stores immutable table snapshots in MORPH008. An incremental manifest reuses unchanged tables. Each MSID binds a generation to its parent. Merkle proofs remain planned. Invariance, content mutation and Merkle ordering tests are included; execution is not confirmed. Table profile retains Structure limits.
 
 ## Visual explanation
 

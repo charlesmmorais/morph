@@ -85,7 +85,7 @@ Each segment descriptor must identify immutable bytes, layout, range and physica
 | C | Reuse B segments | Revision 2 | Graph MLID stays fixed, document MLID changes |
 | D | Remove reference to 42 | Removed | Graph MLID changes |
 
-Deleting 42 in C while retaining the reference must fail. Write and verify new segments, make them durable, then publish a complete manifest with its parent reference. After interruption, recover the last complete valid generation. Preserve segments reachable from older snapshots. Snapshot identity (MSID) must distinguish generations even if graph MLID stays fixed. Its byte format and recovery protocol remain Memory design work.
+Deleting 42 in C while retaining the reference must fail. Write and verify new segments, make them durable, then publish a complete manifest with its parent reference. After interruption, recover the last complete valid generation. Preserve segments reachable from older snapshots. Snapshot identity (MSID) must distinguish generations even if graph MLID stays fixed. [Memory v0.5.0](MEMORY.md) defines the wire format and recovery for tables. Graph integration is still planned.
 
 ## 5. Reproducible checks and acceptance
 

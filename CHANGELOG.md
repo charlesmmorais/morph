@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 — Memory · Experimental
+
+- [Memory v0.5.0](spec/MEMORY.md) stores immutable table snapshots in MORPH008. An incremental manifest reuses unchanged tables. Each MSID binds a generation to its parent.
+- Exclusive writer, strict reopen, explicit prefix recovery and an independent wire fixture. [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50727031897)
+
 ## 0.5 Memory · Design only, unreleased
 
 - [MORPH Graph](spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.
