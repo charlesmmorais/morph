@@ -2,6 +2,7 @@
 pub mod structure;
 pub mod identity;
 pub mod memory;
+pub mod temporal;
 pub mod density;
 pub mod semantic;
 use std::io::{self, Read, Write};
