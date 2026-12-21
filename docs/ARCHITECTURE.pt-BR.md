@@ -22,7 +22,7 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 
 Um manifesto mapeia intervalos lógicos de linhas e identificadores estáveis de campos para segmentos físicos. Cada segmento pode utilizar layout por linhas, colunas ou grupos de campos. Um layout é uma partição dos campos em grupos disjuntos, com ordenação definida dentro de cada grupo. Os segmentos são imutáveis após publicação. Leitores projetam os campos solicitados e reconstituem a ordem das linhas. Os codecs futuros operam independentemente por segmento.
 
-Propõe-se a identidade canônica como SHA-256 sobre o esquema canônico e o fluxo ordenado de células canônicas, com separação de domínios. Prefixos de comprimento, marcadores de nulos, ordem fixa de bytes e semântica exata de ponto flutuante devem ser especificados antes da implementação. Resumos físicos cobrem separadamente os bytes codificados. A identidade do snapshot inclui referências ao ancestral e ao manifesto, distinguindo-se da identidade do conteúdo. Folhas Merkle devem usar fronteiras lógicas independentes da segmentação física. Transformações com perdas criam nova identidade lógica.
+undefined como SHA-256 sobre o esquema canônico e o fluxo ordenado de células canônicas, com separação de domínios. Prefixos de comprimento, marcadores de nulos, ordem fixa de bytes e semântica exata de ponto flutuante devem ser especificados antes da implementação. Resumos físicos cobrem separadamente os bytes codificados. A identidade do snapshot inclui referências ao ancestral e ao manifesto, distinguindo-se da identidade do conteúdo. Folhas Merkle devem usar fronteiras lógicas independentes da segmentação física. Transformações com perdas criam nova identidade lógica.
 
 ## Adaptação
 
@@ -36,6 +36,6 @@ Snapshots futuros utilizam segmentos somente de acréscimo e manifestos com soma
 
 Tratar todos os bytes do arquivo como potencialmente hostis. Validar limites antes de alocar memória, rejeitar estouros aritméticos e codecs não suportados, limitar descompressão e recursão e testar leitores com fuzzing. Hashes detectam corrupção, mas não autenticam um publicador não confiável sem raiz confiável ou assinatura. Snapshots históricos podem preservar informações sensíveis excluídas; são necessárias políticas explícitas de retenção e compactação.
 
-## Escopo
+## Escopo e estado
 
-Genesis é um perfil pequeno de inteiros de largura fixa. Esquemas gerais, manifestos de segmentos, identidade criptográfica, compressão, E/S remota e adaptação são marcos posteriores. Não há alegações de SQL, ACID ou modelo universal de dados.
+Genesis, Structure e Identity possuem código experimental: esquema tabular tipado, grupos físicos, projeção seletiva, MLID/MPID e raiz Merkle. Manifestos de snapshots, compressão, E/S remota e adaptação permanecem futuros. Não é SGBD. Consulte [visão consolidada](VISION.pt-BR.md) e [Identity](../spec/IDENTITY.pt-BR.md). Compilação não confirmada.
