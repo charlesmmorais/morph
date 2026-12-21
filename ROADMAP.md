@@ -16,3 +16,7 @@
 Every milestone requires tests, specification changes, documented limitations and reproducible evidence. No dates or performance guarantees are implied.
 
 Universality is cross-cutting: define profile contracts from M02; progressively validate documents, time series, graphs, tensors, vectors, geometries, sparse matrices and binary objects with profile-specific conformance criteria. M07 does not imply complete universal support.
+
+## Outstanding work before Density
+
+Confirm Genesis/Structure/Identity CI and tests; add independent vectors, fuzzing, typed CLI, CSV/JSON import/export and initial benchmarks. Code publication does not close a milestone. [Consolidated vision](docs/VISION.md).
