@@ -8,7 +8,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> Estado: Benchmark Lab (0.3.2 em desenvolvimento). Não recomendado para produção. Não há alegação de superioridade de desempenho ou originalidade científica comprovada.
+> Estado: Density (0.4.0 em desenvolvimento). Experimental.
 
 ## Por que MORPH?
 
@@ -88,6 +88,8 @@ cargo run -- transpose example.morph column.morph
 ```
 
 ## Documentação
+
+- [Density: compressão experimental](spec/DENSITY.pt-BR.md)
 
 - [Benchmark Lab e experimentos](docs/BENCHMARK.pt-BR.md)
 
