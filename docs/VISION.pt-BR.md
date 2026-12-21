@@ -32,7 +32,7 @@ Linhas favorecem registros completos; colunas favorecem projeções estreitas; g
 
 ## Modelo de decisão
 
-J(L) = S(L) + H × soma_q f(q) R(q,L) + W(L_atual,L). S é custo de armazenamento, H horizonte, f frequência, R custo de leitura e W custo de transformação. Todos em unidades comparáveis. Escolher uma morfologia somente se a economia esperada superar a incerteza; incluir histerese, cooldown, CPU, memória, tráfego e energia quando mensurável. A adaptação automática ainda não existe.
+J(L) = S(L) + H × soma_q f(q) R(q,L) + W(L_atual,L). S é custo de armazenamento, H horizonte, f frequência, R custo de leitura e W custo de transformação. Todos em unidades comparáveis. Escolher uma morfologia somente se a economia esperada superar a incerteza; incluir histerese, cooldown, CPU, memória, tráfego e energia quando mensurável. O Evolution seleciona o layout físico de tabelas MORPH002.
 
 ## Evolução e acesso
 
@@ -83,3 +83,11 @@ O grafo armazena um ID de objeto estável. O snapshot determina qual revisão de
 ![Horizon Intelligence](../assets/intelligence.pt-BR.svg)
 
 [EXP-006](EXP-006.pt-BR.md) retornou as mesmas 256 linhas com **8 requisições separadas, 4 agrupadas ou 0 com o cache quente** após a abertura. A união com lacunas transferiu 25% mais bytes.
+
+## Evolution · v0.7.0
+
+[Evolution v0.7.0](../spec/EVOLUTION.pt-BR.md) usa as projeções observadas para escolher entre o layout atual, linhas, colunas e grupos de campos lidos juntos. Só devolve uma cópia MORPH002 verificada quando a economia estimada cobre a reescrita e uma margem de segurança, respeitado o intervalo entre mudanças. A origem permanece intacta. Uma leitura menor pode ser um investimento ruim quando a carga dura pouco. Manter o layout atual é uma decisão válida.
+
+![Evolution](../assets/evolution.pt-BR.svg)
+
+[EXP-007](EXP-007.pt-BR.md) mediu **66,5% menos bytes lidos** para pares frequentes e **83,1% menos** para campos isolados. Para um par raro, manter o original custou menos. O ensaio mede leituras da aplicação em memória.

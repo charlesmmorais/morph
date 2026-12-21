@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> **v0.6.1 · Horizon Intelligence** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.7.0 · Evolution** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Why MORPH?
 
@@ -35,6 +35,21 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Geospatial | Maps and geometries | Spatial regions |
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
+
+## Evolution · v0.7.0
+
+[Evolution v0.7.0](spec/EVOLUTION.md) uses observed projections to choose between the current layout, rows, columns and groups of fields read together. It returns a verified MORPH002 copy only when the estimated savings cover rewriting and a safety margin, subject to a cooldown. The source stays intact.
+
+![Evolution](assets/evolution.svg)
+
+[EXP-007](docs/EXP-007.md) measured **66.5% fewer bytes read** for repeated pairs and **83.1% fewer** for isolated fields. For a rare pair, keeping the original cost less. The experiment measures application reads in memory.
+
+![EXP-007](assets/exp007.svg)
+
+```sh
+cargo test --test evolution
+cargo run --release --example evolution_lab
+```
 
 ## Horizon Intelligence · v0.6.1
 
@@ -145,7 +160,7 @@ An edge list, CSR and CSC share one logical identity when every vertex, edge and
 
 ![Row, column and grouped layouts](assets/morphologies.svg)
 
-A group containing all fields favors full-record access; singleton groups enable column projection; hybrid groups combine frequently co-accessed fields. The Structure library already permits these three organizations for tables. Automatic selection remains planned.
+A group containing all fields favors full-record access; singleton groups enable column projection; hybrid groups combine frequently co-accessed fields. The Structure library already permits these three organizations for tables. Evolution selects a physical layout for MORPH002 tables.
 
 ## The principle of morphological identity
 
@@ -161,7 +176,7 @@ The experimental Merkle root prepares partial verification and segment sharing; 
 
 The vision distinguishes logical identity (MLID), physical identity (MPID) and historical snapshot identity. Lossless transformation should preserve MLID even when MPID changes. Canonical serialization is profile-specific; graph equality, document ordering and numeric semantics must not be silently assumed.
 
-The adaptive engine should minimize total cost: storage + expected reads + rewriting. Adaptation occurs only when expected savings exceed an uncertainty margin. These hypotheses will be evaluated experimentally, including transformation costs.
+The planner accounts for storage, bytes read, group accesses, decoded cells, peak group size and rewrite cost. Logical identity is checked before and after conversion.
 
 ## Architecture
 
@@ -215,7 +230,7 @@ cargo run -- transpose example.morph column.morph
 | 0.4 | Density | Experimental code |
 | 0.5 | Memory | Experimental merges, branches and bitemporal tables, graph draft |
 | 0.6.1 | Horizon Intelligence | Experimental range reads |
-| 0.7 | Evolution | Planned |
+| 0.7.0 | Evolution | Experimental layout selection |
 | 0.8 | Dimensions | Planned |
 | 0.9 | Bridge | Planned |
 | 1.0 | Morph | Future stable specification |

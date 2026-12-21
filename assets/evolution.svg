@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410" role="img"><title>Evolution  /  Same table, different reads</title><rect width="960" height="410" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">Evolution  /  Same table, different reads</text>
+<text x="36" y="88" fill="#b0c1d8" font-size="18" text-anchor="start">20 projections per window   •   1,000 rows   •   6 fields</text>
+<text x="36" y="148" fill="#f4f8ff" font-size="20" text-anchor="start">Before</text>
+<text x="36" y="174" fill="#b0c1d8" font-size="16" text-anchor="start">One group</text>
+<rect x="222" y="116" width="696" height="74" rx="6" fill="#334967"/><text x="280" y="161" fill="white" font-size="22" text-anchor="middle">f1</text>
+<text x="396" y="161" fill="white" font-size="22" text-anchor="middle">f2</text>
+<text x="512" y="161" fill="white" font-size="22" text-anchor="middle">f3</text>
+<text x="628" y="161" fill="white" font-size="22" text-anchor="middle">f4</text>
+<text x="744" y="161" fill="white" font-size="22" text-anchor="middle">f5</text>
+<text x="860" y="161" fill="white" font-size="22" text-anchor="middle">f6</text>
+<text x="36" y="254" fill="#f4f8ff" font-size="20" text-anchor="start">After</text>
+<text x="36" y="280" fill="#b0c1d8" font-size="16" text-anchor="start">Three groups</text>
+<rect x="222" y="218" width="226" height="72" rx="6" fill="#60e4ca"/><text x="335" y="262" fill="#101b2c" font-size="22" text-anchor="middle">f1    f2</text>
+<text x="335" y="322" fill="#60e4ca" font-size="18" text-anchor="middle">12 reads</text>
+<rect x="456" y="218" width="226" height="72" rx="6" fill="#7dbaff"/><text x="569" y="262" fill="#101b2c" font-size="22" text-anchor="middle">f3    f4</text>
+<text x="569" y="322" fill="#7dbaff" font-size="18" text-anchor="middle">6 reads</text>
+<rect x="690" y="218" width="226" height="72" rx="6" fill="#f3bc6f"/><text x="803" y="262" fill="#101b2c" font-size="22" text-anchor="middle">f5    f6</text>
+<text x="803" y="322" fill="#f3bc6f" font-size="18" text-anchor="middle">2 reads</text>
+<text x="36" y="379" fill="#60e4ca" font-size="20" text-anchor="start">A new physical ID (MPID)   /   The logical ID (MLID) stays the same</text>
+</g></svg>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — Evolution · Experimental
+
+- [Evolution v0.7.0](spec/EVOLUTION.md) uses observed projections to choose between the current layout, rows, columns and groups of fields read together. It returns a verified MORPH002 copy only when the estimated savings cover rewriting and a safety margin, subject to a cooldown. The source stays intact.
+- [EXP-007](docs/EXP-007.md) measured **66.5% fewer bytes read** for repeated pairs and **83.1% fewer** for isolated fields. For a rare pair, keeping the original cost less. The experiment measures application reads in memory.
+- 56 tests passed on Ubuntu, Windows and macOS. All three reproduced the same 16 CSV rows. [CI](https://github.com/charlesmmorais/morph/actions/runs/50805601291)
+
 ## 0.6.1 — Horizon Intelligence · Experimental
 
 - [Horizon Intelligence v0.6.1](spec/INTELLIGENCE.md) combines nested AND/OR filters, a verified page cache, range merging and optional parallel HTTP reads. MORPH011 files remain compatible.

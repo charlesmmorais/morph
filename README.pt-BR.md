@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.6.1 · Horizon Intelligence** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.7.0 · Evolution** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Por que MORPH?
 
@@ -35,6 +35,21 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Evolution · v0.7.0
+
+[Evolution v0.7.0](spec/EVOLUTION.pt-BR.md) usa as projeções observadas para escolher entre o layout atual, linhas, colunas e grupos de campos lidos juntos. Só devolve uma cópia MORPH002 verificada quando a economia estimada cobre a reescrita e uma margem de segurança, respeitado o intervalo entre mudanças. A origem permanece intacta.
+
+![Evolution](assets/evolution.pt-BR.svg)
+
+[EXP-007](docs/EXP-007.pt-BR.md) mediu **66,5% menos bytes lidos** para pares frequentes e **83,1% menos** para campos isolados. Para um par raro, manter o original custou menos. O ensaio mede leituras da aplicação em memória.
+
+![EXP-007](assets/exp007.pt-BR.svg)
+
+```sh
+cargo test --test evolution
+cargo run --release --example evolution_lab
+```
 
 ## Horizon Intelligence · v0.6.1
 
@@ -145,7 +160,7 @@ Lista de arestas, CSR e CSC compartilham uma identidade lógica quando a convers
 
 ![Layouts por linhas, colunas e grupos](assets/morphologies.pt-BR.svg)
 
-Um grupo com todos os campos favorece acesso a registros completos; grupos unitários permitem projeção colunar; grupos híbridos reúnem campos frequentemente consultados juntos. A biblioteca Structure já permite definir essas três organizações para tabelas. A seleção automática permanece planejada.
+Um grupo com todos os campos favorece acesso a registros completos; grupos unitários permitem projeção colunar; grupos híbridos reúnem campos frequentemente consultados juntos. A biblioteca Structure já permite definir essas três organizações para tabelas. O Evolution seleciona o layout físico de tabelas MORPH002.
 
 ## O princípio da identidade morfológica
 
@@ -161,7 +176,7 @@ A raiz Merkle experimental prepara a verificação parcial e o compartilhamento 
 
 A visão distingue identidade lógica (MLID), identidade física (MPID) e identidade histórica de snapshots. Uma transformação sem perdas deve preservar MLID mesmo quando MPID muda. A serialização canônica será específica de cada perfil; igualdade de grafos, ordem de documentos e semântica numérica não serão presumidas.
 
-O motor adaptativo deverá minimizar o custo total: armazenamento + leituras previstas + reescrita. A adaptação somente ocorrerá quando a economia esperada superar a margem de incerteza. Essas hipóteses serão avaliadas experimentalmente, incluindo custos de transformação.
+O planejador considera armazenamento, bytes lidos, acessos a grupos, células decodificadas, tamanho do maior grupo acessado e custo de reescrita. A identidade lógica é verificada antes e depois da conversão.
 
 ## Arquitetura
 
@@ -218,7 +233,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.4 | Density | Código experimental |
 | 0.5 | Memory | Mesclagens, ramos e tabelas bitemporais experimentais, proposta de grafos |
 | 0.6.1 | Horizon Intelligence | Leituras experimentais por intervalo |
-| 0.7 | Evolution | Planejado |
+| 0.7.0 | Evolution | Seleção experimental de layout |
 | 0.8 | Dimensions | Planejado |
 | 0.9 | Bridge | Planejado |
 | 1.0 | Morph | Especificação estável futura |

@@ -32,7 +32,7 @@ Rows favor complete records; columns favor narrow projections; hybrid groups com
 
 ## Decision model
 
-J(L) = S(L) + H × sum_q f(q) R(q,L) + W(L_current,L). S is storage cost, H horizon, f frequency, R read cost and W transformation cost. All terms use comparable units. Select a morphology only if expected savings exceed uncertainty; include hysteresis, cooldown, CPU, memory, traffic and energy when measurable. Automatic adaptation is not implemented.
+J(L) = S(L) + H × sum_q f(q) R(q,L) + W(L_current,L). S is storage cost, H horizon, f frequency, R read cost and W transformation cost. All terms use comparable units. Select a morphology only if expected savings exceed uncertainty; include hysteresis, cooldown, CPU, memory, traffic and energy when measurable. Evolution selects a physical layout for MORPH002 tables.
 
 ## Evolution and access
 
@@ -83,3 +83,11 @@ The graph stores a stable object ID. The snapshot determines which revision of t
 ![Horizon Intelligence](../assets/intelligence.svg)
 
 [EXP-006](EXP-006.md) returned the same 256 rows with **8 separate requests, 4 merged requests or 0 with a warm cache** after opening. Merging across gaps transferred 25% more bytes.
+
+## Evolution · v0.7.0
+
+[Evolution v0.7.0](../spec/EVOLUTION.md) uses observed projections to choose between the current layout, rows, columns and groups of fields read together. It returns a verified MORPH002 copy only when the estimated savings cover rewriting and a safety margin, subject to a cooldown. The source stays intact. A smaller read can be a poor investment when a workload is short-lived. Keeping the current layout is a valid outcome.
+
+![Evolution](../assets/evolution.svg)
+
+[EXP-007](EXP-007.md) measured **66.5% fewer bytes read** for repeated pairs and **83.1% fewer** for isolated fields. For a rare pair, keeping the original cost less. The experiment measures application reads in memory.

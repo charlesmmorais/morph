@@ -38,7 +38,7 @@ Treat all file bytes as hostile. Validate bounds before allocation, reject overf
 
 ## Scope and status
 
-Genesis through Density provide experimental table storage, compression, projection and identity. Horizon adds remote range reads. Adaptation remains planned. [Identity](../spec/IDENTITY.md) · [Vision](VISION.md)
+Genesis through Density provide experimental table storage, compression, projection and identity. Horizon adds remote range reads. Evolution selects a physical layout for MORPH002 tables. [Identity](../spec/IDENTITY.md) · [Vision](VISION.md)
 
 ## Memory Temporal · v0.5.1
 
@@ -77,3 +77,11 @@ The graph stores a stable object ID. The snapshot determines which revision of t
 ![Horizon Intelligence](../assets/intelligence.svg)
 
 [EXP-006](EXP-006.md) returned the same 256 rows with **8 separate requests, 4 merged requests or 0 with a warm cache** after opening. Merging across gaps transferred 25% more bytes.
+
+## Evolution · v0.7.0
+
+[Evolution v0.7.0](../spec/EVOLUTION.md) uses observed projections to choose between the current layout, rows, columns and groups of fields read together. It returns a verified MORPH002 copy only when the estimated savings cover rewriting and a safety margin, subject to a cooldown. The source stays intact. The application owns the observation window, trusted MLID, last adoption epoch and publication step. A rewrite changes physical identity while preserving the ordered typed table.
+
+![Evolution](../assets/evolution.svg)
+
+[EXP-007](EXP-007.md) measured **66.5% fewer bytes read** for repeated pairs and **83.1% fewer** for isolated fields. For a rare pair, keeping the original cost less. The experiment measures application reads in memory.

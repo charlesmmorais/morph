@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="388" viewBox="0 0 960 388" role="img"><title>EXP-007  /  Quando compensa reescrever?</title><rect width="960" height="388" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">EXP-007  /  Quando compensa reescrever?</text>
+<text x="36" y="90" fill="#b0c1d8" font-size="17" text-anchor="start">Custo estimado em quatro janelas. Cada linha usa o custo original como base.</text>
+<text x="36" y="146" fill="#f4f8ff" font-size="18" text-anchor="start">Linhas completas</text>
+<rect x="244" y="126" width="385" height="26" rx="6" fill="#344963"/><rect x="244" y="126" width="385" height="26" rx="6" fill="#7dbaff"/><text x="648" y="146" fill="#f4f8ff" font-size="18" text-anchor="start">100,0%</text>
+<text x="754" y="146" fill="#f4f8ff" font-size="18" text-anchor="start">Manter</text>
+<text x="36" y="198" fill="#f4f8ff" font-size="18" text-anchor="start">Campos isolados</text>
+<rect x="244" y="178" width="385" height="26" rx="6" fill="#344963"/><rect x="244" y="178" width="84" height="26" rx="6" fill="#60e4ca"/><text x="648" y="198" fill="#f4f8ff" font-size="18" text-anchor="start">21,7%</text>
+<text x="754" y="198" fill="#f4f8ff" font-size="18" text-anchor="start">Colunas</text>
+<text x="36" y="250" fill="#f4f8ff" font-size="18" text-anchor="start">Pares</text>
+<rect x="244" y="230" width="385" height="26" rx="6" fill="#344963"/><rect x="244" y="230" width="150" height="26" rx="6" fill="#60e4ca"/><text x="648" y="250" fill="#f4f8ff" font-size="18" text-anchor="start">38,9%</text>
+<text x="754" y="250" fill="#f4f8ff" font-size="18" text-anchor="start">Pares</text>
+<text x="36" y="302" fill="#f4f8ff" font-size="18" text-anchor="start">Um único par</text>
+<rect x="244" y="282" width="385" height="26" rx="6" fill="#344963"/><rect x="244" y="282" width="385" height="26" rx="6" fill="#7dbaff"/><text x="648" y="302" fill="#f4f8ff" font-size="18" text-anchor="start">100,0%</text>
+<text x="754" y="302" fill="#f4f8ff" font-size="18" text-anchor="start">Manter</text>
+<text x="36" y="360" fill="#b0c1d8" font-size="17" text-anchor="start">Menor é melhor. O custo inclui a reescrita. As barras não representam tempo.</text>
+</g></svg>

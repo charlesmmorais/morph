@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.7.0 — Evolution · Experimental
+
+- [Evolution v0.7.0](spec/EVOLUTION.pt-BR.md) usa as projeções observadas para escolher entre o layout atual, linhas, colunas e grupos de campos lidos juntos. Só devolve uma cópia MORPH002 verificada quando a economia estimada cobre a reescrita e uma margem de segurança, respeitado o intervalo entre mudanças. A origem permanece intacta.
+- [EXP-007](docs/EXP-007.pt-BR.md) mediu **66,5% menos bytes lidos** para pares frequentes e **83,1% menos** para campos isolados. Para um par raro, manter o original custou menos. O ensaio mede leituras da aplicação em memória.
+- Os 56 testes passaram no Ubuntu, Windows e macOS. Os três reproduziram as mesmas 16 linhas do CSV. [CI](https://github.com/charlesmmorais/morph/actions/runs/50805601291)
+
 ## 0.6.1 — Horizon Intelligence · Experimental
 
 - [Horizon Intelligence v0.6.1](spec/INTELLIGENCE.pt-BR.md) combina filtros AND/OR aninhados, cache de páginas verificadas, união de intervalos e leituras HTTP paralelas opcionais. Os arquivos MORPH011 continuam compatíveis.
