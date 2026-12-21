@@ -8,7 +8,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> Status: Benchmark Lab (0.3.2 development). Not production-ready. No performance superiority or scientific novelty is claimed.
+> Status: Density (0.4.0 development). Experimental.
 
 ## Why MORPH?
 
@@ -88,6 +88,8 @@ cargo run -- transpose example.morph column.morph
 ```
 
 ## Documentation
+
+- [Density: experimental compression](spec/DENSITY.md)
 
 - [Benchmark Lab and experiments](docs/BENCHMARK.md)
 
