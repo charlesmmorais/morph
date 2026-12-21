@@ -1,5 +1,7 @@
 # MORPH
 
+<p align="center"><img src="assets/logo.svg" width="140" alt="MORPH" /></p>
+
 ![MORPH](assets/banner.svg)
 
 **English** | [Português (Brasil)](README.pt-BR.md)
@@ -136,3 +138,7 @@ License selection pending maintainer confirmation.
 ![Semantic architecture](assets/semantic.svg)
 
 Field segments, Raw/RLE/Zstd, selective projection and MLID preservation. [Specification and mathematical model](spec/SEMANTIC.md). CI pending; Delta, dictionary, bit packing and hybrid groups planned.
+
+## v0.4.2 — Density Intelligence
+
+Delta, Bit Packing and Dictionary primitives; container integration and EXP-003 pending. [Mathematical models and protocol](spec/CODECS.md). v0.4.1 CI 109 passed; new tests unconfirmed.
