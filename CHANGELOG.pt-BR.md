@@ -2,7 +2,12 @@
 
 [English](CHANGELOG.md) | **Português (Brasil)**
 
-## Não lançado — Genesis (0.1.0 em desenvolvimento)
+## Não lançado — Structure (0.2.0 em desenvolvimento)
+
+- Esquemas tipados, valores nulos, layouts agrupados e projeção por seek na biblioteca.
+- Especificação MORPH002 e testes; CI não verificada.
+
+## Genesis (0.1.0 em desenvolvimento)
 
 - Perfil binário experimental inicial para conjuntos retangulares de inteiros de 64 bits com sinal.
 - Codificação por linhas e colunas e conversão determinística.
