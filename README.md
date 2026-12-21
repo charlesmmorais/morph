@@ -50,6 +50,7 @@ cargo run -- transpose example.morph column.morph
 - [Binary specification](spec/FORMAT.md)
 - [Research and evaluation](docs/RESEARCH.md)
 - [Roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
 
 ## Contributing
 
