@@ -89,4 +89,8 @@ $$
 
 ## Cost and scope
 
-Sparse u64 IDs use binary search in the catalog. Building an index or making a full traversal costs $O(n+m\log(n+1))$ for nonempty graphs. Component sorting adds up to $O(n\log(n+1))$. Each label pass also uses ordered vote maps with at most $n$ labels. Working space is $O(n+m)$ including the two indexes and the iterative DFS stack. This release excludes weighted paths, strong components, a query language and out-of-core execution.
+Sparse u64 IDs use binary search in the catalog. Building an index or making a full traversal costs $O(n+m\log(n+1))$ for nonempty graphs. Component sorting adds up to $O(n\log(n+1))$. Each label pass also uses ordered vote maps with at most $n$ labels. Working space is $O(n+m)$ including the two indexes and the iterative DFS stack. The original v0.8.1 API excludes weighted paths, strong components, a query language and out-of-core execution.
+
+## Graph Analytics · v0.8.2
+
+[Graph Analytics v0.8.2](GRAPH-ANALYTICS.md) adds PageRank, weighted paths with Dijkstra, Brandes betweenness, strong components, circular edges, Louvain communities and structural signals. The read-only view preserves MORPH012. [EXP-010](../docs/EXP-010.md) compares Louvain and label propagation on 60 fictional companies. Both recovered all six groups with one external link per company. As links increased, modularity and agreement with known groups diverged.

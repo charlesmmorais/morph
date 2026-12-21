@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.2 — Graph Analytics · Experimental
+
+- [Graph Analytics v0.8.2](spec/GRAPH-ANALYTICS.md) adds PageRank, weighted paths with Dijkstra, Brandes betweenness, strong components, circular edges, Louvain communities and structural signals. The read-only view preserves MORPH012.
+- [EXP-010](docs/EXP-010.md) compares Louvain and label propagation on 60 fictional companies. Both recovered all six groups with one external link per company. As links increased, modularity and agreement with known groups diverged. [CI](https://github.com/charlesmmorais/morph/actions/runs/50841841553)
+
 ## 0.8.1 — Graph Intelligence · Experimental
 
 - [Graph Intelligence v0.8.1](spec/GRAPH-INTELLIGENCE.md) adds BFS, DFS, minimum-hop paths, directed cycle detection, weak components, degree centrality and community estimates by label propagation.

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="448" viewBox="0 0 960 448" role="img"><title>EXP-010  /  É possível recuperar os seis grupos?</title><rect width="960" height="448" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">EXP-010  /  É possível recuperar os seis grupos?</text>
+<text x="36" y="83" fill="#b0c1d8" font-size="17" text-anchor="start">Índice de Rand ajustado   ·   1 = coincidência exata   ·   0 = valor esperado ao acaso</text>
+<text x="36" y="137" fill="#b0c1d8" font-size="16" text-anchor="start">Ligações externas</text>
+<text x="256" y="131" fill="#60e4ca" font-size="17" text-anchor="middle">Louvain</text>
+<text x="256" y="157" fill="#b0c1d8" font-size="15" text-anchor="middle">p = 1</text>
+<text x="368" y="131" fill="#60e4ca" font-size="17" text-anchor="middle">Louvain</text>
+<text x="368" y="157" fill="#b0c1d8" font-size="15" text-anchor="middle">p = 17</text>
+<text x="480" y="131" fill="#60e4ca" font-size="17" text-anchor="middle">Louvain</text>
+<text x="480" y="157" fill="#b0c1d8" font-size="15" text-anchor="middle">p = 37</text>
+<text x="592" y="131" fill="#7dbaff" font-size="17" text-anchor="middle">Rótulos</text>
+<text x="592" y="157" fill="#b0c1d8" font-size="15" text-anchor="middle">p = 1</text>
+<text x="704" y="131" fill="#7dbaff" font-size="17" text-anchor="middle">Rótulos</text>
+<text x="704" y="157" fill="#b0c1d8" font-size="15" text-anchor="middle">p = 17</text>
+<text x="816" y="131" fill="#7dbaff" font-size="17" text-anchor="middle">Rótulos</text>
+<text x="816" y="157" fill="#b0c1d8" font-size="15" text-anchor="middle">p = 37</text>
+<text x="36" y="210" fill="#f4f8ff" font-size="18" text-anchor="start">1 por empresa</text>
+<rect x="207" y="177" width="98" height="50" rx="9" fill="#60e4ca"/><text x="256" y="209" fill="#101b2c" font-size="18" text-anchor="middle">1,000</text>
+<rect x="319" y="177" width="98" height="50" rx="9" fill="#60e4ca"/><text x="368" y="209" fill="#101b2c" font-size="18" text-anchor="middle">1,000</text>
+<rect x="431" y="177" width="98" height="50" rx="9" fill="#60e4ca"/><text x="480" y="209" fill="#101b2c" font-size="18" text-anchor="middle">1,000</text>
+<rect x="543" y="177" width="98" height="50" rx="9" fill="#60e4ca"/><text x="592" y="209" fill="#101b2c" font-size="18" text-anchor="middle">1,000</text>
+<rect x="655" y="177" width="98" height="50" rx="9" fill="#60e4ca"/><text x="704" y="209" fill="#101b2c" font-size="18" text-anchor="middle">1,000</text>
+<rect x="767" y="177" width="98" height="50" rx="9" fill="#60e4ca"/><text x="816" y="209" fill="#101b2c" font-size="18" text-anchor="middle">1,000</text>
+<text x="36" y="275" fill="#f4f8ff" font-size="18" text-anchor="start">5 por empresa</text>
+<rect x="207" y="242" width="98" height="50" rx="9" fill="#246962"/><text x="256" y="274" fill="white" font-size="18" text-anchor="middle">0,550</text>
+<rect x="319" y="242" width="98" height="50" rx="9" fill="#246962"/><text x="368" y="274" fill="white" font-size="18" text-anchor="middle">0,550</text>
+<rect x="431" y="242" width="98" height="50" rx="9" fill="#246962"/><text x="480" y="274" fill="white" font-size="18" text-anchor="middle">0,550</text>
+<rect x="543" y="242" width="98" height="50" rx="9" fill="#25405b"/><text x="592" y="274" fill="white" font-size="18" text-anchor="middle">0,000</text>
+<rect x="655" y="242" width="98" height="50" rx="9" fill="#60e4ca"/><text x="704" y="274" fill="#101b2c" font-size="18" text-anchor="middle">1,000</text>
+<rect x="767" y="242" width="98" height="50" rx="9" fill="#60e4ca"/><text x="816" y="274" fill="#101b2c" font-size="18" text-anchor="middle">1,000</text>
+<text x="36" y="340" fill="#f4f8ff" font-size="18" text-anchor="start">10 por empresa</text>
+<rect x="207" y="307" width="98" height="50" rx="9" fill="#246962"/><text x="256" y="339" fill="white" font-size="18" text-anchor="middle">0,550</text>
+<rect x="319" y="307" width="98" height="50" rx="9" fill="#246962"/><text x="368" y="339" fill="white" font-size="18" text-anchor="middle">0,550</text>
+<rect x="431" y="307" width="98" height="50" rx="9" fill="#246962"/><text x="480" y="339" fill="white" font-size="18" text-anchor="middle">0,550</text>
+<rect x="543" y="307" width="98" height="50" rx="9" fill="#25405b"/><text x="592" y="339" fill="white" font-size="18" text-anchor="middle">0,000</text>
+<rect x="655" y="307" width="98" height="50" rx="9" fill="#39728a"/><text x="704" y="339" fill="white" font-size="18" text-anchor="middle">0,456</text>
+<rect x="767" y="307" width="98" height="50" rx="9" fill="#39728a"/><text x="816" y="339" fill="white" font-size="18" text-anchor="middle">0,259</text>
+<text x="36" y="411" fill="#f3bc6f" font-size="17" text-anchor="start">p altera a ordem dos IDs e preserva todas as relações.</text>
+</g></svg>

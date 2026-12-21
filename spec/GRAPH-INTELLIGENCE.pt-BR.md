@@ -89,4 +89,8 @@ $$
 
 ## Custo e escopo
 
-IDs u64 esparsos usam busca binária no catálogo. Construir um índice ou percorrer todo o grafo custa $O(n+m\log(n+1))$ em grafos não vazios. Ordenar componentes acrescenta até $O(n\log(n+1))$. Cada rodada de rótulos também usa mapas ordenados de votos com até $n$ rótulos. O espaço de trabalho é $O(n+m)$ incluindo os dois índices e a pilha iterativa de DFS. Esta versão não inclui caminhos ponderados, componentes fortemente conexos, linguagem de consulta ou execução sobre dados maiores que a memória.
+IDs u64 esparsos usam busca binária no catálogo. Construir um índice ou percorrer todo o grafo custa $O(n+m\log(n+1))$ em grafos não vazios. Ordenar componentes acrescenta até $O(n\log(n+1))$. Cada rodada de rótulos também usa mapas ordenados de votos com até $n$ rótulos. O espaço de trabalho é $O(n+m)$ incluindo os dois índices e a pilha iterativa de DFS. A API original da v0.8.1 não inclui caminhos ponderados, componentes fortemente conexos, linguagem de consulta ou execução sobre dados maiores que a memória.
+
+## Graph Analytics · v0.8.2
+
+[Graph Analytics v0.8.2](GRAPH-ANALYTICS.pt-BR.md) inclui PageRank, caminhos ponderados com Dijkstra, intermediação de Brandes, componentes fortes, arestas em ciclos, comunidades por Louvain e sinais estruturais. A visão de leitura preserva o MORPH012. [EXP-010](../docs/EXP-010.pt-BR.md) compara Louvain e propagação de rótulos em 60 empresas fictícias. Ambos recuperaram os seis grupos com uma ligação externa por empresa. Com mais ligações, modularidade e concordância com os grupos conhecidos divergiram.

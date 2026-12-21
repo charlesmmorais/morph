@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> **v0.8.1 · Graph Intelligence** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.2 · Graph Analytics** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Why MORPH?
 
@@ -35,6 +35,21 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Geospatial | Maps and geometries | Spatial regions |
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
+
+## Graph Analytics · v0.8.2
+
+[Graph Analytics v0.8.2](spec/GRAPH-ANALYTICS.md) adds PageRank, weighted paths with Dijkstra, Brandes betweenness, strong components, circular edges, Louvain communities and structural signals. The read-only view preserves MORPH012.
+
+![Dijkstra](assets/graph-analytics.svg)
+
+[EXP-010](docs/EXP-010.md) compares Louvain and label propagation on 60 fictional companies. Both recovered all six groups with one external link per company. As links increased, modularity and agreement with known groups diverged.
+
+![EXP-010](assets/exp010.svg)
+
+```sh
+cargo test --test graph_analytics
+cargo run --release --example graph_analytics_lab
+```
 
 ## Graph Intelligence · v0.8.1
 
@@ -263,6 +278,7 @@ cargo run -- transpose example.morph column.morph
 | 0.7.0 | Evolution | Experimental layout selection |
 | 0.8.0 | Dimensions | Experimental native graphs |
 | 0.8.1 | Graph Intelligence | Experimental graph analytics |
+| 0.8.2 | Graph Analytics | Weighted paths and communities |
 | 0.9 | Bridge | Planned |
 | 1.0 | Morph | Future stable specification |
 

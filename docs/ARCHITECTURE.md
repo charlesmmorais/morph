@@ -99,3 +99,11 @@ The graph stores a stable object ID. The snapshot determines which revision of t
 ![Graph Intelligence](../assets/graph-intelligence.svg)
 
 [EXP-009](EXP-009.md) tested **2,000,000 edges and 32,768 vertices** in memory. The session can hold CSR and CSC together. It uses observed lookups to select a single layout for a compatible MORPH012 file.
+
+## Graph Analytics · v0.8.2
+
+[Graph Analytics v0.8.2](../spec/GRAPH-ANALYTICS.md) adds PageRank, weighted paths with Dijkstra, Brandes betweenness, strong components, circular edges, Louvain communities and structural signals. The read-only view preserves MORPH012. The view borrows immutable records and builds reusable adjacency lists for both directions. Dijkstra checks the selected weight on every edge.
+
+![Dijkstra](../assets/graph-analytics.svg)
+
+[EXP-010](EXP-010.md) compares Louvain and label propagation on 60 fictional companies. Both recovered all six groups with one external link per company. As links increased, modularity and agreement with known groups diverged.

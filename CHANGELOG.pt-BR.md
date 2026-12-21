@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.8.2 — Graph Analytics · Experimental
+
+- [Graph Analytics v0.8.2](spec/GRAPH-ANALYTICS.pt-BR.md) inclui PageRank, caminhos ponderados com Dijkstra, intermediação de Brandes, componentes fortes, arestas em ciclos, comunidades por Louvain e sinais estruturais. A visão de leitura preserva o MORPH012.
+- [EXP-010](docs/EXP-010.pt-BR.md) compara Louvain e propagação de rótulos em 60 empresas fictícias. Ambos recuperaram os seis grupos com uma ligação externa por empresa. Com mais ligações, modularidade e concordância com os grupos conhecidos divergiram. [CI](https://github.com/charlesmmorais/morph/actions/runs/50841841553)
+
 ## 0.8.1 — Graph Intelligence · Experimental
 
 - [Graph Intelligence v0.8.1](spec/GRAPH-INTELLIGENCE.pt-BR.md) inclui BFS, DFS, caminhos com o mínimo de saltos, detecção de ciclos dirigidos, componentes fracos, centralidade de grau e estimativas de comunidades por propagação de rótulos.

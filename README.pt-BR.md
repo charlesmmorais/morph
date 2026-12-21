@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.8.1 · Graph Intelligence** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
+> **v0.8.2 · Graph Analytics** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Por que MORPH?
 
@@ -35,6 +35,21 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Graph Analytics · v0.8.2
+
+[Graph Analytics v0.8.2](spec/GRAPH-ANALYTICS.pt-BR.md) inclui PageRank, caminhos ponderados com Dijkstra, intermediação de Brandes, componentes fortes, arestas em ciclos, comunidades por Louvain e sinais estruturais. A visão de leitura preserva o MORPH012.
+
+![Dijkstra](assets/graph-analytics.pt-BR.svg)
+
+[EXP-010](docs/EXP-010.pt-BR.md) compara Louvain e propagação de rótulos em 60 empresas fictícias. Ambos recuperaram os seis grupos com uma ligação externa por empresa. Com mais ligações, modularidade e concordância com os grupos conhecidos divergiram.
+
+![EXP-010](assets/exp010.pt-BR.svg)
+
+```sh
+cargo test --test graph_analytics
+cargo run --release --example graph_analytics_lab
+```
 
 ## Graph Intelligence · v0.8.1
 
@@ -266,6 +281,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.7.0 | Evolution | Seleção experimental de layout |
 | 0.8.0 | Dimensions | Grafos nativos experimentais |
 | 0.8.1 | Graph Intelligence | Análise experimental de grafos |
+| 0.8.2 | Graph Analytics | Caminhos ponderados e comunidades |
 | 0.9 | Bridge | Planejado |
 | 1.0 | Morph | Especificação estável futura |
 

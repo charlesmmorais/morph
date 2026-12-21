@@ -99,3 +99,11 @@ O grafo armazena um ID de objeto estável. O snapshot determina qual revisão de
 ![Graph Intelligence](../assets/graph-intelligence.pt-BR.svg)
 
 [EXP-009](EXP-009.pt-BR.md) testou **2.000.000 de arestas e 32.768 vértices** em memória. A sessão pode manter CSR e CSC juntos. As consultas observadas orientam a seleção de um único layout para um arquivo MORPH012 compatível.
+
+## Graph Analytics · v0.8.2
+
+[Graph Analytics v0.8.2](../spec/GRAPH-ANALYTICS.pt-BR.md) inclui PageRank, caminhos ponderados com Dijkstra, intermediação de Brandes, componentes fortes, arestas em ciclos, comunidades por Louvain e sinais estruturais. A visão de leitura preserva o MORPH012. A visão usa os registros imutáveis e constrói listas de adjacência reutilizáveis nos dois sentidos. Dijkstra valida o peso escolhido em cada aresta.
+
+![Dijkstra](../assets/graph-analytics.pt-BR.svg)
+
+[EXP-010](EXP-010.pt-BR.md) compara Louvain e propagação de rótulos em 60 empresas fictícias. Ambos recuperaram os seis grupos com uma ligação externa por empresa. Com mais ligações, modularidade e concordância com os grupos conhecidos divergiram.
