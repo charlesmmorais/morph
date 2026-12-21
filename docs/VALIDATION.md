@@ -15,3 +15,14 @@ cargo build --release
 Expected MLID: `0eddcd3afd8e62cdeed968c9a306d8e4c588b0a5ecfb16e675e7a8cfc5ef9487`.
 
 Passing v0.3.0 does not establish that new v0.3.1 tests pass. Benchmarks, fuzzing, typed CLI and import/export remain pending. No performance superiority demonstrated. Next experiment: measure full reads and projection across fixed layouts using deterministic data within Structure limits, repetitions and hardware metadata.
+
+## EXP-001
+
+![Conformance](../assets/conformance.svg)
+
+| ID | Name |
+|---|---|
+| 1 | Olá |
+| 2 | NULL |
+
+Sizes checked directly from the committed hexadecimal fixture: 90 / 98 bytes. [CI 76](https://github.com/charlesmmorais/morph/actions/runs/50721479194).
