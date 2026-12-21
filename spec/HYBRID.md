@@ -20,4 +20,4 @@ For projection Q and partition G, $B(Q,G)=\sum_{g\in G:g\cap Q\ne\varnothing}S_g
 
 ## Validation
 
-Roundtrip, projection, MLID and truncation tests published; CI unconfirmed, including v0.4.3 (run 50724123202 queued when checked). No measured EXP-003 results. No authentication, noncontiguous groups, automatic grouping or typed null support. Next: Density Validation, compatibility tests and benchmarks. Visual audit remains open.
+No authentication, noncontiguous groups, automatic grouping or typed null support. [CI](../docs/DENSITY-VALIDATION.md) · [EXP-003](../docs/DENSITY-RESULTS.md)

@@ -20,4 +20,4 @@ Para projeção Q e partição G, $B(Q,G)=\sum_{g\in G:g\cap Q\ne\varnothing}S_g
 
 ## Validação
 
-Testes de roundtrip, projeção, MLID e truncamento publicados; CI ainda não confirmada, inclusive v0.4.3 (execução 50724123202 na fila na consulta). Sem resultados medidos EXP-003. Sem autenticação, grupos não contíguos, seleção automática ou suporte tipado a nulos. Próximo: Density Validation, testes de compatibilidade e benchmarks. Auditoria visual permanece aberta.
+Sem autenticação, grupos não contíguos, seleção automática ou suporte tipado a nulos. [CI](../docs/DENSITY-VALIDATION.pt-BR.md) · [EXP-003](../docs/DENSITY-RESULTS.pt-BR.md)

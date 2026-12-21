@@ -10,7 +10,7 @@
 
 MORPH is an experimental, self-describing binary data format designed to separate logical data identity from physical representation. Its goal is to enable workload-aware storage evolution without changing the meaning of the stored information.
 
-> Status: v0.4.2 experimental; typed primitives not yet integrated.
+> **v0.4.5 · Density Validation** · Experimental. CI passed on Ubuntu, Windows and macOS. [Measured results](docs/DENSITY-RESULTS.md).
 
 ## Why MORPH?
 
@@ -125,7 +125,7 @@ cargo run -- transpose example.morph column.morph
 | 0.9 | Bridge | Planned |
 | 1.0 | Morph | Future stable specification |
 
-[Logical profile contract](spec/PROFILES.md). v0.3.0 CI passed on three operating systems; new v0.3.1 tests and benchmarks are not yet confirmed; only the table profile has experimental code. Universal diagrams represent the target architecture.
+[Logical profile contract](spec/PROFILES.md). Only the table profile has experimental code. Universal diagrams represent the target architecture.
 
 ## Contributing
 
@@ -137,11 +137,11 @@ License selection pending maintainer confirmation.
 
 ![Semantic architecture](assets/semantic.svg)
 
-Field segments, Raw/RLE/Zstd, selective projection and MLID preservation. [Specification and mathematical model](spec/SEMANTIC.md). CI 109 passed; Delta, dictionary, bit packing and hybrid groups planned.
+Field segments, Raw/RLE/Zstd, selective projection and MLID preservation. [Specification and mathematical model](spec/SEMANTIC.md).
 
 ## v0.4.2 — Density Intelligence
 
-Delta, Bit Packing and Dictionary primitives; container integration and EXP-003 pending. [Mathematical models and protocol](spec/CODECS.md). v0.4.1 CI 109 passed; new tests unconfirmed.
+Delta, Bit Packing and Dictionary primitives. [Mathematical models and protocol](spec/CODECS.md).
 
 ## Learning gallery and laboratory
 
@@ -159,18 +159,22 @@ Delta, Bit Packing and Dictionary primitives; container integration and EXP-003 
 
 ## v0.4.3 — Density Integration
 
-MORPH005: Packing and Delta + Packing for I64 without nulls; compatible MORPH004 reader. [Specification and mathematical models](spec/INTEGRATION.md). CI, Dictionary and hybrid groups pending.
+MORPH005: Packing and Delta + Packing for I64 without nulls; compatible MORPH004 reader. [Specification and mathematical models](spec/INTEGRATION.md).
 
 ![Integration](assets/integration.svg)
 
 ## v0.4.4 — Density Hybrid
 
-MORPH006 compressed contiguous groups; MORPH007 UTF8 Dictionary. [Specification, example and mathematics](spec/HYBRID.md). CI pending. Next: v0.4.5 Density Validation; v0.5 Memory; v0.6 Horizon; v0.7 Evolution; v0.8 Dimensions; v0.9 Bridge; v1.0 Morph.
+MORPH006 compressed contiguous groups; MORPH007 UTF8 Dictionary. [Specification, example and mathematics](spec/HYBRID.md).
 
 ![Hybrid](assets/hybrid.svg)
 
 ## v0.4.5 — Density Validation
 
-[Criteria, tests and evidence](docs/DENSITY-VALIDATION.md). CI pending; Memory gated on validation.
+[Criteria, tests and evidence](docs/DENSITY-VALIDATION.md). CI passed on Ubuntu, Windows and macOS. [Measured results](docs/DENSITY-RESULTS.md).
+
+Reading one of eight fields across 10,000 rows in memory, Column read **87.47% fewer bytes** than Row, including metadata.
+
+![EXP-002](assets/density-results.svg)
 
 ![Density Validation](assets/density-validation.svg)

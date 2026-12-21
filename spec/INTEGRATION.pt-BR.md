@@ -14,4 +14,4 @@ $w=\lceil\log_2(1+\max u_i)\rceil$, zero para sequência vazia ou toda zero. $S=
 
 ## Estado
 
-Código e testes de roundtrip e truncamento publicados, CI ainda não confirmada. Dictionary, grupos híbridos comprimidos, seleção por custo de CPU e resultados EXP-003 continuam pendentes. Não é release estável. Próxima etapa: validação e integração dos demais codecs. Auditoria visual anterior continua aberta.
+Grupos híbridos e dicionário chegaram na v0.4.4. A seleção por custo de CPU permanece em aberto. [CI](../docs/DENSITY-VALIDATION.pt-BR.md) · [EXP-003](../docs/DENSITY-RESULTS.pt-BR.md)

@@ -44,4 +44,4 @@ Hypotheses: logical invariance, lower total cost under changing workloads and sn
 
 ## Status
 
-Genesis, Structure and Identity have experimental code. Only tables are implemented. CLI remains Genesis; compilation, benchmarks, CSV/JSON import/export, independent conformance vectors and fuzzing are unconfirmed or pending. Density, Memory, Horizon, Evolution, Dimensions and Bridge are future milestones.
+Genesis, Structure, Identity and Density have experimental table implementations. The typed CLI, CSV/JSON interchange and fuzzing remain open. Memory is the next planned milestone. [Results](DENSITY-RESULTS.md).

@@ -11,5 +11,8 @@ Goal: reversibility, logical identity, binary compatibility and rejection of mal
 | Edge values | i64 min/max, NULL, UTF8 Olá, negative zero and payload NaN |
 | Projection | reordered, duplicate and unknown IDs |
 | Malformed files | every truncated prefix of two samples and trailing byte |
+[CI v0.4.4](https://github.com/charlesmmorais/morph/actions/runs/50724364987) · [CI v0.4.5](https://github.com/charlesmmorais/morph/actions/runs/50724630573)
 
-Prior evidence: [CI v0.4.3](https://github.com/charlesmmorais/morph/actions/runs/50724123202) all three OS passed; [CI v0.4.4](https://github.com/charlesmmorais/morph/actions/runs/50724364987) Ubuntu passed, Windows/macOS running when checked. EXP-003 CSV artifacts available in v0.4.3 CI, not yet analyzed. New tests await CI. Not fuzzing, security audit or formal proof. Memory milestone gated on validation and results analysis. Previous visual inspection pending.
+Both passed on Ubuntu, Windows and macOS. Fuzzing and a security audit remain open.
+
+[Measured results](DENSITY-RESULTS.md) · EXP-002 / EXP-003

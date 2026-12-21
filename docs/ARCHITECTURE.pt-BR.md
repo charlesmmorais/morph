@@ -22,7 +22,7 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 
 Um manifesto mapeia intervalos lógicos de linhas e identificadores estáveis de campos para segmentos físicos. Cada segmento pode utilizar layout por linhas, colunas ou grupos de campos. Um layout é uma partição dos campos em grupos disjuntos, com ordenação definida dentro de cada grupo. Os segmentos são imutáveis após publicação. Leitores projetam os campos solicitados e reconstituem a ordem das linhas. Os codecs futuros operam independentemente por segmento.
 
-undefined como SHA-256 sobre o esquema canônico e o fluxo ordenado de células canônicas, com separação de domínios. Prefixos de comprimento, marcadores de nulos, ordem fixa de bytes e semântica exata de ponto flutuante devem ser especificados antes da implementação. Resumos físicos cobrem separadamente os bytes codificados. A identidade do snapshot inclui referências ao ancestral e ao manifesto, distinguindo-se da identidade do conteúdo. Folhas Merkle devem usar fronteiras lógicas independentes da segmentação física. Transformações com perdas criam nova identidade lógica.
+A visão original propôs calcular a identidade canônica como SHA-256 sobre o esquema canônico e o fluxo ordenado de células canônicas, com separação de domínios. Prefixos de comprimento, marcadores de nulos, ordem fixa de bytes e semântica exata de ponto flutuante devem ser especificados antes da implementação. Resumos físicos cobrem separadamente os bytes codificados. A identidade do snapshot inclui referências ao ancestral e ao manifesto, distinguindo-se da identidade do conteúdo. Folhas Merkle devem usar fronteiras lógicas independentes da segmentação física. Transformações com perdas criam nova identidade lógica.
 
 ## Adaptação
 

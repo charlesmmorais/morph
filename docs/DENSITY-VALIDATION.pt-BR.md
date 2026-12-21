@@ -11,5 +11,8 @@ Objetivo: reversibilidade, identidade lógica, compatibilidade binária e rejei�
 | Valores extremos | i64 mínimo/máximo, NULL, UTF8 Olá, zero negativo e NaN com payload |
 | Projeção | IDs fora de ordem, duplicados e desconhecidos |
 | Arquivos inválidos | todos os prefixos truncados de duas amostras e byte extra |
+[CI v0.4.4](https://github.com/charlesmmorais/morph/actions/runs/50724364987) · [CI v0.4.5](https://github.com/charlesmmorais/morph/actions/runs/50724630573)
 
-Evidência anterior: [CI v0.4.3](https://github.com/charlesmmorais/morph/actions/runs/50724123202) três sistemas aprovados; [CI v0.4.4](https://github.com/charlesmmorais/morph/actions/runs/50724364987) Ubuntu aprovado, Windows/macOS em execução na consulta. CSV EXP-003 disponível como artefatos da CI v0.4.3, ainda não analisado. Novos testes aguardam CI. Não constitui fuzzing, auditoria de segurança ou prova formal. Próximo marco Memory condicionado à validação e análise dos resultados. Inspeção visual anterior pendente.
+Ambas passaram em Ubuntu, Windows e macOS. A cobertura ainda exige fuzzing e auditoria de segurança.
+
+[Resultados medidos](DENSITY-RESULTS.pt-BR.md) · EXP-002 / EXP-003

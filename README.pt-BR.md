@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> Estado: v0.4.2 experimental; primitivas tipadas ainda não integradas.
+> **v0.4.5 · Density Validation** · Experimental. CI aprovada em Ubuntu, Windows e macOS. [Resultados medidos](docs/DENSITY-RESULTS.pt-BR.md).
 
 ## Por que MORPH?
 
@@ -128,7 +128,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.9 | Bridge | Planejado |
 | 1.0 | Morph | Especificação estável futura |
 
-[Contrato de perfis](spec/PROFILES.pt-BR.md). CI da v0.3.0 aprovada em três sistemas; novos testes v0.3.1 e benchmarks ainda não confirmados; somente o perfil tabular possui código experimental. Os diagramas universais representam a arquitetura-alvo.
+[Contrato de perfis](spec/PROFILES.pt-BR.md). Somente o perfil tabular possui código experimental. Os diagramas universais representam a arquitetura-alvo.
 
 ## Contribuições
 
@@ -140,11 +140,11 @@ A escolha da licença aguarda confirmação do mantenedor.
 
 ![Arquitetura semântica](assets/semantic.pt-BR.svg)
 
-Segmentos por campo, Raw/RLE/Zstd, projeção seletiva e preservação de MLID. [Especificação e modelo matemático](spec/SEMANTIC.pt-BR.md). CI 109 aprovada; Delta, dicionário, bit packing e grupos híbridos planejados.
+Segmentos por campo, Raw/RLE/Zstd, projeção seletiva e preservação de MLID. [Especificação e modelo matemático](spec/SEMANTIC.pt-BR.md).
 
 ## v0.4.2 — Density Intelligence
 
-Primitivas Delta, Bit Packing e Dictionary; integração ao contêiner e EXP-003 pendentes. [Modelos matemáticos e protocolo](spec/CODECS.pt-BR.md). CI 109 da v0.4.1 aprovada; novos testes não confirmados.
+Primitivas Delta, Bit Packing e Dictionary. [Modelos matemáticos e protocolo](spec/CODECS.pt-BR.md).
 
 ## Galeria didática e laboratório
 
@@ -162,18 +162,22 @@ Primitivas Delta, Bit Packing e Dictionary; integração ao contêiner e EXP-003
 
 ## v0.4.3 — Density Integration
 
-MORPH005: Packing e Delta + Packing para I64 sem nulos; leitor MORPH004 compatível. [Especificação e modelos matemáticos](spec/INTEGRATION.pt-BR.md). CI, Dictionary e grupos híbridos pendentes.
+MORPH005: Packing e Delta + Packing para I64 sem nulos; leitor MORPH004 compatível. [Especificação e modelos matemáticos](spec/INTEGRATION.pt-BR.md).
 
 ![Integration](assets/integration.pt-BR.svg)
 
 ## v0.4.4 — Density Hybrid
 
-MORPH006 grupos contíguos comprimidos; MORPH007 Dictionary UTF8. [Especificação, exemplo e matemática](spec/HYBRID.pt-BR.md). CI pendente. Próximo: v0.4.5 Density Validation; v0.5 Memory; v0.6 Horizon; v0.7 Evolution; v0.8 Dimensions; v0.9 Bridge; v1.0 Morph.
+MORPH006 grupos contíguos comprimidos; MORPH007 Dictionary UTF8. [Especificação, exemplo e matemática](spec/HYBRID.pt-BR.md).
 
 ![Hybrid](assets/hybrid.pt-BR.svg)
 
 ## v0.4.5 — Density Validation
 
-[Critérios, testes e evidências](docs/DENSITY-VALIDATION.pt-BR.md). CI pendente; Memory condicionado à validação.
+[Critérios, testes e evidências](docs/DENSITY-VALIDATION.pt-BR.md). CI aprovada em Ubuntu, Windows e macOS. [Resultados medidos](docs/DENSITY-RESULTS.pt-BR.md).
+
+Ao ler um dos oito campos de 10.000 linhas em memória, Column leu **87,47% menos bytes** que Row, incluindo metadados.
+
+![EXP-002](assets/density-results.svg)
 
 ![Density Validation](assets/density-validation.pt-BR.svg)

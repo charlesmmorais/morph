@@ -44,4 +44,4 @@ Hipóteses: invariância lógica, redução de custo total sob cargas variáveis
 
 ## Estado
 
-Genesis, Structure e Identity possuem código experimental. Somente tabelas são implementadas. CLI ainda Genesis; compilação, benchmarks, importação/exportação CSV/JSON, vetores de conformidade independentes e fuzzing permanecem sem confirmação ou pendentes. Density, Memory, Horizon, Evolution, Dimensions e Bridge são marcos futuros.
+Genesis, Structure, Identity e Density possuem código experimental para tabelas. A CLI tipada, o intercâmbio CSV/JSON e o fuzzing seguem em aberto. Memory é o próximo marco planejado. [Resultados](DENSITY-RESULTS.pt-BR.md).

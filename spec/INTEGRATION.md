@@ -14,4 +14,4 @@ $w=\lceil\log_2(1+\max u_i)\rceil$, zero for empty or all-zero sequences. $S=4+S
 
 ## Status
 
-Code and roundtrip/truncation tests published; CI unconfirmed. Dictionary, compressed hybrid groups, CPU-aware selection and EXP-003 results remain pending. Not a stable release. Next: validation and remaining codec integration. Previous visual audit remains open.
+Hybrid groups and dictionary support arrived in v0.4.4. CPU-aware selection remains open. [CI](../docs/DENSITY-VALIDATION.md) · [EXP-003](../docs/DENSITY-RESULTS.md)

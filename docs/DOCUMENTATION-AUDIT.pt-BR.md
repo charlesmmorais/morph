@@ -13,4 +13,10 @@ Revisão retrospectiva dos conceitos discutidos desde Genesis. A fonte permanent
 | Semantic | [Especificação e comparação](../spec/SEMANTIC.pt-BR.md), [diagrama](../assets/semantic.pt-BR.svg) |
 | Intelligence | [Fórmulas e exemplos](../spec/CODECS.pt-BR.md), [simulador](../examples/bit-packing.html) |
 
-Correções: README desatualizado, diagrama do laboratório, estimativas de projeção, tabela interna de formatos e exemplo EXP-001. Vetores conferidos por comprimento hexadecimal: 90 e 98 bytes. Não foram alterados código Rust ou versão. Pendências: inspeção visual em navegador, teste interativo do HTML, revisão linha a linha de todos os documentos e recuperação dos CSV medidos. Não declarar auditoria integral encerrada. [Critério de fechamento](DEVELOPMENT.pt-BR.md).
+Correções: README desatualizado, diagrama do laboratório, estimativas de projeção, tabela interna de formatos e exemplo EXP-001. Vetores conferidos por comprimento hexadecimal: 90 e 98 bytes. Não foram alterados código Rust ou versão.
+
+## v0.4.5
+
+Os 26 SVGs dos dois READMEs foram renderizados com librsvg e conferidos em miniatura. O JavaScript do simulador passou em 18 casos no Node com DOM simulado. A inspeção em navegador e a revisão integral continuam abertas. [Development](DEVELOPMENT.pt-BR.md).
+
+[Resultados medidos](DENSITY-RESULTS.pt-BR.md) · EXP-002 / EXP-003

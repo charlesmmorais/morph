@@ -17,28 +17,28 @@ Cada marco exige testes, alterações na especificação, limitações documenta
 
 A universalidade é transversal: definir contratos de perfis desde M02; validar documentos, séries temporais, grafos, tensores, vetores, geometrias, matrizes esparsas e objetos binários progressivamente, com critérios próprios de conformidade. M07 não implica suporte universal completo.
 
-## Pendências antes de Density
+## Trabalho em aberto
 
-Confirmar CI e testes Genesis/Structure/Identity; adicionar vetores independentes, fuzzing, CLI tipada, importação/exportação CSV/JSON e benchmarks iniciais. A publicação de código não encerra o marco. [Visão consolidada](docs/VISION.pt-BR.md).
+Ampliar vetores independentes, testar entradas aleatórias, desenvolver CLI tipada e importação/exportação CSV e JSON. Medir a seleção de codecs no arquivo completo. [Visão consolidada](docs/VISION.pt-BR.md).
 
 ## Density Semantic — v0.4.1 experimental
 
 ![Arquitetura semântica](assets/semantic.pt-BR.svg)
 
-Segmentos por campo, Raw/RLE/Zstd, projeção seletiva e preservação de MLID. [Especificação e modelo matemático](spec/SEMANTIC.pt-BR.md). CI pendente; Delta, dicionário, bit packing e grupos híbridos planejados.
+Segmentos por campo, Raw/RLE/Zstd, projeção seletiva e preservação de MLID. [Especificação e modelo matemático](spec/SEMANTIC.pt-BR.md).
 
 ## v0.4.2 — Density Intelligence
 
-Primitivas Delta, Bit Packing e Dictionary; integração ao contêiner e EXP-003 pendentes. [Modelos matemáticos e protocolo](spec/CODECS.pt-BR.md). CI 109 da v0.4.1 aprovada; novos testes não confirmados.
+Primitivas Delta, Bit Packing e Dictionary. [Modelos matemáticos e protocolo](spec/CODECS.pt-BR.md).
 
 ## v0.4.3 — Density Integration
 
-MORPH005: Packing e Delta + Packing para I64 sem nulos; leitor MORPH004 compatível. [Especificação e modelos matemáticos](spec/INTEGRATION.pt-BR.md). CI, Dictionary e grupos híbridos pendentes.
+MORPH005: Packing e Delta + Packing para I64 sem nulos; leitor MORPH004 compatível. [Especificação e modelos matemáticos](spec/INTEGRATION.pt-BR.md).
 
 ## v0.4.4 — Density Hybrid
 
-MORPH006 grupos contíguos comprimidos; MORPH007 Dictionary UTF8. [Especificação, exemplo e matemática](spec/HYBRID.pt-BR.md). CI pendente. Próximo: v0.4.5 Density Validation; v0.5 Memory; v0.6 Horizon; v0.7 Evolution; v0.8 Dimensions; v0.9 Bridge; v1.0 Morph.
+MORPH006 grupos contíguos comprimidos; MORPH007 Dictionary UTF8. [Especificação, exemplo e matemática](spec/HYBRID.pt-BR.md).
 
 ## v0.4.5 — Density Validation
 
-[Critérios, testes e evidências](docs/DENSITY-VALIDATION.pt-BR.md). CI pendente; Memory condicionado à validação.
+[Critérios, testes e evidências](docs/DENSITY-VALIDATION.pt-BR.md). CI aprovada em Ubuntu, Windows e macOS. [Resultados medidos](docs/DENSITY-RESULTS.pt-BR.md).
