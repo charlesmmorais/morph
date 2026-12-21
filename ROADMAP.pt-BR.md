@@ -14,3 +14,5 @@
 - v1.0: especificação estável somente após atender aos critérios de conformidade, fuzzing, recuperação e interoperabilidade.
 
 Cada marco exige testes, alterações na especificação, limitações documentadas e evidências reproduzíveis. Não há compromisso de datas ou garantias de desempenho.
+
+A universalidade é transversal: definir contratos de perfis desde M02; validar documentos, séries temporais, grafos, tensores, vetores, geometrias, matrizes esparsas e objetos binários progressivamente, com critérios próprios de conformidade. M07 não implica suporte universal completo.
