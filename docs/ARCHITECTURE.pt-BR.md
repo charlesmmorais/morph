@@ -1,0 +1,35 @@
+# Visão e arquitetura
+
+[English](ARCHITECTURE.md) | **Português (Brasil)**
+
+O MORPH separa valores lógicos, representação física e estado histórico. É um formato de arquivo com biblioteca de referência, não um SGBD. Um escritor pode transformar representações físicas; leitores nunca modificam arquivos silenciosamente.
+
+## Invariantes
+
+1. A decodificação sem perdas reproduz o conjunto lógico tipado e ordenado.
+2. Mudanças de layout preservam a identidade lógica canônica.
+3. Cada segmento tem tamanho decodificado limitado e identificadores explícitos de codec e layout.
+4. Recursos obrigatórios desconhecidos causam rejeição segura.
+5. Um snapshot publicado referencia somente segmentos completos e verificados.
+
+## Arquitetura-alvo
+
+Um manifesto mapeia intervalos lógicos de linhas e identificadores estáveis de campos para segmentos físicos. Cada segmento pode utilizar layout por linhas, colunas ou grupos de campos. Um layout é uma partição dos campos em grupos disjuntos, com ordenação definida dentro de cada grupo. Os segmentos são imutáveis após publicação. Leitores projetam os campos solicitados e reconstituem a ordem das linhas. Os codecs futuros operam independentemente por segmento.
+
+Propõe-se a identidade canônica como SHA-256 sobre o esquema canônico e o fluxo ordenado de células canônicas, com separação de domínios. Prefixos de comprimento, marcadores de nulos, ordem fixa de bytes e semântica exata de ponto flutuante devem ser especificados antes da implementação. Resumos físicos cobrem separadamente os bytes codificados. A identidade do snapshot inclui referências ao ancestral e ao manifesto, distinguindo-se da identidade do conteúdo. Folhas Merkle devem usar fronteiras lógicas independentes da segmentação física. Transformações com perdas criam nova identidade lógica.
+
+## Adaptação
+
+Estimar o custo total em um horizonte H: J(L)=custo_armazenamento(L)+sum_q frequência(q)*H*custo_leitura(q,L)+custo_reescrita(atual,L). Todos os termos devem compartilhar unidades (por exemplo, custo monetário ou tempo medido normalizado). Incluir bytes transferidos, sobrecarga de requisições, descompressão, CPU e pico de memória. Aplicar somente quando a economia esperada superar o custo da reescrita mais uma margem de incerteza; utilizar histerese e intervalo mínimo entre mudanças para evitar oscilações. Agrupar campos segundo acessos conjuntos observados, com busca limitada de candidatos; comparar com referências fixas por linhas e colunas.
+
+## Publicação e recuperação
+
+Snapshots futuros utilizam segmentos somente de acréscimo e manifestos com somas de verificação. Registros de commit são publicados apenas após a persistência durável dos dados; a recuperação seleciona a geração completa válida mais recente. Bloqueio de escritor único e isolamento de snapshots para leitores são objetivos, não garantias implementadas. Leituras remotas exigem versões imutáveis de objetos ou requisições condicionais por intervalos para evitar misturar gerações.
+
+## Modelo de ameaças
+
+Tratar todos os bytes do arquivo como potencialmente hostis. Validar limites antes de alocar memória, rejeitar estouros aritméticos e codecs não suportados, limitar descompressão e recursão e testar leitores com fuzzing. Hashes detectam corrupção, mas não autenticam um publicador não confiável sem raiz confiável ou assinatura. Snapshots históricos podem preservar informações sensíveis excluídas; são necessárias políticas explícitas de retenção e compactação.
+
+## Escopo
+
+Genesis é um perfil pequeno de inteiros de largura fixa. Esquemas gerais, manifestos de segmentos, identidade criptográfica, compressão, E/S remota e adaptação são marcos posteriores. Não há alegações de SQL, ACID ou modelo universal de dados.
