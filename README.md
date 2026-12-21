@@ -156,3 +156,9 @@ Delta, Bit Packing and Dictionary primitives; container integration and EXP-003 
 ![Codec Lab](assets/codec-lab.svg)
 
 [Methodology, formulae and predictions](docs/EXP-003.md)
+
+## v0.4.3 — Density Integration
+
+MORPH005: Packing and Delta + Packing for I64 without nulls; compatible MORPH004 reader. [Specification and mathematical models](spec/INTEGRATION.md). CI, Dictionary and hybrid groups pending.
+
+![Integration](assets/integration.svg)
