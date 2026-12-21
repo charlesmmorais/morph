@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 pub mod structure;
+pub mod identity;
 use std::io::{self, Read, Write};
 const MAGIC: &[u8; 8] = b"MORPH001";
 const MAX_CELLS: usize = 1_000_000;
