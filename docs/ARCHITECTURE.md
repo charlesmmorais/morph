@@ -4,6 +4,12 @@
 
 MORPH separates logical values, physical representation and historical state. It is a file format with a reference library, not a DBMS. A writer may transform physical representations; readers never silently mutate files.
 
+## A universal format for diverse data
+
+**One format. Many morphologies.**
+
+MORPH aims to represent tables, hierarchical documents, time series, graphs, tensors, vectors, geometries, sparse matrices and binary objects within a shared extensible infrastructure. Each profile defines its logical model, equivalence rules, canonical serialization and permitted physical layouts. Identity, integrity, manifests and selective access are shared services. The current implementation supports only the tabular profile; other profiles are research and development targets.
+
 ## Invariants
 
 1. Lossless decoding reproduces the ordered typed logical dataset.
