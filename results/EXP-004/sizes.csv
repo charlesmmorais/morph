@@ -1,0 +1,5 @@
+case,source_bytes,all_bytes,last_bytes,unique_all,unique_last
+constant,721704,91561,90229,1,1
+alternating,721704,181644,90229,2,1
+unique,721704,722142,90229,8,1
+branches,722117,182057,90293,2,1

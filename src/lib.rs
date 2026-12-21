@@ -2,6 +2,7 @@
 pub mod structure;
 pub mod identity;
 pub mod memory;
+pub mod compaction;
 pub mod merge;
 pub mod temporal;
 pub mod density;

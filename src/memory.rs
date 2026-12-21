@@ -13,14 +13,14 @@ const MAGIC: &[u8] = b"MORPH008";
 const BRANCHED: &[u8] = b"MORPH009";
 const MAIN: &str = "main";
 
-fn valid_name(name: &str) -> bool {
+pub(crate) fn valid_name(name: &str) -> bool {
     (1..=63).contains(&name.len())
         && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
 }
 
-const LIMIT: usize = 64 * 1024 * 1024;
-const MAX_OBJECTS: usize = 1024;
-const MAX_SNAPSHOTS: usize = 256;
+pub(crate) const LIMIT: usize = 64 * 1024 * 1024;
+pub(crate) const MAX_OBJECTS: usize = 1024;
+pub(crate) const MAX_SNAPSHOTS: usize = 256;
 const ZERO: Id = [0; 32];
 
 fn bad() -> io::Error {
@@ -74,7 +74,7 @@ impl Snapshot {
 
 #[derive(Debug)]
 pub struct History {
-    bytes: Vec<u8>,
+    pub(crate) bytes: Vec<u8>,
     snapshots: Vec<Snapshot>,
     used: BTreeSet<u64>,
 }
