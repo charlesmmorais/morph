@@ -89,8 +89,14 @@ jobs:
           set -eo pipefail
           sizes="100000"
           if [[ "$RUNNER_OS" == Linux ]]; then sizes="10000000 100000000"; fi
+          python tools/storage_check.py
+          cargo build --release --example storage_lab
           for m in $sizes; do
-            cargo run --release --example storage_lab -- "lab-$m.morph" "$m" | tee "storage-$m.json"
+            (
+              if [[ "$RUNNER_OS" == Linux ]]; then ulimit -v 262144; fi
+              target/release/examples/storage_lab "lab-$m.morph" "$m"
+            ) | tee "storage-$m.json"
+            python tools/storage_mmap.py "lab-$m.morph" "storage-$m.json" --check-lab | tee "storage-mmap-$m.json"
             rm "lab-$m.morph"
           done
       - uses: actions/upload-artifact@v4
