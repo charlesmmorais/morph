@@ -1,0 +1,47 @@
+# Visão científica e tecnológica do MORPH
+
+[English](VISION.md) | **Português**
+
+**Um formato. Muitas morfologias.**
+
+MORPH é um formato binário experimental universal e adaptativo, não um banco de dados. A hipótese central combina morfologia física adaptativa, identidade lógica independente da representação e versionamento estrutural. O arquivo não aprende sozinho: uma biblioteca ou ferramenta observa cargas de trabalho, estima custos e publica transformações explícitas. Leitores não modificam arquivos silenciosamente.
+
+![Arquitetura universal](../assets/architecture.pt-BR.svg)
+
+## Universalidade
+
+Tabelas, documentos hierárquicos, séries temporais, grafos, tensores, vetores, geometrias, matrizes esparsas e objetos binários compartilham serviços de contêiner, integridade, identidade, versionamento e acesso seletivo. Cada perfil possui semântica própria. Um futuro contêiner heterogêneo poderá reunir diferentes perfis; isso ainda não está especificado. Imagens e áudio inicialmente são candidatos a objetos opacos, não codecs multimídia nativos.
+
+## Princípio da identidade morfológica
+
+![Identidade morfológica](../assets/identity.pt-BR.svg)
+
+Imagine dados gravados por linhas, reorganizados por colunas ou agrupados em segmentos híbridos. O conteúdo lógico permanece igual, mas os bytes físicos mudam. MLID identifica conteúdo lógico; MPID identifica bytes físicos; MSID identificará uma versão histórica. MLID = H(domínio lógico || perfil || versão canônica || C(D)); MPID = H(domínio físico || B(D,L)). Para uma transformação sem perdas, MLID é invariante, enquanto MPID normalmente muda se os bytes mudarem. Igualdade de hash não é prova matemática absoluta de igualdade, mas evidência criptográfica sujeita à resistência a colisões. Transformações com perdas que alteram valores criam outra identidade lógica.
+
+A serialização canônica tabular preserva ordem, esquema, nulos, Unicode em bytes e bits IEEE 754. Outros perfis precisam definir igualdade explicitamente. Não confundir identidade com autenticação.
+
+![Merkle](../assets/merkle.pt-BR.svg)
+
+Árvores Merkle fornecem uma fundação para futura verificação parcial, deduplicação e compartilhamento de segmentos. A raiz experimental atual não integra MLID; fronteiras canônicas, provas e snapshots estão pendentes.
+
+## Morfologia e compressão
+
+![Morfologias](../assets/morphologies.pt-BR.svg)
+
+Linhas favorecem registros completos; colunas favorecem projeções estreitas; grupos híbridos reúnem campos frequentemente acessados juntos. Futuras morfologias incluem blocos multidimensionais, árvores, caminhos, canais temporais, adjacências e coordenadas esparsas. A compressão semântica deverá avaliar delta, dicionários, RLE, bit packing, esparsidade e Zstandard. Quantização com perdas exige nova identidade e consentimento explícito.
+
+## Modelo de decisão
+
+J(L) = S(L) + H × soma_q f(q) R(q,L) + W(L_atual,L). S é custo de armazenamento, H horizonte, f frequência, R custo de leitura e W custo de transformação. Todos em unidades comparáveis. Escolher uma morfologia somente se a economia esperada superar a incerteza; incluir histerese, cooldown, CPU, memória, tráfego e energia quando mensurável. A adaptação automática ainda não existe.
+
+## Evolução e acesso
+
+Snapshots futuros compartilharão segmentos imutáveis e manifestos verificáveis. Acesso remoto por intervalos HTTP deverá fixar a versão do objeto. Integrar Rust, Python, JavaScript/WASM, Arrow, DataFusion e ferramentas de importação/exportação; são metas, não integrações disponíveis. Um banco de dados poderá usar MORPH como backend sem tornar o formato um SGBD.
+
+## Validação
+
+Hipóteses: invariância lógica, redução de custo total sob cargas variáveis e economia de snapshots. Comparar com layouts fixos e formatos externos em operações equivalentes, incluindo custo de reorganização. Publicar dados, scripts, versões, hardware, mediana, p95 e incerteza. Originalidade e superioridade não comprovadas. Consulte RESEARCH.pt-BR.md.
+
+## Estado
+
+Genesis, Structure e Identity possuem código experimental. Somente tabelas são implementadas. CLI ainda Genesis; compilação, benchmarks, importação/exportação CSV/JSON, vetores de conformidade independentes e fuzzing permanecem sem confirmação ou pendentes. Density, Memory, Horizon, Evolution, Dimensions e Bridge são marcos futuros.
