@@ -1,5 +1,7 @@
 # Research program
 
+**English** | [Português (Brasil)](RESEARCH.pt-BR.md)
+
 ## Related work
 
 Adaptive physical layout is established research, not a novelty claim. Study H2O (Alagiannis, Idreos, Ailamaki, SIGMOD 2014): https://stratos.seas.harvard.edu/publications/h2o-hands-free-adaptive-store and HYRISE (Grund et al., PVLDB 2010): https://www.vldb.org/pvldb/vol4/p105-grund.pdf . Both investigate hybrid layouts in database systems. Further review must cover PAX, Lance, HDF5, Zarr, Arrow, Parquet, ORC, Iceberg and content-addressed storage. This is preliminary, not an exhaustive literature or patent search.
