@@ -21,3 +21,9 @@ CI publishes per-OS CSV. Record CPU, RAM, OS, Rust version and commit for local 
 ## Next steps
 
 Confirm v0.3.2 CI, collect results, extend distributions and types, measure memory and disk, add fuzzing and typed CLI. Density must measure compression and decoding costs without changing MLID.
+
+## Architecture and analytical prediction
+
+![Laboratory](../assets/benchmark-lab.svg)
+
+For 10,000 records, eight fields and nine bytes per cell, first-field projection theoretically reads 720 kB in Row, 180 kB in Hybrid and 90 kB in Column, excluding metadata. Savings: 75% and 87.5%. $B=nkg$, with n records, k fields in the group and g bytes per cell. Lower volume does not guarantee lower latency. CI 87 passed; measured CSV not retrieved.
