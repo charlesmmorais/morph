@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> Estado: Density (0.4.0 em desenvolvimento). Experimental.
+> Estado: v0.4.2 experimental; primitivas tipadas ainda não integradas.
 
 ## Por que MORPH?
 
@@ -120,7 +120,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.1 | Genesis | Código experimental |
 | 0.2 | Structure | Código experimental |
 | 0.3 | Identity | Código experimental |
-| 0.4 | Density | Planejado |
+| 0.4 | Density | Código experimental |
 | 0.5 | Memory | Planejado |
 | 0.6 | Horizon | Planejado |
 | 0.7 | Evolution | Planejado |
@@ -140,8 +140,16 @@ A escolha da licença aguarda confirmação do mantenedor.
 
 ![Arquitetura semântica](assets/semantic.pt-BR.svg)
 
-Segmentos por campo, Raw/RLE/Zstd, projeção seletiva e preservação de MLID. [Especificação e modelo matemático](spec/SEMANTIC.pt-BR.md). CI pendente; Delta, dicionário, bit packing e grupos híbridos planejados.
+Segmentos por campo, Raw/RLE/Zstd, projeção seletiva e preservação de MLID. [Especificação e modelo matemático](spec/SEMANTIC.pt-BR.md). CI 109 aprovada; Delta, dicionário, bit packing e grupos híbridos planejados.
 
 ## v0.4.2 — Density Intelligence
 
 Primitivas Delta, Bit Packing e Dictionary; integração ao contêiner e EXP-003 pendentes. [Modelos matemáticos e protocolo](spec/CODECS.pt-BR.md). CI 109 da v0.4.1 aprovada; novos testes não confirmados.
+
+## Galeria didática e laboratório
+
+![Codec examples](assets/codec-examples.pt-BR.svg)
+
+![Benchmark Lab](assets/benchmark-lab.pt-BR.svg)
+
+[Simulador Bit Packing (abrir HTML localmente)](examples/bit-packing.html) · [Auditoria documental](docs/DOCUMENTATION-AUDIT.pt-BR.md)
