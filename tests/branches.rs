@@ -120,3 +120,27 @@ fn torn_fork_and_invalid_links() -> io::Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn independent_branch_vector() -> io::Result<()> {
+    let hex = include_str!("branches.hex").trim();
+    let bytes: Vec<_> = (0..hex.len()).step_by(2)
+        .map(|i| u8::from_str_radix(&hex[i..i+2],16).unwrap()).collect();
+    let h = History::decode(&bytes)?;
+    assert_eq!(h.as_of(3)?.parent,h.as_of(1)?.id);
+    assert_eq!(h.read(h.branch_head("main").unwrap(),42)?.rows[0][0],Value::I64(110));
+    assert_eq!(h.read(h.branch_head("case-A").unwrap(),42)?.rows[0][0],Value::I64(120));
+    let p = path("branch-vector");
+    let mut s = Store::create_branched(&p.0)?;
+    let row = [vec![0]];
+    let mut t = h.read(h.as_of(1)?.id,42)?;
+    let a = s.commit(None,&[Put(42,&t,&row)])?;
+    t.rows[0][0] = Value::I64(110);
+    s.commit(Some(a),&[Put(42,&t,&row)])?;
+    let b = s.fork("case-A",a)?;
+    t.rows[0][0] = Value::I64(120);
+    s.commit_on("case-A",Some(b),&[Put(42,&t,&row)])?;
+    drop(s);
+    assert_eq!(fs::read(&p.0)?,bytes);
+    Ok(())
+}
