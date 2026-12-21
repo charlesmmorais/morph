@@ -6,6 +6,14 @@ use std::time::Duration;
 pub trait RangeSource {
     fn size(&mut self) -> io::Result<u64>;
     fn read_at(&mut self, start: u64, dst: &mut [u8]) -> io::Result<()>;
+
+    /// Fill independent buffers. Seek-based inputs use the sequential default.
+    fn read_many(&mut self, requests: &mut [(u64, Vec<u8>)]) -> io::Result<()> {
+        for (offset, data) in requests {
+            self.read_at(*offset, data)?;
+        }
+        Ok(())
+    }
 }
 
 impl<T: Read + Seek> RangeSource for T {
@@ -18,6 +26,7 @@ impl<T: Read + Seek> RangeSource for T {
 }
 
 /// Supply the length and strong ETag from the same object revision.
+#[derive(Clone)]
 pub struct HttpSource {
     agent: ureq::Agent,
     url: String,
@@ -62,5 +71,25 @@ impl RangeSource for HttpSource {
         body.read_exact(dst)?;
         if body.read(&mut [0])? != 0 { return Err(bad("excess range bytes")); }
         Ok(())
+    }
+
+    fn read_many(&mut self, requests: &mut [(u64, Vec<u8>)]) -> io::Result<()> {
+        if requests.len() > 8 { return Err(bad("HTTP fan-out exceeds eight")); }
+        if let [(offset, data)] = requests {
+            return self.read_at(*offset, data);
+        }
+        std::thread::scope(|scope| {
+            let mut handles = Vec::new();
+            for (offset, data) in requests {
+                let mut client = self.clone();
+                handles.push(std::thread::Builder::new().spawn_scoped(scope, move || {
+                    client.read_at(*offset, data)
+                })?);
+            }
+            for handle in handles {
+                handle.join().map_err(|_| io::Error::other("HTTP worker failed"))??;
+            }
+            Ok(())
+        })
     }
 }

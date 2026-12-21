@@ -1,5 +1,7 @@
 //! MORPH011. Stream bounded row groups and query verified column pages.
 mod source;
+mod intelligence;
+pub use intelligence::{Filter, Intelligence, Metrics, Options};
 pub use source::{HttpSource, RangeSource};
 use crate::identity::{self, Id};
 use crate::structure::{self, Field, Kind, Table, Value};
@@ -287,17 +289,22 @@ fn load(source: &mut impl RangeSource, g: &Group, i: usize, field: &Field,
     let page = &g.pages[i];
     let mut bytes = vec![0;page.size];
     source.read_at(page.offset,&mut bytes)?;
-    if identity::physical_id(&bytes[..])? != page.digest { return Err(bad("page digest mismatch")); }
-    let mut input = &bytes[..];
-    let mut values = Vec::with_capacity(g.count);
-    for _ in 0..g.count {
+    let values = decode_page(page,field,g.count,&bytes)?;
+    report.pages += 1;
+    report.bytes += page.size as u64;
+    Ok(values)
+}
+
+fn decode_page(page: &Page, field: &Field, count: usize, bytes: &[u8]) -> io::Result<Vec<Value>> {
+    if identity::physical_id(bytes)? != page.digest { return Err(bad("page digest mismatch")); }
+    let mut input = bytes;
+    let mut values = Vec::with_capacity(count);
+    for _ in 0..count {
         let limit = input.len();
         values.push(structure::decode_bounded(&mut input,field,limit)?);
     }
     if !input.is_empty() || stats(values.iter()) != page.bounds {
         return Err(bad("page data disagrees with index"));
     }
-    report.pages += 1;
-    report.bytes += page.size as u64;
     Ok(values)
 }
