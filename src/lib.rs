@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 pub mod structure;
+pub mod horizon;
 pub mod identity;
 pub mod memory;
 pub mod compaction;

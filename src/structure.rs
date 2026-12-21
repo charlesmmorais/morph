@@ -23,7 +23,7 @@ fn schema(fields:&[Field],rows:usize)->io::Result<()> {
  for f in fields {if f.id==0||f.name.is_empty()||f.name.len()>1024||!ids.insert(f.id)||!names.insert(&f.name){return Err(bad())}}
  Ok(())
 }
-fn encode(w:&mut Vec<u8>,f:&Field,v:&Value)->io::Result<()> {
+pub(crate) fn encode(w:&mut Vec<u8>,f:&Field,v:&Value)->io::Result<()> {
  if matches!(v,Value::Null){if !f.nullable{return Err(bad())}w.push(0);return Ok(())}
  w.push(1);
  match (f.kind,v){
@@ -35,9 +35,10 @@ fn encode(w:&mut Vec<u8>,f:&Field,v:&Value)->io::Result<()> {
  _=>return Err(bad())}
  if w.len()>LIMIT{return Err(bad())}Ok(())
 }
-fn decode(r:&mut impl Read,f:&Field)->io::Result<Value>{
+fn decode(r:&mut impl Read,f:&Field)->io::Result<Value>{decode_bounded(r,f,LIMIT)}
+pub(crate) fn decode_bounded(r:&mut impl Read,f:&Field,max:usize)->io::Result<Value>{
  match take::<1>(r)?[0]{0 if f.nullable=>return Ok(Value::Null),1=>{},_=>return Err(bad())}
- Ok(match f.kind{Kind::I64=>Value::I64(i64::from_le_bytes(take(r)?)),Kind::F64=>Value::F64(u64::from_le_bytes(take(r)?)),Kind::Bool=>match take::<1>(r)?[0]{0=>Value::Bool(false),1=>Value::Bool(true),_=>return Err(bad())},Kind::Utf8=>Value::Utf8(String::from_utf8(blob(r,LIMIT)?).map_err(|_|bad())?),Kind::Bytes=>Value::Bytes(blob(r,LIMIT)?)})
+ Ok(match f.kind{Kind::I64=>Value::I64(i64::from_le_bytes(take(r)?)),Kind::F64=>Value::F64(u64::from_le_bytes(take(r)?)),Kind::Bool=>match take::<1>(r)?[0]{0=>Value::Bool(false),1=>Value::Bool(true),_=>return Err(bad())},Kind::Utf8=>Value::Utf8(String::from_utf8(blob(r,max)?).map_err(|_|bad())?),Kind::Bytes=>Value::Bytes(blob(r,max)?)})
 }
 fn partition(groups:&[Vec<usize>],n:usize)->io::Result<()>{
  let mut seen=vec![false;n];for g in groups{if g.is_empty(){return Err(bad())}for &i in g{if i>=n||seen[i]{return Err(bad())}seen[i]=true;}}

@@ -1,6 +1,6 @@
 [package]
 name = "morph-format"
-version = "0.5.4"
+version = "0.6.0"
 edition = "2021"
 description = "Experimental morphological data format reference implementation"
 
@@ -8,3 +8,4 @@ description = "Experimental morphological data format reference implementation"
 sha2 = "0.10"
 
 zstd = "0.13"
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
