@@ -16,3 +16,7 @@
 Cada marco exige testes, alterações na especificação, limitações documentadas e evidências reproduzíveis. Não há compromisso de datas ou garantias de desempenho.
 
 A universalidade é transversal: definir contratos de perfis desde M02; validar documentos, séries temporais, grafos, tensores, vetores, geometrias, matrizes esparsas e objetos binários progressivamente, com critérios próprios de conformidade. M07 não implica suporte universal completo.
+
+## Pendências antes de Density
+
+Confirmar CI e testes Genesis/Structure/Identity; adicionar vetores independentes, fuzzing, CLI tipada, importação/exportação CSV/JSON e benchmarks iniciais. A publicação de código não encerra o marco. [Visão consolidada](docs/VISION.pt-BR.md).
