@@ -1,0 +1,42 @@
+name: Horizon Intelligence
+on:
+  workflow_dispatch:
+  push:
+    branches: [horizon-intelligence-v0.6.1, main]
+    paths: ['src/horizon/**', 'examples/intelligence_lab.rs', '.github/workflows/intelligence.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: |
+          cargo build --release --example intelligence_lab
+          target/release/examples/intelligence_lab | tee local.csv
+          target/release/examples/intelligence_lab fixture > exp006.morph
+      - uses: actions/upload-artifact@v7
+        id: data
+        with:
+          path: exp006.morph
+          archive: false
+          retention-days: 1
+      - name: Query the synthetic object through signed HTTPS ranges
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.data.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          url=$(curl -fsS -o /dev/null -w '%{redirect_url}' -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip")
+          unset GH_TOKEN
+          echo "::add-mask::$url"
+          [[ "$url" == https://* ]]
+          etag=$(curl -fsSI "$url" | awk 'tolower($1)=="etag:" {print $2}' | tr -d '\r')
+          MORPH_URL="$url" MORPH_ETAG="$etag" target/release/examples/intelligence_lab remote | tee remote.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp006
+          path: '*.csv'
