@@ -1,5 +1,7 @@
 # MORPH
 
+![MORPH](assets/banner.pt-BR.svg)
+
 [English](README.md) | **Português (Brasil)**
 
 **Morphological Data Format — Um formato. Muitas morfologias.**
@@ -17,6 +19,42 @@ Os padrões de acesso aos dados mudam. Um conjunto de dados pode ser gravado seq
 **Um formato. Muitas morfologias.**
 
 O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries temporais, grafos, tensores, vetores, geometrias, matrizes esparsas e objetos binários em uma infraestrutura extensível comum. Cada perfil define seu modelo lógico, regras de equivalência, serialização canônica e layouts físicos permitidos. Identidade, integridade, manifestos e acesso seletivo constituem serviços compartilhados. A implementação atual suporta somente o perfil tabular; os demais são objetivos de pesquisa e desenvolvimento.
+
+![Arquitetura universal](assets/architecture.pt-BR.svg)
+
+| Perfil | Aplicações | Morfologias candidatas |
+|---|---|---|
+| Tabelas | Registros empresariais e financeiros | Linhas, colunas, grupos |
+| Documentos | JSON e hierarquias | Árvores, caminhos |
+| Séries temporais | IoT e telemetria | Blocos temporais, canais |
+| Grafos | Redes e relacionamentos | Arestas, adjacências |
+| Tensores | Ciência e aprendizado de máquina | Blocos densos e esparsos |
+| Vetores | Embeddings e IA | Contíguo, blocos |
+| Geoespaciais | Mapas e geometrias | Regiões espaciais |
+| Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
+| Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Princípios fundamentais
+
+- **Morfologia adaptativa:** reorganizar segmentos quando a economia esperada superar o custo de transformação.
+- **Identidade lógica:** preservar a identidade do conteúdo entre representações físicas sem perdas.
+- **Codificação semântica:** selecionar codificações conforme tipos e propriedades dos dados.
+- **Versionamento estrutural:** compartilhar segmentos imutáveis entre snapshots.
+- **Acesso seletivo:** recuperar apenas os segmentos necessários.
+- **Autodescrição:** armazenar esquema e descritores explícitos.
+- **Interoperabilidade:** oferecer especificação pública e integrações externas.
+
+## Morfologias físicas
+
+![Layouts por linhas, colunas e grupos](assets/morphologies.pt-BR.svg)
+
+Um grupo com todos os campos favorece acesso a registros completos; grupos unitários permitem projeção colunar; grupos híbridos reúnem campos frequentemente consultados juntos. A biblioteca Structure já permite definir essas três organizações para tabelas. A seleção automática permanece planejada.
+
+## Identidade e evolução
+
+A visão distingue identidade lógica (MLID), identidade física (MPID) e identidade histórica de snapshots. Uma transformação sem perdas deve preservar MLID mesmo quando MPID muda. A serialização canônica será específica de cada perfil; igualdade de grafos, ordem de documentos e semântica numérica não serão presumidas.
+
+O motor adaptativo deverá minimizar o custo total: armazenamento + leituras previstas + reescrita. A adaptação somente ocorrerá quando a economia esperada superar a margem de incerteza. Essas hipóteses serão avaliadas experimentalmente, incluindo custos de transformação.
 
 ## Arquitetura
 
@@ -47,6 +85,23 @@ cargo run -- transpose example.morph column.morph
 - [Histórico de alterações](CHANGELOG.pt-BR.md)
 
 Todos os documentos acima possuem versões em inglês e português.
+
+## Evolução do projeto
+
+| Versão | Marco | Estado |
+|---|---|---|
+| 0.1 | Genesis | Código experimental |
+| 0.2 | Structure | Código experimental |
+| 0.3 | Identity | Planejado |
+| 0.4 | Density | Planejado |
+| 0.5 | Memory | Planejado |
+| 0.6 | Horizon | Planejado |
+| 0.7 | Evolution | Planejado |
+| 0.8 | Dimensions | Planejado |
+| 0.9 | Bridge | Planejado |
+| 1.0 | Morph | Especificação estável futura |
+
+[Contrato de perfis](spec/PROFILES.pt-BR.md). Compilação e benchmarks ainda não confirmados; somente o perfil tabular possui código experimental. Os diagramas universais representam a arquitetura-alvo.
 
 ## Contribuições
 
