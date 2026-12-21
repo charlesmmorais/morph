@@ -19,3 +19,14 @@ Raw: incompressíveis; RLE: repetições; Zstd: geral (implementados). Delta: se
 ## Validação e limites
 
 CI 96 da v0.4.0 aprovada: https://github.com/charlesmmorais/morph/actions/runs/50722063437 . Novos testes verificam roundtrip, projeção, MLID e truncamento; execução pendente. Zstd usa dependência Rust zstd 0.13. Diretório não contém esquema completo; nomes duplicados em campos ignorados não são detectados. Limites de memória e conformidade independente ainda exigem testes. EXP-003 deverá medir tamanho, latência, bytes lidos e custo de codificação em distribuições repetitivas, aleatórias e temporais. Sem resultados medidos. Próximo: codecs tipados e grupos híbridos, antes de Memory.
+
+## Comparação interna
+
+| Recurso | MORPH002 | MORPH003 | MORPH004 |
+|---|---|---|---|
+| Compressão | — | RLE | Raw/RLE/Zstd |
+| Projeção seletiva | ✓ | — | ✓ |
+| Grupos híbridos | ✓ | ✓ | Futuro |
+| MLID | ✓ | ✓ | ✓ |
+
+[CI 109](https://github.com/charlesmmorais/morph/actions/runs/50722372016) aprovada.
