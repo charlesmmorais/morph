@@ -130,3 +130,9 @@ cargo run -- transpose example.morph column.morph
 Use small reviewed changes, reproducible tests, and explicit specification updates. Never advertise planned features as implemented. Security-sensitive parser changes require malformed-input tests.
 
 License selection pending maintainer confirmation.
+
+## Density Semantic — v0.4.1 experimental
+
+![Semantic architecture](assets/semantic.svg)
+
+Field segments, Raw/RLE/Zstd, selective projection and MLID preservation. [Specification and mathematical model](spec/SEMANTIC.md). CI pending; Delta, dictionary, bit packing and hybrid groups planned.
