@@ -3,6 +3,7 @@ use crate::identity::{self, Id, LogicalProfile};
 use std::{collections::BTreeSet, io};
 
 pub mod query;
+pub mod storage;
 mod analytics;
 pub use analytics::{Network, Rank, WeightedPath, Partition, Patterns};
 mod intelligence;

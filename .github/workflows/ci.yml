@@ -83,3 +83,17 @@ jobs:
         with:
           name: graph-performance-${{ matrix.os }}
           path: performance.json
+      - name: EXP-013 Graph Storage
+        shell: bash
+        run: |
+          set -eo pipefail
+          sizes="100000"
+          if [[ "$RUNNER_OS" == Linux ]]; then sizes="10000000 100000000"; fi
+          for m in $sizes; do
+            cargo run --release --example storage_lab -- "lab-$m.morph" "$m" | tee "storage-$m.json"
+            rm "lab-$m.morph"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graph-storage-${{ matrix.os }}
+          path: storage-*.json
