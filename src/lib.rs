@@ -59,3 +59,5 @@ mod tests {
         write(&mut b,&d,Layout::Column).unwrap(); assert_eq!(read(&b[..]).unwrap().0,d);
     }
 }
+
+pub mod codecs;
