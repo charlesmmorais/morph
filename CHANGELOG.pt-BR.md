@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 0.4.0 — Density (desenvolvimento)
+
+- Envelope MORPH003, blocos raw/RLE limitados, testes e especificação bilíngue. CI pendente.
+
 ## 0.3.2 — Benchmark Lab (desenvolvimento)
 
 - Benchmark determinístico, CSV bruto, CI multiplataforma e documentação bilíngue. CI 76 da v0.3.1 aprovada; novos resultados pendentes.
