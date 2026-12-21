@@ -1,5 +1,6 @@
 //! Linear and branched histories. See spec/MEMORY.md and spec/BRANCHES.md.
 use crate::identity::{self, Id, LogicalProfile};
+use crate::merge::{self, Conflict, MergeRecord, Side};
 use crate::structure::{self, Table};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
@@ -60,6 +61,7 @@ pub struct Snapshot {
     /// Logical ancestor, which can differ from the preceding file record.
     pub parent: Id,
     pub branch: String,
+    pub merge: Option<MergeRecord>,
     pub id: Id,
     objects: BTreeMap<u64, Segment>,
 }
@@ -190,6 +192,7 @@ impl History {
             Some(source)
         };
         let mut objects = base.map(|s| s.objects.clone()).unwrap_or_default();
+        let mut merge = None;
         let mut last = 0;
         for _ in 0..count {
             let key = u64::from_le_bytes(fixed(&mut body)?);
@@ -199,7 +202,11 @@ impl History {
             last = key;
             match fixed::<1>(&mut body)?[0] {
                 0 => { objects.remove(&key).ok_or_else(bad)?; }
-                1 => {
+                tag @ (1 | 2) => {
+                    if tag == 2 {
+                        if count != 1 || !self.is_branched() { return Err(bad()); }
+                        merge = Some(read_merge(&mut body, key)?);
+                    }
                     if !objects.contains_key(&key) && self.used.contains(&key) {
                         return Err(bad());
                     }
@@ -215,6 +222,10 @@ impl History {
                     if !identity::verify_table(Cursor::new(data), mlid, mpid)? {
                         return Err(bad());
                     }
+                    if let Some(record) = &merge {
+                        let expected = merge::replay(self, parent, record)?;
+                        if identity::logical_id(&expected)? != mlid { return Err(bad()); }
+                    }
                     objects.insert(key, Segment { mlid, mpid, range: start..start + size });
                 }
                 _ => return Err(bad()),
@@ -223,7 +234,7 @@ impl History {
         if !body.is_empty() || objects.len() > MAX_OBJECTS {
             return Err(bad());
         }
-        Ok((Snapshot { generation, parent, branch, id, objects }, len + 36))
+        Ok((Snapshot { generation, parent, branch, id, objects, merge }, len + 36))
     }
 }
 
@@ -232,7 +243,31 @@ pub enum Change<'a> {
     Delete(u64),
 }
 
-fn frame(h: &History, name: &str, parent: Id, changes: &[Change<'_>]) -> io::Result<Vec<u8>> {
+fn read_merge(body: &mut &[u8], object: u64) -> io::Result<MergeRecord> {
+    let source = fixed(body)?;
+    let base = fixed(body)?;
+    let key = u32::from_le_bytes(fixed(body)?);
+    let count = number(body)?;
+    if count > 1_000_000 || count > body.len() / 13 { return Err(bad()); }
+    let mut decisions = BTreeMap::new();
+    for _ in 0..count {
+        let row = i64::from_le_bytes(fixed(body)?);
+        let field = u32::from_le_bytes(fixed(body)?);
+        let c = Conflict { row, field: (field != 0).then_some(field) };
+        let choice = match fixed::<1>(body)?[0] {
+            0 => Side::Target,
+            1 => Side::Source,
+            _ => return Err(bad()),
+        };
+        if decisions.last_key_value().is_some_and(|(last, _)| *last >= c) {
+            return Err(bad());
+        }
+        decisions.insert(c, choice);
+    }
+    Ok(MergeRecord { object, key, source, base, decisions })
+}
+
+fn frame(h: &History, name: &str, parent: Id, changes: &[Change<'_>], merge: Option<&MergeRecord>) -> io::Result<Vec<u8>> {
     if changes.len() > MAX_OBJECTS || h.snapshots.len() >= MAX_SNAPSHOTS
         || !valid_name(name) || (!h.is_branched() && name != MAIN) {
         return Err(bad());
@@ -263,7 +298,21 @@ fn frame(h: &History, name: &str, parent: Id, changes: &[Change<'_>]) -> io::Res
                 if h.valid_len() + out.len() + 77 + data.len() + 32 > LIMIT {
                     return Err(bad());
                 }
-                out.push(1);
+                if let Some(m) = merge {
+                    if m.object != key || changes.len() != 1 { return Err(bad()); }
+                    out.push(2);
+                    out.extend(m.source);
+                    out.extend(m.base);
+                    out.extend(m.key.to_le_bytes());
+                    out.extend((m.decisions.len() as u32).to_le_bytes());
+                    for (conflict, side) in &m.decisions {
+                        out.extend(conflict.row.to_le_bytes());
+                        out.extend(conflict.field.unwrap_or(0).to_le_bytes());
+                        out.push(*side as u8);
+                    }
+                } else {
+                    out.push(1);
+                }
                 out.extend(Table::PROFILE_ID.to_le_bytes());
                 out.extend(Table::CANONICAL_VERSION.to_le_bytes());
                 out.extend(identity::logical_id(*table)?);
@@ -331,7 +380,7 @@ impl Store {
         if !self.history.is_branched() || name == MAIN || self.history.branch_head(name).is_some() {
             return Err(bad());
         }
-        self.append(name, base, &[])
+        self.append(name, base, &[], None)
     }
 
     pub fn commit_on(&mut self, name: &str, expected: Option<Id>, changes: &[Change<'_>])
@@ -341,15 +390,20 @@ impl Store {
             || (expected.is_none() && name != MAIN) {
             return Err(io::Error::new(io::ErrorKind::InvalidInput, "missing branch, stale head or empty commit"));
         }
-        self.append(name, expected.unwrap_or(ZERO), changes)
+        self.append(name, expected.unwrap_or(ZERO), changes, None)
     }
 
-    fn append(&mut self, name: &str, parent: Id, changes: &[Change<'_>]) -> io::Result<Id> {
+    pub(crate) fn append_merge(&mut self, name: &str, parent: Id, changes: &[Change<'_>],
+                               record: &MergeRecord) -> io::Result<Id> {
+        self.append(name, parent, changes, Some(record))
+    }
+
+    fn append(&mut self, name: &str, parent: Id, changes: &[Change<'_>], merge: Option<&MergeRecord>) -> io::Result<Id> {
         if self.failed
             || self.file.metadata()?.len() != self.history.valid_len() as u64 {
             return Err(io::Error::other("reopen and verify Memory head"));
         }
-        let bytes = frame(&self.history, name, parent, changes)?;
+        let bytes = frame(&self.history, name, parent, changes, merge)?;
         let (snapshot, _) = self.history.parse(&bytes)?;
         let id = snapshot.id;
         let (data, marker) = bytes.split_at(bytes.len() - 32);
