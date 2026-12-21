@@ -1,0 +1,14 @@
+# Roadmap
+
+- M00 Genesis: bounded integer format, row/column conversion, malformed input tests, CI.
+- M01 Structure: typed schema, field IDs, independent segments and projection.
+- M02 Identity: canonical serialization, cryptographic hashes, golden vectors.
+- M03 Density: bounded codecs and measured selection.
+- M04 Memory: immutable manifests, snapshots, crash-injection tests.
+- M05 Horizon: range reads and consistency checks.
+- M06 Evolution: workload traces, cost model, adaptation and comparative benchmarks.
+- M07 Dimensions: evaluate nested and multidimensional profiles.
+- M08 Bridge: Arrow interoperability and independent reader.
+- v1.0: stable specification only after conformance, fuzzing, recovery and interoperability gates.
+
+Every milestone requires tests, specification changes, documented limitations and reproducible evidence. No dates or performance guarantees are implied.
