@@ -44,3 +44,7 @@ Primitivas Delta, Bit Packing e Dictionary; integração ao contêiner e EXP-003
 ## v0.4.3 — Density Integration
 
 MORPH005: Packing e Delta + Packing para I64 sem nulos; leitor MORPH004 compatível. [Especificação e modelos matemáticos](spec/INTEGRATION.pt-BR.md). CI, Dictionary e grupos híbridos pendentes.
+
+## v0.4.4 — Density Hybrid
+
+MORPH006 grupos contíguos comprimidos; MORPH007 Dictionary UTF8. [Especificação, exemplo e matemática](spec/HYBRID.pt-BR.md). CI pendente. Próximo: v0.4.5 Density Validation; v0.5 Memory; v0.6 Horizon; v0.7 Evolution; v0.8 Dimensions; v0.9 Bridge; v1.0 Morph.
