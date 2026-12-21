@@ -22,7 +22,7 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 
 A manifest maps logical row intervals and stable field identifiers to physical segments. Each segment may use row, column or grouped-field layout. A layout is a partition of fields into disjoint groups, with a defined ordering inside each group. Segments are immutable after publication. Readers project requested fields and reconstruct row order. Future codecs operate independently per segment.
 
-Canonical identity is proposed as SHA-256 over domain-separated canonical schema and ordered canonical cell stream. Length prefixes, null tags, fixed byte order and exact floating-point semantics must be specified before implementation. Physical digests cover encoded bytes separately. Snapshot identity includes parent and manifest references, and is distinct from content identity. Merkle leaves must use logical boundaries independent of physical segmentation. Lossy transforms create a new logical identity.
+The original vision proposed canonical identity as SHA-256 over domain-separated canonical schema and ordered canonical cell stream. Length prefixes, null tags, fixed byte order and exact floating-point semantics must be specified before implementation. Physical digests cover encoded bytes separately. Snapshot identity includes parent and manifest references, and is distinct from content identity. Merkle leaves must use logical boundaries independent of physical segmentation. Lossy transforms create a new logical identity.
 
 ## Adaptation
 
@@ -36,6 +36,6 @@ Future snapshots use append-only segments and checksummed manifests. Commit reco
 
 Treat all file bytes as hostile. Validate bounds before allocation, reject overflow and unsupported codecs, cap decompression and recursion, fuzz parsers. Hashes detect corruption but do not authenticate an untrusted publisher without a trusted root or signature. Historical snapshots can retain deleted sensitive information; explicit retention and compaction policies are required.
 
-## Scope
+## Scope and status
 
-Genesis is a small fixed-width integer profile. General schemas, segment manifests, cryptographic identity, compression, remote IO, and adaptation are later milestones. No SQL, ACID or universal data model claims.
+Genesis, Structure and Identity have experimental code: typed table schema, physical groups, selective projection, MLID/MPID and Merkle root. Snapshot manifests, compression, remote IO and adaptation remain future work. Not a DBMS. See [consolidated vision](VISION.md) and [Identity](../spec/IDENTITY.md). Build unconfirmed.
