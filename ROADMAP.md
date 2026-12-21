@@ -14,3 +14,5 @@
 - v1.0: stable specification only after conformance, fuzzing, recovery and interoperability gates.
 
 Every milestone requires tests, specification changes, documented limitations and reproducible evidence. No dates or performance guarantees are implied.
+
+Universality is cross-cutting: define profile contracts from M02; progressively validate documents, time series, graphs, tensors, vectors, geometries, sparse matrices and binary objects with profile-specific conformance criteria. M07 does not imply complete universal support.
