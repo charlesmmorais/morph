@@ -20,3 +20,9 @@ A universalidade é transversal: definir contratos de perfis desde M02; validar 
 ## Pendências antes de Density
 
 Confirmar CI e testes Genesis/Structure/Identity; adicionar vetores independentes, fuzzing, CLI tipada, importação/exportação CSV/JSON e benchmarks iniciais. A publicação de código não encerra o marco. [Visão consolidada](docs/VISION.pt-BR.md).
+
+## Density Semantic — v0.4.1 experimental
+
+![Arquitetura semântica](assets/semantic.pt-BR.svg)
+
+Segmentos por campo, Raw/RLE/Zstd, projeção seletiva e preservação de MLID. [Especificação e modelo matemático](spec/SEMANTIC.pt-BR.md). CI pendente; Delta, dicionário, bit packing e grupos híbridos planejados.
