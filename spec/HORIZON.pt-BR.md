@@ -1,5 +1,6 @@
 # Horizon v0.6.0 · MORPH011
 
+[Horizon Intelligence v0.6.1](INTELLIGENCE.pt-BR.md) combina filtros AND/OR aninhados, cache de páginas verificadas, união de intervalos e leituras HTTP paralelas opcionais. Os arquivos MORPH011 continuam compatíveis.
 [English](HORIZON.md) · **Português** · [Leitor e gravador](../src/horizon/mod.rs) · [Fontes por intervalo](../src/horizon/source.rs) · [Testes](../tests/horizon.rs) · [EXP-005](../docs/EXP-005.pt-BR.md)
 
 ## Como ler parte de uma tabela imutável
@@ -63,7 +64,7 @@ O [exemplo HTTP](../examples/horizon_http.rs) usa HTTPS, o tamanho explícito do
 cargo run --release --example horizon_http -- "$URL" "$LENGTH" "$ETAG" "$INDEX_HEX" 2 1 42010 42019
 ```
 
-O adaptador solicita a codificação identity e envia Range e If-Match. Uma leitura iniciada em $o$ com $n>0$ bytes termina em $o+n-1$, inclusive. Exige resposta 206, Content-Range exato com o tamanho total, o ETag fixado e o comprimento correto do corpo. Rejeita mudanças de versão, intervalos ignorados, redirecionamentos e conteúdo transformado. O tempo limite por requisição é de 30 segundos. Para testes, HTTP sem TLS fica restrito ao endereço IPv4 local 127.0.0.1 com porta explícita. Serviços em nuvem precisam oferecer essas garantias. Autenticação específica de provedores, novas tentativas e agrupamento de requisições ficam para etapas futuras.
+O adaptador solicita a codificação identity e envia Range e If-Match. Uma leitura iniciada em $o$ com $n>0$ bytes termina em $o+n-1$, inclusive. Exige resposta 206, Content-Range exato com o tamanho total, o ETag fixado e o comprimento correto do corpo. Rejeita mudanças de versão, intervalos ignorados, redirecionamentos e conteúdo transformado. O tempo limite por requisição é de 30 segundos. Para testes, HTTP sem TLS fica restrito ao endereço IPv4 local 127.0.0.1 com porta explícita. Serviços em nuvem precisam oferecer essas garantias. Autenticação específica de provedores e novas tentativas ficam para etapas futuras.
 
 ## Contrato binário
 

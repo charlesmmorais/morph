@@ -10,7 +10,7 @@
 
 MORPH é um formato binário experimental e autodescritivo, concebido para separar a identidade lógica dos dados de sua representação física. Seu objetivo é permitir a evolução do armazenamento conforme os padrões de utilização, preservando o significado das informações.
 
-> **v0.6.0 · Horizon** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/runs/50793558659)
+> **v0.6.1 · Horizon Intelligence** · Experimental · [CI · Ubuntu, Windows, macOS](https://github.com/charlesmmorais/morph/actions/workflows/ci.yml)
 
 ## Por que MORPH?
 
@@ -35,6 +35,21 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Geoespaciais | Mapas e geometrias | Regiões espaciais |
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
+
+## Horizon Intelligence · v0.6.1
+
+[Horizon Intelligence v0.6.1](spec/INTELLIGENCE.pt-BR.md) combina filtros AND/OR aninhados, cache de páginas verificadas, união de intervalos e leituras HTTP paralelas opcionais. Os arquivos MORPH011 continuam compatíveis.
+
+![Horizon Intelligence](assets/intelligence.pt-BR.svg)
+
+[EXP-006](docs/EXP-006.pt-BR.md) retornou as mesmas 256 linhas com **8 requisições separadas, 4 agrupadas ou 0 com o cache quente** após a abertura. A união com lacunas transferiu 25% mais bytes.
+
+![EXP-006](assets/exp006.pt-BR.svg)
+
+```sh
+cargo test --test intelligence
+cargo run --release --example intelligence_lab
+```
 
 ## Dez valores em 100.000 linhas
 
@@ -202,7 +217,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.3 | Identity | Código experimental |
 | 0.4 | Density | Código experimental |
 | 0.5 | Memory | Mesclagens, ramos e tabelas bitemporais experimentais, proposta de grafos |
-| 0.6 | Horizon | Leituras experimentais por intervalo |
+| 0.6.1 | Horizon Intelligence | Leituras experimentais por intervalo |
 | 0.7 | Evolution | Planejado |
 | 0.8 | Dimensions | Planejado |
 | 0.9 | Bridge | Planejado |

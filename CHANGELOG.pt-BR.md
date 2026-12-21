@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.6.1 — Horizon Intelligence · Experimental
+
+- [Horizon Intelligence v0.6.1](spec/INTELLIGENCE.pt-BR.md) combina filtros AND/OR aninhados, cache de páginas verificadas, união de intervalos e leituras HTTP paralelas opcionais. Os arquivos MORPH011 continuam compatíveis.
+- [EXP-006](docs/EXP-006.pt-BR.md) retornou as mesmas 256 linhas com **8 requisições separadas, 4 agrupadas ou 0 com o cache quente** após a abertura. A união com lacunas transferiu 25% mais bytes.
+
 ## 0.6.0 — Horizon · Experimental
 
 - [Horizon v0.6.0](spec/HORIZON.pt-BR.md) lê colunas e intervalos de linhas de tabelas imutáveis MORPH011. Um filtro I64 pode eliminar grupos inteiros. Os leitores local e HTTPS verificam o diretório e cada página solicitada.

@@ -69,3 +69,11 @@ De Genesis a Density, há armazenamento experimental de tabelas, compressão, pr
 ![empresa.morph](../assets/graph-profiles.pt-BR.svg)
 
 O grafo armazena um ID de objeto estável. O snapshot determina qual revisão desse objeto está visível.
+
+## Horizon Intelligence · v0.6.1
+
+[Horizon Intelligence v0.6.1](../spec/INTELLIGENCE.pt-BR.md) combina filtros AND/OR aninhados, cache de páginas verificadas, união de intervalos e leituras HTTP paralelas opcionais. Os arquivos MORPH011 continuam compatíveis. O planejador descarta grupos antes de carregar filtros e adia a projeção até encontrar linhas válidas. A concorrência HTTP é opcional.
+
+![Horizon Intelligence](../assets/intelligence.pt-BR.svg)
+
+[EXP-006](EXP-006.pt-BR.md) retornou as mesmas 256 linhas com **8 requisições separadas, 4 agrupadas ou 0 com o cache quente** após a abertura. A união com lacunas transferiu 25% mais bytes.

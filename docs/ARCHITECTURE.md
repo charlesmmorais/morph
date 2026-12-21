@@ -69,3 +69,11 @@ Genesis through Density provide experimental table storage, compression, project
 ![empresa.morph](../assets/graph-profiles.svg)
 
 The graph stores a stable object ID. The snapshot determines which revision of that object is visible.
+
+## Horizon Intelligence · v0.6.1
+
+[Horizon Intelligence v0.6.1](../spec/INTELLIGENCE.md) combines nested AND/OR filters, a verified page cache, range merging and optional parallel HTTP reads. MORPH011 files remain compatible. The planner prunes groups before loading filters and delays projection until rows match. HTTP concurrency is opt-in.
+
+![Horizon Intelligence](../assets/intelligence.svg)
+
+[EXP-006](EXP-006.md) returned the same 256 rows with **8 separate requests, 4 merged requests or 0 with a warm cache** after opening. Merging across gaps transferred 25% more bytes.

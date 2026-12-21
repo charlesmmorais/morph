@@ -1,5 +1,6 @@
 # Horizon v0.6.0 · MORPH011
 
+[Horizon Intelligence v0.6.1](INTELLIGENCE.md) combines nested AND/OR filters, a verified page cache, range merging and optional parallel HTTP reads. MORPH011 files remain compatible.
 **English** · [Português](HORIZON.pt-BR.md) · [Reader and writer](../src/horizon/mod.rs) · [Range sources](../src/horizon/source.rs) · [Tests](../tests/horizon.rs) · [EXP-005](../docs/EXP-005.md)
 
 ## Read one part of an immutable table
@@ -63,7 +64,7 @@ An all-null predicate page has no bounds and is skipped. Bounds only exclude gro
 cargo run --release --example horizon_http -- "$URL" "$LENGTH" "$ETAG" "$INDEX_HEX" 2 1 42010 42019
 ```
 
-The adapter requests identity encoding and sends Range and If-Match. A request starting at $o$ for $n>0$ bytes ends at $o+n-1$ inclusive. Require status 206, the exact Content-Range including object size, the pinned ETag and exact body length. Reject revision changes, ignored ranges, redirects and transformed content. The request timeout is 30 seconds. Plain HTTP is restricted to IPv4 loopback with an explicit port for tests. Cloud endpoints must provide these semantics. Provider-specific authentication, retries and range coalescing remain open.
+The adapter requests identity encoding and sends Range and If-Match. A request starting at $o$ for $n>0$ bytes ends at $o+n-1$ inclusive. Require status 206, the exact Content-Range including object size, the pinned ETag and exact body length. Reject revision changes, ignored ranges, redirects and transformed content. The request timeout is 30 seconds. Plain HTTP is restricted to IPv4 loopback with an explicit port for tests. Cloud endpoints must provide these semantics. Provider-specific authentication and retries remain open.
 
 ## Binary contract
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1 — Horizon Intelligence · Experimental
+
+- [Horizon Intelligence v0.6.1](spec/INTELLIGENCE.md) combines nested AND/OR filters, a verified page cache, range merging and optional parallel HTTP reads. MORPH011 files remain compatible.
+- [EXP-006](docs/EXP-006.md) returned the same 256 rows with **8 separate requests, 4 merged requests or 0 with a warm cache** after opening. Merging across gaps transferred 25% more bytes.
+
 ## 0.6.0 — Horizon · Experimental
 
 - [Horizon v0.6.0](spec/HORIZON.md) reads selected columns and row ranges from immutable MORPH011 tables. An I64 filter can skip entire groups. Local and HTTPS readers verify the directory and each requested page.

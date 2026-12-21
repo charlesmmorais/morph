@@ -75,3 +75,11 @@ Genesis, Structure, Identity and Density have experimental table implementations
 ![empresa.morph](../assets/graph-profiles.svg)
 
 The graph stores a stable object ID. The snapshot determines which revision of that object is visible.
+
+## Horizon Intelligence · v0.6.1
+
+[Horizon Intelligence v0.6.1](../spec/INTELLIGENCE.md) combines nested AND/OR filters, a verified page cache, range merging and optional parallel HTTP reads. MORPH011 files remain compatible. A useful access plan depends on the price of a round trip as well as the number of bytes. The same logical result lets us compare those costs without rewriting the file.
+
+![Horizon Intelligence](../assets/intelligence.svg)
+
+[EXP-006](EXP-006.md) returned the same 256 rows with **8 separate requests, 4 merged requests or 0 with a warm cache** after opening. Merging across gaps transferred 25% more bytes.

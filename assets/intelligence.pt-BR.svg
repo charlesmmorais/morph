@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="416" viewBox="0 0 960 416" role="img"><title>Horizon Intelligence  /  Uma consulta, quatro grupos</title><rect width="960" height="416" rx="18" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" fill="#f4f8ff">
+<text x="36" y="46" fill="#f4f8ff" font-size="25" text-anchor="start">Horizon Intelligence  /  Uma consulta, quatro grupos</text>
+<text x="36" y="82" fill="#60e4ca" font-size="20" text-anchor="start">256 ≤ f1 ≤ 767    AND    ( f3 = 0    OR    f3 = 3 )</text>
+<rect x="36" y="111" width="210" height="104" rx="6" fill="#203048"/><text x="141" y="148" fill="white" font-size="20" text-anchor="middle">0 – 255</text>
+<text x="141" y="188" fill="#b0c1d8" font-size="18" text-anchor="middle">Descartar</text>
+<rect x="262" y="111" width="210" height="104" rx="6" fill="#1a4251"/><text x="367" y="148" fill="white" font-size="20" text-anchor="middle">256 – 511</text>
+<text x="367" y="188" fill="#60e4ca" font-size="18" text-anchor="middle">128 linhas</text>
+<rect x="488" y="111" width="210" height="104" rx="6" fill="#1a4251"/><text x="593" y="148" fill="white" font-size="20" text-anchor="middle">512 – 767</text>
+<text x="593" y="188" fill="#60e4ca" font-size="18" text-anchor="middle">128 linhas</text>
+<rect x="714" y="111" width="210" height="104" rx="6" fill="#203048"/><text x="819" y="148" fill="white" font-size="20" text-anchor="middle">768 – 1023</text>
+<text x="819" y="188" fill="#b0c1d8" font-size="18" text-anchor="middle">Descartar</text>
+<text x="36" y="261" fill="#f4f8ff" font-size="20" text-anchor="start">Dentro de cada grupo candidato</text>
+<rect x="36" y="284" width="168" height="48" rx="6" fill="#7dbaff"/><text x="120" y="315" fill="#101b2c" font-size="17" text-anchor="middle">f1  ·  Filtro</text>
+<rect x="215" y="284" width="168" height="48" rx="6" fill="#f3bc6f"/><text x="299" y="315" fill="#101b2c" font-size="17" text-anchor="middle">f2  ·  Intervalo</text>
+<rect x="394" y="284" width="168" height="48" rx="6" fill="#7dbaff"/><text x="478" y="315" fill="#101b2c" font-size="17" text-anchor="middle">f3  ·  Filtro</text>
+<rect x="573" y="284" width="168" height="48" rx="6" fill="#60e4ca"/><text x="657" y="315" fill="#101b2c" font-size="17" text-anchor="middle">f4  ·  Saída</text>
+<rect x="752" y="284" width="168" height="48" rx="6" fill="#60e4ca"/><text x="836" y="315" fill="#101b2c" font-size="17" text-anchor="middle">f5  ·  Saída</text>
+<text x="36" y="382" fill="#b0c1d8" font-size="18" text-anchor="start">Ler f1–f3 juntas, descartar f2 e buscar f4–f5 apenas se houver linhas selecionadas.</text>
+</g></svg>
