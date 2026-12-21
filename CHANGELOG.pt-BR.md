@@ -30,3 +30,9 @@
 - Documentação em inglês e português brasileiro.
 
 Não há alegação de release estável ou resultado de benchmark.
+
+## Density Semantic — v0.4.1 experimental
+
+![Arquitetura semântica](assets/semantic.pt-BR.svg)
+
+Segmentos por campo, Raw/RLE/Zstd, projeção seletiva e preservação de MLID. [Especificação e modelo matemático](spec/SEMANTIC.pt-BR.md). CI pendente; Delta, dicionário, bit packing e grupos híbridos planejados.
