@@ -45,3 +45,11 @@ Hipóteses: invariância lógica, redução de custo total sob cargas variáveis
 ## Estado
 
 Genesis, Structure, Identity e Density possuem código experimental para tabelas. A CLI tipada, o intercâmbio CSV/JSON e o fuzzing seguem em aberto. Memory é o próximo marco planejado. [Resultados](DENSITY-RESULTS.pt-BR.md).
+
+## MORPH Graph · Memory v0.5
+
+[MORPH Graph](../spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.
+
+![empresa.morph](../assets/graph-profiles.pt-BR.svg)
+
+O grafo armazena um ID de objeto estável. O snapshot determina qual revisão desse objeto está visível.

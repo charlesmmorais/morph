@@ -9,7 +9,7 @@ A MORPH profile defines a logical model independently of its physical layouts. E
 | Table | Ordered typed records | Row, column, grouped fields |
 | Document | Typed trees | Tree, path-oriented |
 | Time series | Ordered timestamped samples | Time blocks, channels |
-| Graph | Vertices and edges with explicit IDs | Edge lists, adjacency |
+| [MORPH Graph](GRAPH.md) | Vertices and edges with explicit IDs | Edge lists, adjacency |
 | Tensor | Shape, element type and indexed values | Dense tiles, sparse coordinates |
 | Vector | Ordered numeric components | Contiguous, blocked |
 | Geospatial | Geometry and coordinate reference system | Geometry blocks, spatial tiles |
@@ -21,3 +21,7 @@ Only the table profile has an experimental implementation. The others are candid
 Shared container services must eventually include profile discovery, bounded segment decoding, physical integrity, canonical logical identity, snapshot manifests and selective IO. Unknown required profiles must be rejected rather than misinterpreted.
 
 Acceptance: each profile requires a normative specification, golden vectors, independent decoding tests and proof of lossless layout conversion before being advertised as supported.
+
+## Memory · v0.5
+
+[MORPH Graph](GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions. Profile ID 2 and canonical version 1 are provisional. Equality preserves explicit vertex and edge IDs.

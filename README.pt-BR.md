@@ -36,6 +36,14 @@ O MORPH tem como objetivo representar tabelas, documentos hierárquicos, séries
 | Matrizes esparsas | Simulações científicas | COO, CSR, CSC |
 | Binários | Imagens, áudio e objetos opacos | Blocos fixos ou variáveis |
 
+## Grafos nativos · Proposta para Memory
+
+[MORPH Graph](spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.
+
+![MORPH Graph](assets/graph-native.pt-BR.svg)
+
+Lista de arestas, CSR e CSC compartilham uma identidade lógica quando a conversão preserva todos os vértices, arestas e propriedades.
+
 ## Princípios fundamentais
 
 - **Morfologia adaptativa:** reorganizar segmentos quando a economia esperada superar o custo de transformação.
@@ -121,7 +129,7 @@ Todos os documentos acima possuem versões em inglês e português.
 | 0.2 | Structure | Código experimental |
 | 0.3 | Identity | Código experimental |
 | 0.4 | Density | Código experimental |
-| 0.5 | Memory | Planejado |
+| 0.5 | Memory | Especificação preliminar de grafos |
 | 0.6 | Horizon | Planejado |
 | 0.7 | Evolution | Planejado |
 | 0.8 | Dimensions | Planejado |

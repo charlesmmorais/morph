@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 370" width="940" height="370" role="img" aria-labelledby="title"><title id="title">Um snapshot   /   Quatro perfis</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#72ddce"/></marker></defs><rect width="940" height="370" rx="20" fill="#101b2c"/><g font-family="DejaVu Sans,sans-serif" text-anchor="middle" fill="#f4f8ff">
+<text x="470" y="40" fill="#f4f8ff" font-size="23">Um snapshot   /   Quatro perfis</text>
+<rect x="355.0" y="70" width="230" height="48" rx="12" fill="#106b65"/><text x="470" y="100" fill="#f4f8ff" font-size="18">empresa.morph</text>
+<path d="M470 118 L125 171" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="0" marker-end="url(#a)"/>
+<rect x="38.0" y="172" width="174" height="48" rx="12" fill="#574488"/><text x="125" y="202" fill="#f4f8ff" font-size="18">Tabelas</text>
+<path d="M125 220 V255" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="0" marker-end="url(#a)"/>
+<rect x="38.0" y="256" width="174" height="48" rx="12" fill="#244a72"/><text x="125" y="286" fill="#f4f8ff" font-size="18">Funcionários</text>
+<path d="M470 118 L355 171" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="0" marker-end="url(#a)"/>
+<rect x="268.0" y="172" width="174" height="48" rx="12" fill="#574488"/><text x="355" y="202" fill="#f4f8ff" font-size="18">Grafos</text>
+<path d="M355 220 V255" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="0" marker-end="url(#a)"/>
+<rect x="268.0" y="256" width="174" height="48" rx="12" fill="#244a72"/><text x="355" y="286" fill="#f4f8ff" font-size="18">Relacionamentos</text>
+<path d="M212 280 H267" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="6" marker-end="url(#a)"/>
+<path d="M470 118 L585 171" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="0" marker-end="url(#a)"/>
+<rect x="498.0" y="172" width="174" height="48" rx="12" fill="#574488"/><text x="585" y="202" fill="#f4f8ff" font-size="18">Documentos</text>
+<path d="M585 220 V255" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="0" marker-end="url(#a)"/>
+<rect x="498.0" y="256" width="174" height="48" rx="12" fill="#244a72"/><text x="585" y="286" fill="#f4f8ff" font-size="18">Contratos</text>
+<path d="M442 280 H497" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="6" marker-end="url(#a)"/>
+<path d="M470 118 L815 171" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="0" marker-end="url(#a)"/>
+<rect x="728.0" y="172" width="174" height="48" rx="12" fill="#574488"/><text x="815" y="202" fill="#f4f8ff" font-size="18">Vetores</text>
+<path d="M815 220 V255" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="0" marker-end="url(#a)"/>
+<rect x="728.0" y="256" width="174" height="48" rx="12" fill="#244a72"/><text x="815" y="286" fill="#f4f8ff" font-size="18">Embeddings</text>
+<path d="M672 280 H727" fill="none" stroke="#72ddce" stroke-width="2" stroke-dasharray="6" marker-end="url(#a)"/>
+<text x="470" y="343" fill="#b5d0e4" font-size="16">Modelo proposto   ·   Setas tracejadas referenciam objetos do mesmo snapshot</text>
+</g></svg>

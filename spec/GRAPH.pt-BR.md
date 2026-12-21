@@ -1,0 +1,105 @@
+# MORPH Graph · Memory v0.5
+
+[English](GRAPH.md) · **Português** · [Perfis](PROFILES.pt-BR.md) · [Identidade](IDENTITY.pt-BR.md)
+
+**Especificação preliminar.** Memory define o grafo como objeto lógico nativo para que os manifestos de snapshots possam tratar relacionamentos desde o início. O contêiner experimental em Rust suporta apenas tabelas. O leitor, o gravador e as codificações físicas de grafos estão previstos para a v0.8 Dimensions. Esta proposta mantém a assinatura binária dos arquivos atuais. A linguagem de consulta e o registro definitivo do perfil ficam fora deste escopo.
+
+## 1. Multigrafo dirigido com propriedades
+
+![Charles desenvolve o MORPH, conhece Paty e Paty participa do MORPH. Tabelas são experimentais. Grafos e tensores estão previstos.](../assets/graph-native.pt-BR.svg)
+
+$$
+G=(V,E,P), \qquad e=(id,src,dst,label), \quad src,dst\in V_{id}
+$$
+
+$V$ contém vértices com identificador e um rótulo. $E$ contém arestas dirigidas com identificadores próprios. $P$ associa a cada elemento (tipo, ID) um mapa de propriedades tipadas. Os IDs são positivos, únicos dentro de cada categoria e estáveis entre representações. São válidos laços, arestas paralelas, vértices isolados e o grafo vazio. Os dois extremos devem existir no próprio grafo. O diagrama é ilustrativo.
+
+A igualdade exige os mesmos IDs, rótulos, direções, extremos e propriedades tipadas. A ordem de entrada é irrelevante. Renumerar um grafo isomorfo altera seus bytes canônicos. Uma chave ausente difere de um nulo explícito. Ao excluir um vértice, é preciso remover ou redirecionar todas as arestas incidentes na mesma operação de publicação. Preserve um ID por aresta mesmo quando os extremos e o rótulo coincidirem.
+
+## 2. Uma identidade em diferentes representações físicas
+
+| Representação | Aplicação | Informação a preservar |
+|---|---|---|
+| Lista de arestas | Inserções e intercâmbio | Catálogo de vértices, inclusive os isolados |
+| Lista de adjacência | Navegação entre vizinhos | IDs e direção das arestas |
+| CSR | Percursos de saída e algoritmos de grafos | Deslocamentos por origem e destino em cada posição |
+| CSC | Relacionamentos inversos | Deslocamentos por destino e origem em cada posição |
+| Matriz esparsa | Computação científica | Listas de arestas por coordenada e índice de vértices |
+| Grafo de propriedades | Conhecimento e relacionamentos | Rótulos e propriedades tipadas de vértices e arestas |
+
+O grafo de propriedades é o modelo lógico. Uma representação física pode separar as propriedades de vértices e arestas em blocos próprios. Todo layout deve recuperar o modelo completo. Para um catálogo ordenado de $n$ vértices e $m$ arestas, CSR e CSC exigem $n+1$ deslocamentos não decrescentes de zero a $m$ e mais $m$ posições. Cada posição preserva o ID da aresta e permite recuperar seu rótulo e suas propriedades. Deslocamentos consecutivos iguais indicam vizinhança vazia. Uma matriz booleana isolada perde as arestas paralelas.
+
+$$
+D_L(E_L(G))=G
+$$
+
+$$
+\operatorname{MLID}(G_{CSR})=\operatorname{MLID}(G_{CSC})=\operatorname{MLID}(G_{EdgeList})
+$$
+
+Aqui $E_L$ codifica e $D_L$ decodifica uma representação sem perdas. Calcule o MLID sobre o grafo reconstruído. Os bytes físicos têm seu próprio MPID. Uma projeção ou conversão com perdas exige nova avaliação da identidade.
+
+## 3. Bytes canônicos da proposta
+
+ID de perfil proposto **2**, versão canônica **1**. Aplique o domínio de MLID existente, incluindo o byte zero final. A tabela mantém o ID 1. Todos os inteiros usam a ordem little-endian. Concatene os campos sem preenchimento.
+
+```text
+MLID = SHA-256("MORPH:MLID:v1\0" || u32(2) || u32(1) || C)
+C    = u32(n) || u32(m) || vertex[n] || edge[m]
+vertex = u64(id) || label || properties
+edge   = u64(id) || u64(src) || u64(dst) || label || properties
+text   = u32(byte_length) || UTF8
+properties = u32(count) || (key || tag:u8 || value)[count]
+```
+
+Ordene cada conjunto de registros por ID numérico crescente e cada mapa de propriedades pelos bytes UTF-8 das chaves em ordem crescente, tratados como valores sem sinal. Use UTF-8 estrito sem normalização. Rótulos e chaves são textos não vazios. Rejeite duplicatas antes de montar os mapas. O leitor canônico deve rejeitar ordem incorreta, marcadores inválidos, UTF-8 malformado, bytes excedentes e truncamentos.
+
+| Marcador | Valor | Conteúdo |
+|---|---|---|
+| 0 | Nulo | Vazio |
+| 1 | Booleano | Um byte, 0 ou 1 |
+| 2 | Inteiro | i64 com sinal em complemento de dois |
+| 3 | Texto | text, inclusive vazio |
+| 4 | Referência a objeto | ID u64 positivo no mesmo snapshot |
+
+Os limites propostos são 1.000.000 de vértices, 4.000.000 de arestas, 1.024 propriedades por elemento, 65.535 bytes por texto e 64 MiB para C. Aplique todos os limites simultaneamente. Confira comprimentos e operações aritméticas antes de alocar memória. O leitor pode impor limites locais menores, documentá-los e sinalizar insuficiência de recursos.
+
+## 4. Um arquivo com vários perfis
+
+![Arquivo empresarial proposto, conectando funcionários, relacionamentos, contratos e embeddings](../assets/graph-profiles.pt-BR.svg)
+
+No arquivo proposto `empresa.morph`, uma tabela de funcionários aponta para um grafo de relacionamentos, que referencia um contrato vinculado a um vetor de embedding. As setas tracejadas atravessam as fronteiras dos objetos. Os extremos das arestas permanecem locais. Para executar essa cadeia, os demais perfis ainda precisam definir seus campos de referência.
+
+O manifesto de Memory deve resolver cada objeto uma única vez dentro do snapshot $s$.
+
+$$
+M_s(o)=(profile,version,MLID,segments)
+$$
+
+Cada descritor de segmento deve identificar bytes imutáveis, layout, intervalo e resumo físico. A referência contribui com o ID do destino para o MLID do grafo. O conteúdo do destino participa do MLID do próprio destino. Isso evita dependências circulares no cálculo dos hashes. Resolva referências apenas pelo manifesto fixado para a leitura e mantenha um conjunto de objetos visitados durante o percurso. Rejeite referências sem destino e perfis obrigatórios desconhecidos antes de publicar. Nunca reutilize IDs para objetos sem relação no mesmo histórico.
+
+| Snapshot | Grafo 7 | Documento 42 | Efeito |
+|---|---|---|---|
+| A | Lista de arestas, aponta para 42 | Revisão 1 | Snapshot inicial |
+| B | CSR, aponta para 42 | Revisão 1 | Mesmo MLID do grafo, nova representação física |
+| C | Reutiliza os segmentos de B | Revisão 2 | MLID do grafo preservado, MLID do documento alterado |
+| D | Remove a referência a 42 | Excluído | MLID do grafo alterado |
+
+Excluir 42 em C mantendo a referência deve falhar. Grave e verifique os novos segmentos, garanta sua persistência e só então publique o manifesto completo com a referência ao ancestral. Após uma interrupção, recupere a última geração válida e completa. Preserve segmentos alcançáveis por snapshots anteriores. A identidade do snapshot (MSID) deve distinguir gerações mesmo quando o MLID do grafo permanece igual. O formato binário do MSID e o protocolo de recuperação continuam em desenvolvimento no marco Memory.
+
+## 5. Verificações reproduzíveis e critérios de aceitação
+
+[Gerador de referência](../tools/graph_vectors.py) · [Bytes canônicos e hashes esperados](graph-vectors.json)
+
+```sh
+python3 tools/graph_vectors.py > /tmp/graph-vectors.json
+diff -u spec/graph-vectors.json /tmp/graph-vectors.json
+```
+
+O grafo vazio tem oito bytes zero em C. O segundo exemplo contém os vértices 1, 2 e 3. As arestas 10 e 11 vão de 1 para 2. A aresta 12 forma um laço em 2 e referencia o objeto 42. O vértice 3 está isolado. Ordenando os IDs de arestas dentro de cada vizinhança, os deslocamentos CSR são [0,2,3,3] e os CSC são [0,0,3,3]. O gerador verifica as duas reconstruções, a ordem de registros e chaves, a exclusão de aresta, a inversão de direção, a remoção de nulo, IDs duplicados, extremos ausentes e ID zero. Opera apenas sobre exemplos pequenos e confiáveis. A resolução de referências depende do manifesto e fica fora deste teste.
+
+Antes de anunciar suporte, exigir um decodificador independente compatível com os dois vetores, conversões sem perdas entre layouts, rejeição de deslocamentos inválidos e comprimentos excessivos, validação de referências, leituras históricas e injeção de falhas antes e depois da publicação. Medir o custo dos percursos de entrada e saída incluindo a construção de índices e o armazenamento dos snapshots.
+
+## 6. Aplicações a avaliar
+
+GraphRAG pode conectar evidências a embeddings. Grafos de conhecimento e redes sociais podem preservar relações paralelas rotuladas. A análise de dependências pode percorrer arestas de entrada. Gêmeos digitais podem conectar componentes a documentos. Grafos temporais podem comparar snapshots. O histórico de snapshots registra a ordem de publicação. Aplicações que necessitam do instante do evento devem armazená-lo explicitamente.

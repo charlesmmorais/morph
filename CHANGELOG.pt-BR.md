@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.5 Memory · Projeto preliminar, sem lançamento
+
+- [MORPH Graph](spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.
+- Incluídos diagramas e exemplos executáveis de identidade. O formato tabular permanece inalterado.
+
 ## 0.4.0 — Density (desenvolvimento)
 
 - Envelope MORPH003, blocos raw/RLE limitados, testes e especificação bilíngue. CI pendente.

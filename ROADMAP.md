@@ -6,10 +6,10 @@
 - M01 Structure: typed schema, field IDs, independent segments and projection.
 - M02 Identity: canonical serialization, cryptographic hashes, golden vectors.
 - M03 Density: bounded codecs and measured selection.
-- M04 Memory: immutable manifests, snapshots, crash-injection tests.
+- M04 Memory: immutable manifests, snapshots, crash-injection tests. [MORPH Graph](spec/GRAPH.md) profile specification and snapshot invariants.
 - M05 Horizon: range reads and consistency checks.
 - M06 Evolution: workload traces, cost model, adaptation and comparative benchmarks.
-- M07 Dimensions: evaluate nested and multidimensional profiles.
+- M07 Dimensions: evaluate nested and multidimensional profiles. Target graph reader, writer, CSR/CSC and independent conformance tests.
 - M08 Bridge: Arrow interoperability and independent reader.
 - v1.0: stable specification only after conformance, fuzzing, recovery and interoperability gates.
 

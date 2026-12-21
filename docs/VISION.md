@@ -45,3 +45,11 @@ Hypotheses: logical invariance, lower total cost under changing workloads and sn
 ## Status
 
 Genesis, Structure, Identity and Density have experimental table implementations. The typed CLI, CSV/JSON interchange and fuzzing remain open. Memory is the next planned milestone. [Results](DENSITY-RESULTS.md).
+
+## MORPH Graph · Memory v0.5
+
+[MORPH Graph](../spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.
+
+![empresa.morph](../assets/graph-profiles.svg)
+
+The graph stores a stable object ID. The snapshot determines which revision of that object is visible.

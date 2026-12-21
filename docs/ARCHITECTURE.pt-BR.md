@@ -38,4 +38,12 @@ Tratar todos os bytes do arquivo como potencialmente hostis. Validar limites ant
 
 ## Escopo e estado
 
-Genesis, Structure e Identity possuem código experimental: esquema tabular tipado, grupos físicos, projeção seletiva, MLID/MPID e raiz Merkle. Manifestos de snapshots, compressão, E/S remota e adaptação permanecem futuros. Não é SGBD. Consulte [visão consolidada](VISION.pt-BR.md) e [Identity](../spec/IDENTITY.pt-BR.md). Compilação não confirmada.
+De Genesis a Density, há armazenamento experimental de tabelas, compressão, projeção e identidade. Manifestos de snapshots, acesso remoto e adaptação continuam planejados. [Identity](../spec/IDENTITY.pt-BR.md) · [Vision](VISION.pt-BR.md)
+
+## MORPH Graph · Memory v0.5
+
+[MORPH Graph](../spec/GRAPH.pt-BR.md) define um multigrafo dirigido com propriedades, IDs estáveis, bytes canônicos e referências entre objetos do mesmo snapshot para a v0.5 Memory. O armazenamento e os percursos em Rust estão previstos para a v0.8 Dimensions.
+
+![empresa.morph](../assets/graph-profiles.pt-BR.svg)
+
+O grafo armazena um ID de objeto estável. O snapshot determina qual revisão desse objeto está visível.

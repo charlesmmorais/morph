@@ -38,4 +38,12 @@ Treat all file bytes as hostile. Validate bounds before allocation, reject overf
 
 ## Scope and status
 
-Genesis, Structure and Identity have experimental code: typed table schema, physical groups, selective projection, MLID/MPID and Merkle root. Snapshot manifests, compression, remote IO and adaptation remain future work. Not a DBMS. See [consolidated vision](VISION.md) and [Identity](../spec/IDENTITY.md). Build unconfirmed.
+Genesis through Density provide experimental table storage, compression, projection and identity. Snapshot manifests, remote access and adaptation remain planned. [Identity](../spec/IDENTITY.md) · [Vision](VISION.md)
+
+## MORPH Graph · Memory v0.5
+
+[MORPH Graph](../spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.
+
+![empresa.morph](../assets/graph-profiles.svg)
+
+The graph stores a stable object ID. The snapshot determines which revision of that object is visible.

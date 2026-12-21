@@ -36,6 +36,14 @@ MORPH aims to represent tables, hierarchical documents, time series, graphs, ten
 | Sparse matrices | Scientific simulations | COO, CSR, CSC |
 | Binary | Images, audio and opaque objects | Fixed or variable chunks |
 
+## Native graphs · Memory design draft
+
+[MORPH Graph](spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.
+
+![MORPH Graph](assets/graph-native.svg)
+
+An edge list, CSR and CSC share one logical identity when every vertex, edge and property survives the conversion.
+
 ## Core principles
 
 - **Adaptive morphology:** reorganize segments when expected savings exceed transformation costs.
@@ -118,7 +126,7 @@ cargo run -- transpose example.morph column.morph
 | 0.2 | Structure | Experimental code |
 | 0.3 | Identity | Experimental code |
 | 0.4 | Density | Experimental code |
-| 0.5 | Memory | Planned |
+| 0.5 | Memory | Graph specification drafted |
 | 0.6 | Horizon | Planned |
 | 0.7 | Evolution | Planned |
 | 0.8 | Dimensions | Planned |

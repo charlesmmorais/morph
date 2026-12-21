@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5 Memory · Design only, unreleased
+
+- [MORPH Graph](spec/GRAPH.md) defines a directed property multigraph, stable IDs, canonical bytes and snapshot references for v0.5 Memory. Rust storage and traversal are targeted for v0.8 Dimensions.
+- Added diagrams and executable identity examples. The table format is unchanged.
+
 ## 0.4.0 — Density (development)
 
 - MORPH003 envelope, bounded raw/RLE blocks, tests and bilingual specification. CI pending.
