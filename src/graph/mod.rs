@@ -71,8 +71,23 @@ impl Attributes {
 }
 
 impl Graph {
-    pub fn new(mut vertices: Vec<Vertex>, mut edges: Vec<Edge>) -> io::Result<Self> {
+    pub fn new(vertices: Vec<Vertex>, edges: Vec<Edge>) -> io::Result<Self> {
         if vertices.len() > 1_000_000 || edges.len() > 4_000_000 { return Err(bad()); }
+        let graph = Self::sorted(vertices,edges)?;
+        graph.canonical_bytes()?;
+        Ok(graph)
+    }
+
+    /// Validate one record at a time. Large graphs may exceed the file profile.
+    pub fn in_memory(vertices: Vec<Vertex>, edges: Vec<Edge>) -> io::Result<Self> {
+        if vertices.len()>1_000_000 || edges.len()>10_000_000 {return Err(bad());}
+        let graph=Self::sorted(vertices,edges)?;
+        let mut scratch=Vec::new();
+        graph.write_records(&mut scratch,true)?;
+        Ok(graph)
+    }
+
+    fn sorted(mut vertices:Vec<Vertex>,mut edges:Vec<Edge>) -> io::Result<Self> {
         vertices.sort_unstable_by_key(|v| v.id);
         edges.sort_unstable_by_key(|e| e.id);
         for a in vertices.iter_mut().map(|v| &mut v.attrs)
@@ -80,9 +95,7 @@ impl Graph {
             if a.properties.len() > 1024 { return Err(bad()); }
             a.properties.sort_unstable_by(|a,b| a.0.cmp(&b.0));
         }
-        let graph = Self { vertices, edges };
-        graph.canonical_bytes()?;
-        Ok(graph)
+        Ok(Self {vertices,edges})
     }
 
     pub fn vertices(&self) -> &[Vertex] { &self.vertices }
@@ -128,23 +141,32 @@ impl LogicalProfile for Graph {
         let mut out = Vec::new();
         out.extend((self.vertices.len() as u32).to_le_bytes());
         out.extend((self.edges.len() as u32).to_le_bytes());
+        self.write_records(&mut out,false)?;
+        Ok(out)
+    }
+}
+
+impl Graph {
+    fn write_records(&self, out:&mut Vec<u8>,scratch:bool) -> io::Result<()> {
         let mut prev = 0;
         for v in &self.vertices {
             if v.id <= prev { return Err(bad()); }
+            if scratch {out.clear();}
             prev = v.id;
             out.extend(v.id.to_le_bytes());
-            v.attrs.encode(&mut out)?;
+            v.attrs.encode(out)?;
         }
         prev = 0;
         for e in &self.edges {
             if e.id <= prev { return Err(bad()); }
+            if scratch {out.clear();}
             prev = e.id;
             self.position(e.src)?;
             self.position(e.dst)?;
             for id in [e.id,e.src,e.dst] { out.extend(id.to_le_bytes()); }
-            e.attrs.encode(&mut out)?;
+            e.attrs.encode(out)?;
         }
-        Ok(out)
+        Ok(())
     }
 }
 

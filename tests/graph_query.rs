@@ -146,3 +146,80 @@ fn selective_endpoints_and_budgets() -> io::Result<()> {
     assert!(err.to_string().contains("match budget"));
     Ok(())
 }
+
+#[test]
+fn session_matches_scan() -> io::Result<()> {
+    for layout in [Layout::EdgeList,Layout::Csr,Layout::Csc] {
+        let reader=fixture(layout);
+        let mut session=query::Session::new(&reader);
+        session.index_vertex("nome")?;
+        session.index_vertex("ativo")?;
+        session.workers(4)?;
+        for q in [
+            "MATCH (a) WHERE a.nome='missing' RETURN COUNT(*)",
+            "MATCH (a) WHERE a.ativo=true RETURN ID(a) LIMIT 2",
+            "MATCH (a)-[]->(b) WHERE b.nome='D' RETURN PATH()",
+            "MATCH (a)-[*1..3]->(b) WHERE a.nome='A' RETURN PATH(),EDGES()",
+            "MATCH (a)-[r]->(b) RETURN a.nome,COUNT(*),AVG(r.percentual),SUM(ID(r))",
+            "MATCH (a)-[]->(b) WHERE a.nome='A' AND a.ativo=false RETURN PATH()",
+            "MATCH (a)-[]->(b) WHERE b.nome='D''Água' AND a.nome='A' RETURN ID(b)",
+        ] {
+            let plain=reader.query(q)?;
+            let out=session.query(q)?;
+            assert_eq!((out.rows,out.matched,out.truncated),(plain.rows,plain.matched,plain.truncated));
+        }
+        let q=if layout==Layout::Csc {"MATCH (a)-[]->(b) WHERE b.nome='D' RETURN ID(a)"}
+            else {"MATCH (a)-[]->(b) WHERE a.nome='B' RETURN ID(b)"};
+        let out=session.query(q)?;
+        assert_eq!(out.inspected,1);
+        assert!(out.plan.contains("index nome"));
+    }
+    Ok(())
+}
+
+#[test]
+fn shared_vertices_and_forks() -> io::Result<()> {
+    for layout in [Layout::Csr,Layout::Csc,Layout::EdgeList] {
+        let reader=fixture(layout);
+        let mut s=query::Session::new(&reader);
+        s.workers(3)?;
+        let out=s.query("MATCH (a)-[r]->(b), (a)-[s]->(c) RETURN ID(a),ID(b),ID(c),EDGES()")?;
+        assert_eq!(json!(out.rows),json!([[1,2,3,[10,11]],[1,3,2,[11,10]]]));
+        let out=s.query("MATCH (a)-[]->(b), (b)-[]->(c) RETURN EDGES()")?;
+        assert_eq!(out.rows,reader.query("MATCH (a)-[]->(b)-[]->(c) RETURN EDGES()")?.rows);
+        for q in ["MATCH (a)-[]->(b), (x)-[]->(c) RETURN ID(a)",
+            "MATCH (a)-[r]->(b), (r)-[]->(c) RETURN ID(a)",
+            "MATCH (a)-[]->(b), (a)-[]->(c) RETURN PATH()",
+            "MATCH (a)-[*2]->(b), (a)-[]->(c) RETURN ID(a)"] {
+            assert!(s.query(q).is_err());
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn shared_budget() -> io::Result<()> {
+    let reader=fixture(Layout::Csr);
+    let mut s=query::Session::new(&reader);
+    assert!(s.workers(0).is_err());
+    assert!(s.workers(17).is_err());
+    assert!(s.inspection_budget(10_000_001).is_err());
+    s.workers(4)?;
+    s.inspection_budget(4)?;
+    assert!(s.query("MATCH (a)-[]->(b) RETURN COUNT(*)").is_err());
+    s.inspection_budget(5)?;
+    assert_eq!(s.query("MATCH (a)-[]->(b) RETURN COUNT(*)")?.matched,5);
+    Ok(())
+}
+
+#[test]
+fn memory_validation() -> io::Result<()> {
+    let r=fixture(Layout::Csr);
+    let vs=r.graph().vertices().to_vec();
+    let mut es=r.graph().edges().to_vec();
+    assert_eq!(Graph::in_memory(vs.clone(),es.clone())?,*r.graph());
+    es[0].dst=99;
+    assert!(Graph::in_memory(vs.clone(),es).is_err());
+    assert!(Graph::in_memory(vec![vs[0].clone(),vs[0].clone()],vec![]).is_err());
+    Ok(())
+}

@@ -19,9 +19,20 @@ fn demo() -> io::Result<Reader> {
 
 fn main() -> Result<(),Box<dyn std::error::Error>> {
     let args:Vec<_>=env::args().skip(1).collect();
+    let mut args=args.as_slice();
+    let mut indexes=Vec::new();
+    let mut workers=1;
+    while let [flag,value,rest @ ..]=args {
+        match flag.as_str() {
+            "--index"=>indexes.push(value),
+            "--workers"=>workers=value.parse()?,
+            _=>break,
+        }
+        args=rest;
+    }
     let usage="morph-query --demo 'MATCH (a) RETURN ID(a)' | morph-query FILE MLID_HEX QUERY";
-    let (reader,query)=match args.as_slice() {
-        [flag] if flag=="--help" => {println!("{usage}");return Ok(());}
+    let (reader,query)=match args {
+        [flag] if flag=="--help" => {println!("{usage}\nOptions before input: --index PROPERTY (repeatable), --workers 1..16");return Ok(());}
         [flag,q] if flag=="--demo" => (demo()?,q),
         [path,hex,q] => {
             if hex.len()!=64 || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
@@ -35,7 +46,10 @@ fn main() -> Result<(),Box<dyn std::error::Error>> {
         }
         _=>return Err(usage.into()),
     };
-    let result=reader.query(query)?;
+    let mut session=query::Session::new(&reader);
+    session.workers(workers)?;
+    for key in indexes {session.index_vertex(key)?;}
+    let result=session.query(query)?;
     let id=identity::logical_id(reader.graph())?;
     let hex:String=id.iter().map(|x| format!("{x:02x}")).collect();
     let mut stdout=io::stdout().lock();

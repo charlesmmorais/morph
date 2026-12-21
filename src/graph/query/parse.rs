@@ -21,6 +21,7 @@ pub(super) struct Test(pub Expr,pub String,pub Value);
 
 pub(super) struct Query {
     pub labels: Vec<Option<String>>,
+    pub sources: Vec<usize>,
     pub incoming: Vec<bool>,
     pub depth: Option<RangeInclusive<usize>>,
     pub tests: Vec<Test>,
@@ -153,9 +154,26 @@ impl Parser {
         self.require(")")?;
         let mut incoming = Vec::new();
         let mut depth = None;
+        let mut sources = Vec::new();
+        let mut joined = false;
         loop {
+            let mut source = labels.len()-1;
+            let join = self.eat(",");
+            if join {
+                if incoming.is_empty() || depth.is_some() {return Err(error("expected fixed path before join"));}
+                self.require("(")?;
+                let name=self.name()?;
+                source=self.resolve(&name)?;
+                if source%2!=0 {return Err(error("join requires a vertex"));}
+                self.require(")")?;
+                joined=true;
+            }
             let reverse = self.eat("<-");
-            if !reverse && !self.eat("-") { break; }
+            if !reverse && !self.eat("-") {
+                if join {return Err(error("expected edge after shared vertex"));}
+                break;
+            }
+            sources.push(source);
             if incoming.len()>=8 || depth.is_some() { return Err(error("invalid path length")); }
             incoming.push(reverse);
             self.require("[")?;
@@ -202,11 +220,14 @@ impl Parser {
             if columns.len()>=32 {return Err(error("too many columns")); }
             columns.push(self.column()?);
         }
+        if joined && columns.iter().any(|c| matches!(c.expr,Expr::Path)) {
+            return Err(error("PATH is undefined for joined patterns"));
+        }
         let limit=if self.eat("LIMIT") {self.number()?} else {10000};
         if limit>10000 {return Err(error("LIMIT exceeds 10000")); }
         self.eat(";");
         if self.pos!=self.tokens.len() {return Err(error("unexpected trailing tokens")); }
-        Ok(Query {labels,incoming,depth,tests,columns,limit})
+        Ok(Query {labels,sources,incoming,depth,tests,columns,limit})
     }
 }
 

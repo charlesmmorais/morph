@@ -1,5 +1,8 @@
 //! Bounded, read-only pattern matching on MORPH012.
 mod parse;
+mod performance;
+pub use performance::Session;
+use performance::Sink;
 use super::{Graph,Layout,Reader,Value as Property};
 use parse::{Expr,Op,Query,Test};
 use serde_json::{json,Value};
@@ -159,9 +162,6 @@ struct Results {
 
 impl Results {
     fn record(&mut self,q:&Query,b:Binding<'_>) -> Result<()> {
-        for Test(e,op,v) in &q.tests {
-            if !compare(&b.eval(e),op,v) {return Ok(());}
-        }
         self.matched+=1;
         if self.matched>100000 {return Err(error("match budget exceeded"));}
         let values: Vec<_>=q.columns.iter().map(|c| b.eval(&c.expr)).collect();
@@ -169,10 +169,12 @@ impl Results {
             let key:Vec<_>=q.columns.iter().zip(&values).filter_map(|(c,v)| c.op.is_none().then_some(v)).collect();
             let k=serde_json::to_string(&key)?;
             if !self.groups.contains_key(&k) {
-                self.bytes+=k.len()+serde_json::to_vec(&values)?.len();
+                // Only store grouping keys. Aggregate input order may vary across workers.
+                self.bytes+=k.len();
                 if self.groups.len()>=10000 {return Err(error("group budget exceeded"));}
             }
-            let (_,states)=self.groups.entry(k).or_insert_with(||(values.clone(),
+            let (_,states)=self.groups.entry(k).or_insert_with(||(q.columns.iter().zip(&values)
+                .map(|(c,v)| if c.op.is_some() {Value::Null} else {v.clone()}).collect(),
                 (0..values.len()).map(|_|State::default()).collect()));
             for ((c,v),s) in q.columns.iter().zip(&values).zip(states) {
                 if let Some(op)=c.op {s.add(op,v)?;}
@@ -241,7 +243,7 @@ impl Plan<'_> {
         Ok(format!("{}: {}",if self.reverse {"backward"} else {"forward"},steps.join(", ")))
     }
 
-    fn walk(&self,depth:usize,path:&mut Vec<usize>,result:&mut Results) -> Result<()> {
+    fn walk(&self,depth:usize,path:&mut Vec<usize>,result:&mut impl Sink) -> Result<()> {
         let g=&self.reader.graph;
         let step=path.len()/2;
         let i=*path.last().unwrap();
@@ -258,12 +260,12 @@ impl Plan<'_> {
         }
         let k=if variable {0} else if self.reverse {pos-1} else {pos};
         let incoming=self.q.incoming[k]^self.reverse;
+        let i=if self.reverse || variable {i} else {path[self.q.sources[k]]};
         let slots=if let Some(index)=&self.temp[incoming as usize] {index[i].as_slice()} else {
             &self.reader.slots[self.reader.offsets[i] as usize..self.reader.offsets[i+1] as usize]
         };
+        result.inspect(slots.len())?;
         for &s in slots {
-            result.inspected+=1;
-            if result.inspected>5000000 {return Err(error("edge inspection budget exceeded"));}
             let e=&g.edges[s as usize];
             if self.q.labels[2*k+1].as_ref().is_some_and(|l| l!=&e.attrs.label)
                 || path.iter().skip(1).step_by(2).any(|&x| x==s as usize) {continue;}
@@ -279,37 +281,6 @@ impl Plan<'_> {
 impl Reader {
     /// Return a deterministic table or an error. LIMIT applies after aggregation.
     pub fn query(&self,text:&str) -> Result<Output> {
-        let q=parse::parse(text)?;
-        let n=q.incoming.len();
-        let stored_in=self.layout==Layout::Csc;
-        let aligned=q.incoming.iter().filter(|&&d| d==stored_in).count();
-        let anchor=|slot| q.tests.iter().find_map(|test| match test {
-            Test(Expr::Id(i),op,v) if *i==slot && op=="=" => v.as_u64(),
-            _=>None,
-        });
-        let (left,right)=(anchor(0),anchor(2*n));
-        let reverse=match (left,right) {
-            (None,Some(_))=>true,
-            (Some(_),None)=>false,
-            _=>self.layout!=Layout::EdgeList && 2*aligned<n,
-        };
-        let seed=if reverse {right} else {left};
-        let mut plan=Plan {reader:self,q:&q,scores:Scores::new(&self.graph,&q)?,
-            reverse,temp:[None,None]};
-        let mut description=plan.prepare()?;
-        let starts=if let Some(id)=seed {
-            description.push_str(" (ID lookup)");
-            self.graph.position(id).map(|i| i..i+1).unwrap_or(0..0)
-        } else {0..self.graph.vertices.len()};
-        let mut result=Results::default();
-        let mut path=Vec::with_capacity(17);
-        for depth in q.depth.clone().unwrap_or(n..=n) {
-            for i in starts.clone() {
-                path.clear();
-                path.push(i);
-                plan.walk(depth,&mut path,&mut result)?;
-            }
-        }
-        result.finish(q,description)
+        Session::new(self).query(text)
     }
 }

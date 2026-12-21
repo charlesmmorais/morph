@@ -74,3 +74,12 @@ jobs:
         with:
           name: graph-query-${{ matrix.os }}
           path: graph-query.json
+      - name: EXP-012 Graph Performance
+        shell: bash
+        run: |
+          set -eo pipefail
+          cargo run --release --example performance_lab -- ${{ runner.os == 'Linux' && '--large' || '--small' }} | tee performance.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graph-performance-${{ matrix.os }}
+          path: performance.json
