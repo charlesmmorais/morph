@@ -124,3 +124,41 @@ fn reject_stale_source_and_bad_keys() -> io::Result<()> {
     assert!(s.history().plan_merge("main","case",42,10).is_err());
     Ok(())
 }
+
+#[test]
+fn independent_merge_bytes() -> io::Result<()> {
+    let hex = include_str!("merge.hex").trim();
+    let bytes: Vec<_> = (0..hex.len()).step_by(2)
+        .map(|i| u8::from_str_radix(&hex[i..i+2],16).unwrap()).collect();
+    let h = History::decode(&bytes)?;
+    let tip = h.as_of(5)?;
+    assert_eq!(h.read(tip.id,42)?.rows[0][1],I64(80));
+    let mark = tip.merge.as_ref().unwrap();
+    assert_eq!(mark.source,h.as_of(4)?.id);
+    let p = path("merge-vector");
+    fs::write(&p.0,&bytes[..h.as_of(4)?.objects()[&42].range.end+32])?;
+    let mut s = Store::open(&p.0)?;
+    let mut plan = s.history().plan_merge("main","case",42,1)?;
+    plan.resolve(Conflict { row:7, field:Some(2) },Side::Source)?;
+    assert_eq!(s.commit_merge(&plan)?,tip.id);
+    drop(s);
+    assert_eq!(fs::read(&p.0)?,bytes);
+    Ok(())
+}
+
+#[test]
+fn reject_criss_cross_instead_of_picking_by_file_order() -> io::Result<()> {
+    let p = path("merge-cross");
+    let mut s = Store::create_branched(&p.0)?;
+    let base = put(&mut s,"main",&[[1,0,0]])?;
+    let a = s.fork("A",base)?;
+    let b = s.fork("B",base)?;
+    s.fork("C",a)?;
+    s.fork("D",b)?;
+    let c = s.history().plan_merge("C","B",42,10)?;
+    s.commit_merge(&c)?;
+    let d = s.history().plan_merge("D","A",42,10)?;
+    s.commit_merge(&d)?;
+    assert!(s.history().plan_merge("C","D",42,10).is_err());
+    Ok(())
+}
